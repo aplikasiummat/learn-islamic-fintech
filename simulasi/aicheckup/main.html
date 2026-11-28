@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d1b">
+<title>AI Check-Up · Learn Islamic Fintech with Tazkia</title>
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ac.css?v=1">
+<script src="../saham/lib/mqtt-5.10.1.min.js"></script>
+<script src="data.js?v=1"></script>
+<script src="kelas.js?v=1"></script>
+<script src="turnamen.js?v=1"></script>
+</head>
+<body>
+<div class="top"><a class="chip" href="index.html">←</a><div class="t">AI <span>Check-Up</span></div><span class="chip off" id="conn" style="display:none"></span></div>
+<div class="ph" id="app"></div>
+<div id="toast" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;background:#2a2208;border:1px solid var(--gold);color:#fff;border-radius:14px;padding:12px 16px;display:none;z-index:9;text-align:center"></div>
+<script>
+'use strict';
+const D = window.AICHECK, $ = s => document.querySelector(s), app = $('#app');
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KEY = 'aicek.state';
+const muat = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null } catch (e) { return null } };
+const tulis = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } };
+const urlKode = AiKelas.cleanCode(new URLSearchParams(location.search).get('kelas') || '');
+let S = muat(), CH = null, CTL = null, pesanLama = '', tmr = null, umumTampil = false;
+if (S && urlKode && S.kode !== urlKode) S = null; // kode baru di URL = sesi baru
+
+// acak urutan pilihan secara stabil per peserta
+function hashStr(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
+function urut(seed) { const a = [0, 1, 2, 3]; let h = hashStr(seed); for (let i = 3; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1);[a[i], a[j]] = [a[j], a[i]] } return a }
+
+function setConn(on, t) { const c = $('#conn'); c.style.display = ''; c.className = 'chip ' + (on ? 'on' : 'off'); c.textContent = t || (on ? '● ' + S.kode : '○ menyambung ...') }
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 7000) }
+
+/* ---------- pendaftaran ---------- */
+function daftar(err) {
+  app.innerHTML = `<div class="card" style="text-align:center;margin-top:8px">
+    <div class="ar" style="font-size:1.5rem">بِسْمِ اللّٰهِ</div>
+    <h1 class="foil" style="font-size:2.3rem;margin:8px 0 4px">AI Check-Up</h1>
+    <p class="muted" style="margin:0">Seberapa bergantung kamu pada AI? Jawab jujur 15 pertanyaan. Tidak ada jawaban benar atau salah.</p></div>
+  <div class="card">
+    ${err ? `<p style="color:var(--red);margin-top:0">${esc(err)}</p>` : ''}
+    <label for="kode" style="margin-top:0">Kode sesi</label><input id="kode" maxlength="8" placeholder="contoh: K7M2Q" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-size:1.3rem;letter-spacing:.2em" value="${esc(urlKode || (S && S.kode) || '')}">
+    <label for="nama">Nama</label><input id="nama" maxlength="28" placeholder="Nama panggilan" value="${esc(S && S.nm || '')}">
+    <label for="asal">Saya</label><select id="asal">${['Mahasiswa', 'Dosen', 'Tendik / Staf', 'Tamu'].map(x => `<option${S && S.un === x ? ' selected' : ''}>${x}</option>`).join('')}</select>
+    <button class="btn gold" id="masuk" type="button" style="width:100%;margin-top:18px;font-size:1.15rem">Mulai check-up →</button>
+    <button class="btn ghost sm" id="solo" type="button" style="width:100%;margin-top:10px">Coba sendiri tanpa kode</button></div>`;
+  const go = solo => {
+    const nm = $('#nama').value.trim().replace(/\s+/g, ' '), kode = AiKelas.cleanCode($('#kode').value);
+    if (nm.length < 2) { $('#nama').focus(); $('#nama').style.borderColor = 'var(--red)'; return }
+    if (!solo && kode.length < 4) { $('#kode').focus(); $('#kode').style.borderColor = 'var(--red)'; return }
+    S = { kode: solo ? '' : kode, pid: (S && S.pid) || AiKelas.newCode() + AiKelas.newCode(), nm, un: $('#asal').value, a: [], t0: 0, dt: 0, done: false, r: null };
+    tulis(); if (solo) tanya(); else sambung();
+  };
+  $('#masuk').onclick = () => go(false); $('#solo').onclick = () => go(true);
+}
+
+/* ---------- koneksi ---------- */
+let kirimT = null;
+function kirim() { if (!CH) return; clearTimeout(kirimT); kirimT = setTimeout(() => CH.setStatus(S.pid, { nm: S.nm, un: S.un, i: S.a.length, a: S.a, q: S.done ? D.indeks(S.a) : null, done: S.done, dt: S.dt, r: S.r, t: Date.now() }).catch(() => { }), 300) }
+async function sambung() {
+  app.innerHTML = `<div class="card" style="text-align:center"><p>Menyambung ke sesi <b>${esc(S.kode)}</b> ...</p></div>`;
+  setConn(false, '○ menyambung ...');
+  try {
+    CH = await AiKelas.join(S.kode, { role: 'player', onCtl: o => { CTL = o; onCtl() }, onConn: on => setConn(on) });
+    setConn(true); kirim();
+    if (!S.done) tanya(); else tampil();
+  } catch (e) { CH = null; daftar(e.message === 'notfound' ? 'Kode sesi tidak ditemukan. Periksa kode di layar.' : 'Tidak bisa tersambung. Periksa internet, lalu coba lagi.') }
+}
+function onCtl() {
+  if (CTL.pesan && CTL.pesan !== pesanLama) { if (pesanLama) toast('📣 ' + CTL.pesan.replace(/ \w{3}$/, '')); pesanLama = CTL.pesan }
+  cekDuel();
+}
+
+/* ---------- check-up 15 pertanyaan ---------- */
+function tanya() {
+  if (!S.t0) { S.t0 = Date.now(); tulis() }
+  const i = S.a.length;
+  if (i >= D.SOAL.length) { S.done = true; S.dt = Date.now() - S.t0; tulis(); kirim(); return tampil(true) }
+  const q = D.SOAL[i], ord = urut(S.pid + ':q' + i);
+  app.innerHTML = `<div class="row" style="justify-content:space-between;margin:4px 0 8px"><span class="kicker">Pertanyaan ${i + 1} / ${D.SOAL.length}</span><span class="muted" style="font-size:.9rem">${esc(S.nm)}</span></div>
+    <div class="prog"><i style="width:${i / D.SOAL.length * 100}%"></i></div>
+    <div class="qcard card" style="margin-top:14px"><div class="qik">${q.ik}</div><p class="qtx">${esc(q.q)}</p>
+    ${ord.map(o => `<button class="opt" type="button" data-v="${q.o[o][1]}">${esc(q.o[o][0])}</button>`).join('')}</div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (app.dataset.kunci) return; app.dataset.kunci = 1; b.classList.add('pick');
+    S.a.push(+b.dataset.v); tulis(); kirim();
+    setTimeout(() => { delete app.dataset.kunci; tanya() }, 170);
+  });
+}
+
+/* ---------- hasil pribadi + status duel ---------- */
+function gauge(ix, c) {
+  const R = 92, L = 2 * Math.PI * R;
+  return `<div class="gauge"><svg width="220" height="220"><circle cx="110" cy="110" r="${R}" stroke="#13284a" stroke-width="16" fill="none"/><circle cx="110" cy="110" r="${R}" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" id="arc"/></svg><b><span id="ixN">0</span><small>indeks ketergantungan AI</small></b></div>`;
+}
+function animasiGauge(ix) {
+  const R = 92, L = 2 * Math.PI * R, arc = $('#arc'), n = $('#ixN'); if (!arc) return;
+  let t0 = null; const step = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); arc.setAttribute('stroke-dashoffset', L * (1 - e * ix / 100)); n.textContent = Math.round(e * ix); if (p < 1) requestAnimationFrame(step) }; requestAnimationFrame(step);
+}
+let terakhir = '';
+function tampil(baru) {
+  const T = CTL && CTL.tur, pos = T ? AiTur.posisi(T, S.pid) : null;
+  // duel aktif: tampilkan layar duel
+  if (T && pos && pos.main && T.st === 'main') { const r = S.r && S.r.k === T.k ? S.r : null; if (!r || r.i < T.n) return duel(T, pos) }
+  const ix = D.indeks(S.a), k = D.kat(ix), rank = CTL && CTL.lb && CTL.lb.r[S.pid];
+  const sig = JSON.stringify([ix, rank, CTL && CTL.lb && CTL.lb.n, T && [T.k, T.st, T.umum], pos]);
+  if (sig === terakhir && !baru) return; terakhir = sig;
+  app.innerHTML = `<div class="card" style="text-align:center">${gauge(ix, k.c)}
+      <span class="kat" style="background:${k.c}22;color:${k.c};border:1px solid ${k.c}">${k.ik} ${k.nm}</span>
+      <p style="margin:14px 0 0;color:#dbe6f6">${esc(k.pesan)}</p>
+      ${rank ? `<p class="muted" style="margin:12px 0 0">Peringkat ketergantungan: <b style="color:#fff">#${rank}</b> dari ${CTL.lb.n} peserta</p>` : ''}</div>
+    ${statusDuel(T, pos)}
+    ${S.kode ? '' : '<button class="btn sm ghost" id="ulang" type="button" style="width:100%">↺ Ulangi check-up</button>'}`;
+  animasiGauge(ix);
+  if ($('#ulang')) $('#ulang').onclick = () => { S.a = []; S.done = false; S.t0 = 0; tulis(); tanya() };
+}
+const nmT = (T, id) => id ? esc(T.nm[id][0]) : '';
+function riwayat(T) {
+  const o = [];
+  T.hist.forEach(h => ['A', 'W', 'C'].forEach(j => (h[j] || []).forEach(d => {
+    if (d[0] !== S.pid && d[1] !== S.pid) return;
+    const aku = d[0] === S.pid, lawan = aku ? d[1] : d[0], sa = aku ? d[2] : d[3], sb = aku ? d[3] : d[2], menang = d[4] === S.pid;
+    const hasil = !lawan ? 'lolos langsung (bye)' : j === 'A' ? (menang ? '→ 🤖 Jalur Tergantung AI' : '→ 🌿 Jalur Cuek AI') : (menang ? '✓ lanjut' : '✕ tersingkir');
+    o.push(`<div class="jalan ${j === 'C' || (j === 'A' && !menang) ? 'c' : 'w'}"><b>${h.final ? 'Final' : 'Babak ' + h.k}</b> · ${lawan ? `vs ${nmT(T, lawan)} <span class="muted">(${sa == null ? '–' : sa} : ${sb == null ? '–' : sb})</span>` : ''}<em>${hasil}</em></div>`);
+  })));
+  return o.length ? `<div class="card"><div class="kicker">Perjalanan duelmu</div>${o.join('')}</div>` : '';
+}
+function statusDuel(T, pos) {
+  if (!S.kode) return '';
+  if (!T) return `<div class="banner x">⏳ Tunggu aba-aba pemateri. Duel akan dimulai setelah semua selesai.</div>`;
+  if (!pos.ikut) return `<div class="banner x">Duel sudah dimulai sebelum kamu selesai. Hasil check-up-mu tetap tercatat. Saksikan di layar!</div>`;
+  let b = '';
+  if (pos.juara) b = T.umum ? `<div class="banner ${pos.juara === 'W' ? 'w' : 'c'}"><div class="champ">${pos.juara === 'W' ? '🤖' : '🌿'}</div>JUARA ${pos.juara === 'W' ? 'PALING BERGANTUNG AI' : 'PALING CUEK AI'}!</div>` : `<div class="banner x">🥁 Final selesai. Tunggu pengumuman juara di layar ...</div>`;
+  else if (T.st === 'juara') b = `<div class="banner x">🏆 Turnamen selesai. Lihat juaranya di layar!</div>`;
+  else if (pos.main) b = `<div class="banner ${pos.jalur === 'C' ? 'c' : 'w'}">✓ Jawabanmu terkirim. Menunggu lawan ...</div>`;
+  else if (pos.bye) b = `<div class="banner ${pos.jalur === 'C' ? 'c' : 'w'}">🎟️ Kamu lolos langsung babak ini (bye). Bersiap untuk babak berikutnya!</div>`;
+  else if (pos.tunggu) b = `<div class="banner ${pos.jalur === 'C' ? 'c' : 'w'}">${pos.jalur === 'C' ? '🌿 Kamu di Jalur Cuek AI' : '🤖 Kamu di Jalur Tergantung AI'}<br><small style="font-family:'Plus Jakarta Sans';font-weight:600">${T.st === 'hasil' ? 'Lanjut! Bersiap untuk babak berikutnya ...' : 'Jalurmu menunggu jalur lain menyusul ke final.'}</small></div>`;
+  else if (pos.keluar) b = `<div class="banner x">Perjalananmu berhenti di ${pos.final ? 'final' : 'babak ' + pos.k} ${pos.jalur === 'C' ? '🌿 Jalur Cuek AI' : '🤖 Jalur Tergantung AI'}. Terima kasih sudah bertanding!</div>`;
+  return b + riwayat(T);
+}
+
+/* ---------- layar duel ---------- */
+function duel(T, pos) {
+  if (!S.r || S.r.k !== T.k) { S.r = { k: T.k, v: [], i: 0 }; tulis(); kirim() }
+  const r = S.r, i = r.i, jal = pos.jalur;
+  if (i >= T.n || Date.now() > T.dl) { r.i = T.n; tulis(); kirim(); terakhir = ''; return tampil() }
+  const q = D.DUEL[T.qs[i]], ord = urut(S.pid + ':d' + T.k + ':' + i);
+  const warna = jal === 'C' ? 'var(--cuek)' : jal === 'W' ? 'var(--ai)' : 'var(--gold)';
+  const label = T.final ? '🏆 FINAL ' + (jal === 'C' ? 'CUEK AI' : 'TERGANTUNG AI') : jal === 'A' ? '⚔️ Babak 1 · Penyisihan' : (jal === 'C' ? '🌿 Jalur Cuek AI' : '🤖 Jalur Tergantung AI') + ' · Babak ' + T.k;
+  app.innerHTML = `<div class="banner ${jal === 'C' ? 'c' : 'w'}" style="font-size:1rem;padding:12px">${label}<br><small style="font-family:'Plus Jakarta Sans';font-weight:600">vs ${nmT(T, pos.lawan)} · ${T.nm[pos.lawan][1] ? esc(T.nm[pos.lawan][1]) : ''}</small></div>
+    <div class="row" style="justify-content:space-between;margin:12px 0 6px"><span class="kicker" style="color:${warna}">Soal duel ${i + 1} / ${T.n}</span><span class="kicker" id="dt">${D.DETIK}s</span></div>
+    <div class="prog"><i id="bar" style="width:100%;transition:width 1s linear;background:${warna}"></i></div>
+    <div class="qcard card" style="margin-top:14px"><div class="qik">${q.ik}</div><p class="qtx">${esc(q.q)}</p>
+    ${ord.map(o => `<button class="opt" type="button" data-v="${q.o[o][1]}">${esc(q.o[o][0])}</button>`).join('')}</div>
+    <p class="muted" style="text-align:center;font-size:.9rem">${jal === 'A' ? 'Jawab jujur: yang lebih bergantung AI masuk jalur AI, yang lebih cuek masuk jalur cuek.' : jal === 'C' ? 'Di jalur ini, yang lebih cuek AI yang lanjut.' : 'Di jalur ini, yang lebih bergantung AI yang lanjut.'}</p>`;
+  const habis = Math.min(Date.now() + D.DETIK * 1000, T.dl);
+  clearInterval(tmr);
+  const maju = v => { clearInterval(tmr); if (v != null) r.v.push(v); r.i++; tulis(); kirim(); setTimeout(() => { if ($('#dt')) $('#dt').id = ''; cekDuel() }, 170) };
+  tmr = setInterval(() => { const s = Math.max(0, (habis - Date.now()) / 1000); if ($('#dt')) $('#dt').textContent = Math.ceil(s) + 's'; if ($('#bar')) $('#bar').style.width = s / D.DETIK * 100 + '%'; if (s <= 0) maju(null) }, 250);
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (app.dataset.kunci) return; app.dataset.kunci = 1; b.classList.add('pick'); setTimeout(() => delete app.dataset.kunci, 180); maju(+b.dataset.v) });
+}
+// dipanggil saat kontrol berubah: masuk layar duel bila giliran kita, selain itu tampilkan status
+function cekDuel() {
+  const T = CTL && CTL.tur; if (!S.done) return;
+  const pos = T ? AiTur.posisi(T, S.pid) : null, r = T && S.r && S.r.k === T.k ? S.r : null;
+  if (T && pos.main && T.st === 'main' && (!r || r.i < T.n)) { if (!document.getElementById('dt')) duel(T, pos) }
+  else { clearInterval(tmr); tampil() }
+}
+
+if (!S || !S.nm) daftar(); else if (S.kode) sambung(); else if (!S.done) tanya(); else tampil(true);
+</script>
+</body>
+</html>
