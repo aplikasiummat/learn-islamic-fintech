@@ -48,7 +48,7 @@ window.AiKelas = (function () {
     const hasCtl = c => new Promise(res => {
       let done = false; const fin = v => { if (!done) { done = true; c.unsubscribe(base + '/ctl'); c.removeListener('message', onm); res(v) } };
       const onm = (t, m) => { if (t === base + '/ctl' && m.length) fin(true) };
-      c.on('message', onm); c.subscribe(base + '/ctl', { qos: 1 }); setTimeout(() => fin(false), 5000);
+      c.on('message', onm); c.subscribe(base + '/ctl', { qos: 1 }); setTimeout(() => fin(false), h.role === 'host' ? 5000 : 9000);
     });
     let clients = [];
     if (h.role === 'host') {

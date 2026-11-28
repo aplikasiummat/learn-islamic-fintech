@@ -60,6 +60,8 @@ Skrip: `D:\UI Ngajar\PLKI\qa-bursa-syariah\run16-aicheckup.mjs <base> <outdir> <
 | 40 orang | 40 | 2 dtk | 31/31 | 4,4 menit |
 | Live, dummy di Chrome pemateri | 40 | 2,5 dtk acak | Menemukan cacat ketukan berlebih (di bawah) | - |
 | Regresi 40 orang + ketukan berulang | 40 | 1,5 dtk | 33/33 | 4,1 menit |
+| Live kedua, dummy di Chrome pemateri | 40 | 2,5 dtk acak | Menemukan jeda pesan 23 detik (di bawah) | - |
+| Regresi akhir 40 orang | 40 | 1,5 dtk | 33/33 | 4,8 menit |
 
 *Satu label hitung mundur hilang sesaat ketika layar digambar ulang; sudah diperbaiki dan lulus di uji berikutnya.
 
@@ -71,6 +73,8 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 - Panggung dashboard digambar ulang setiap ada jawaban sehingga berkedip; kini hanya digambar ulang saat babak berganti, skor diperbarui di tempat.
 - Ketukan berulang setelah soal duel terakhir menambah jawaban (satu HP dummy mengirim 19 jawaban untuk 4 soal); dashboard lalu menolak seluruh pesan sehingga babak tercatat tanpa skor. Kini HP langsung pindah ke layar menunggu, jawaban berlebih diabaikan di HP, dan dashboard memakai jawaban pertama saja. Ditambah uji regresi ketukan berulang.
 - Bila dashboard hanya tersambung ke satu broker, HP yang hanya mencapai broker lain menyimpulkan "sesi tidak ditemukan". Kini dashboard terus mencoba broker yang gagal dan menerbitkan ulang sesi di sana, dan HP hanya menyimpulkan "tidak ditemukan" bila kedua broker tersambung.
+- Pesan kontrol besar (seluruh bagan + peringkat + skor berjalan) dikirim ulang tiap 1,5-2,5 detik, sehingga broker publik menumpuk antrean: HP baru menerima awal babak 1 setelah 23 detik dan babak tercatat tanpa skor. Kini skor berjalan (kanal L) dan peringkat (kanal R) dikirim lewat pesan kecil bertanda tangan tersendiri; pesan kontrol hanya dikirim saat keadaan berubah. Jeda turun menjadi di bawah 1 detik untuk 40 HP.
+- HP yang gagal menemukan sesi di tengah lonjakan kembali ke formulir. Kini HP mencoba lagi otomatis sampai 8 kali dan menunggu pesan sesi sampai 9 detik.
 - Dengan 40 HP serentak, satu HP lambat tersambung karena broker publik memperlambat lonjakan dari satu IP (sama seperti Wi-Fi kampus). Kini kedua broker dicoba bersamaan dengan pengulangan berjeda acak sampai sekitar 2 menit.
 
 ## 4. Keamanan
@@ -94,7 +98,7 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 
 ## 5. Rilis dan operasi
 
-- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan), v1.17.1 (perbaikan ketukan berlebih dan sambungan broker).
+- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan), v1.17.1 (perbaikan ketukan berlebih dan sambungan broker), v1.17.2 (kanal kecil untuk skor dan peringkat, sambung ulang otomatis).
 - Versi aset dinaikkan setiap berkas JS/CSS berubah (`?v=`), karena Cloudflare menyimpan cache 7 hari.
 
 **Panduan hari H**

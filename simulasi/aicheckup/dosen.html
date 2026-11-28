@@ -14,7 +14,7 @@
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="../saham/lib/qrcode-1.0.0.min.js"></script>
 <script src="data.js?v=3"></script>
-<script src="kelas.js?v=3"></script>
+<script src="kelas.js?v=4"></script>
 <script src="turnamen.js?v=2"></script>
 <script src="efek.js?v=1"></script>
 <script src="aman.js?v=1"></script>
@@ -71,6 +71,7 @@ async function hubung() {
     HK = await Aman.kunci('aicekdosen.key.' + KODE); await pubCtl(); setConn(true);
   } catch (e) { setConn(false, '✕ Gagal tersambung. Periksa internet, lalu muat ulang.') }
 }
+async function pubKecil(k, o) { if (CH && HK) await CH.setPair(k, await Aman.tanda(HK, Object.assign({ t: Date.now() }, o))).catch(() => { }) }
 async function pubCtl() { if (CH && HK) await CH.setCtl(await Aman.tanda(HK, CTL)).catch(() => { }) }
 async function kirimCtl(ubah) { CTL = Object.assign({}, CTL, ubah, { t: Date.now() }); simpan(); await pubCtl(); jadwal() }
 const MAKS = 600, ASAL = ['Mahasiswa', 'Dosen', 'Tendik / Staf', 'Tamu'];
@@ -176,7 +177,8 @@ function kirimLb(S) {
   const r = {}; S.forEach((x, i) => r[x.id] = i + 1);
   const sig = S.map(x => x.id + x.q).join();
   if (sig === lbKirim || !CH) return; lbKirim = sig;
-  clearTimeout(kirimLb.t); kirimLb.t = setTimeout(() => kirimCtl({ lb: { n: S.length, r } }), 2500);
+  // peringkat dikirim lewat kanal kecil tersendiri (bukan pesan kontrol besar) supaya broker tidak menumpuk antrean
+  clearTimeout(kirimLb.t); kirimLb.t = setTimeout(() => pubKecil('R', { n: S.length, r }), 2500);
 }
 
 /* ---------- turnamen ---------- */
@@ -189,8 +191,8 @@ function mulaiTurnamen() {
 // skor sementara tiap pemain dikirim ke HP supaya peserta melihat lawannya bergerak
 function kirimLive(T, J) {
   const s = {}; AiTur.pemain(T).forEach(id => { const v = J[id] || []; s[id] = [v.length, v.length ? D.indeks(v) : null] });
-  const sig = T.k + JSON.stringify(s); if (sig === liveKirim || Date.now() - liveT < 1500) return;
-  liveKirim = sig; liveT = Date.now(); CTL = Object.assign({}, CTL, { live: { k: T.k, s }, t: Date.now() }); pubCtl();
+  const sig = T.k + JSON.stringify(s); if (sig === liveKirim || Date.now() - liveT < 1200) return;
+  liveKirim = sig; liveT = Date.now(); pubKecil('L', { k: T.k, t0: T.t0, s });
 }
 function skorJ(J, id) { const v = J && J[id] || []; return v.length ? D.indeks(v) : null }
 function jawabanBabak(T) { const J = {}; AiTur.pemain(T).forEach(id => { const r = P[id] && P[id].r; if (r && r.k === T.k && r.t0 === T.t0) J[id] = r.v.slice(0, T.n) }); return J }
@@ -221,7 +223,7 @@ setInterval(() => {
   if (T.st === 'main') {
     const J = jawabanBabak(T), ids = AiTur.pemain(T);
     const lengkap = ids.every(id => J[id] && J[id].length >= T.n);
-    if (lengkap || Date.now() > T.dl) { AiTur.tutup(T, J); kirimCtl({ tur: T, live: null }) }
+    if (lengkap || Date.now() > T.dl) { AiTur.tutup(T, J); kirimCtl({ tur: T }) }
     else { tickPanggung(T, J); kirimLive(T, J) }
   } else if (T.st === 'hasil') {
     if (CFG.auto && Date.now() > T.lanjutT) { AiTur.lanjut(T); kirimCtl({ tur: T }) } else tickPanggung(T);

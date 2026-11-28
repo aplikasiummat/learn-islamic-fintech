@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="ac.css?v=3">
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="data.js?v=3"></script>
-<script src="kelas.js?v=3"></script>
+<script src="kelas.js?v=4"></script>
 <script src="turnamen.js?v=2"></script>
 <script src="efek.js?v=1"></script>
 <script src="aman.js?v=1"></script>
@@ -32,7 +32,7 @@ const KEY = 'aicek.state';
 const muat = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null } catch (e) { return null } };
 const tulis = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } };
 const urlKode = AiKelas.cleanCode(new URLSearchParams(location.search).get('kelas') || '');
-let S = muat(), CH = null, CTL = null, PK = null, pesanLama = '', tmr = null;
+let S = muat(), CH = null, CTL = null, PK = null, LIVE = null, LB = null, pesanLama = '', tmr = null;
 if (S && urlKode && S.kode !== urlKode) S = null; // kode baru di URL = sesi baru
 
 // acak urutan pilihan secara stabil per peserta
@@ -71,6 +71,7 @@ function daftar(err) {
 /* ---------- koneksi ---------- */
 let kirimT = null;
 function kirim(segera) { if (!CH || !PK) return; clearTimeout(kirimT); kirimT = setTimeout(async () => CH.setStatus(S.pid, await Aman.tanda(PK, { nm: S.nm, un: S.un, a: S.a, done: S.done, dt: S.dt, r: S.r, t: Date.now() })).catch(() => { }), segera ? 0 : 250) }
+let coba = 0;
 async function sambung() {
   app.innerHTML = `<div class="card" style="text-align:center"><div class="spin"></div><p>Menyambung ke sesi <b>${esc(S.kode)}</b> ...</p><small class="muted" id="tryN"></small></div>`;
   setConn(false, '○ menyambung ...');
@@ -81,10 +82,27 @@ async function sambung() {
       const v = await Aman.periksa(m); if (!v) return;
       if (!S.hostPk) { S.hostPk = v.pk; tulis() } else if (S.hostPk !== v.pk) return;
       if (CTL && (v.o.t || 0) < (CTL.t || 0)) return;
-      CTL = v.o; onCtl() }, onConn: on => setConn(on) });
-    setConn(true); kirim(true);
+      CTL = v.o; onCtl() },
+      // kanal kecil dari dashboard: L = skor duel berjalan, R = peringkat; juga harus bertanda tangan dashboard yang sama
+      onPair: async (k, m) => {
+        const v = await Aman.periksa(m); if (!v || !S.hostPk || v.pk !== S.hostPk) return;
+        if (k === 'L') { if (LIVE && v.o.t < LIVE.t) return; LIVE = v.o; const T = CTL && CTL.tur, pos = T && AiTur.posisi(T, S.pid); if (T && pos && pos.main && $('#papan')) $('#papan').innerHTML = papanSkor(T, pos) }
+        else if (k === 'R') { if (LB && v.o.t < LB.t) return; LB = v.o; if (S.done && !(CTL && CTL.tur && AiTur.posisi(CTL.tur, S.pid).main && CTL.tur.st === 'main')) tampil() }
+      }, onConn: on => setConn(on) });
+    coba = 0; setConn(true); kirim(true);
     if (!S.done) tanya(); else cekDuel();
-  } catch (e) { CH = null; daftar(e.message === 'notfound' ? 'Kode sesi tidak ditemukan. Periksa kode di layar.' : 'Tidak bisa tersambung. Periksa internet, lalu coba lagi.') }
+  } catch (e) {
+    CH = null;
+    // Jaringan ramai bisa membuat sesi terlambat ditemukan: coba lagi otomatis beberapa kali sebelum kembali ke formulir
+    if (++coba < 8) {
+      app.innerHTML = `<div class="card" style="text-align:center"><div class="spin"></div><p>Jaringan sedang ramai. Mencoba lagi otomatis ...</p><small class="muted">percobaan ${coba + 1} dari 8</small><button class="btn ghost sm" id="ubahKode" type="button" style="width:100%;margin-top:14px">Ubah kode sesi</button></div>`;
+      $('#ubahKode').onclick = () => { coba = 99; daftar() };
+      setTimeout(() => { if (coba < 8) sambung() }, 2000 + Math.random() * 2000);
+      return;
+    }
+    coba = 0;
+    daftar(e.message === 'notfound' ? 'Kode sesi tidak ditemukan. Periksa kode di layar.' : 'Tidak bisa tersambung. Periksa internet, lalu coba lagi.')
+  }
 }
 function onCtl() {
   if (CTL.pesan && CTL.pesan !== pesanLama) { if (pesanLama) toast('📣 ' + CTL.pesan.replace(/ \w{3}$/, '')); pesanLama = CTL.pesan }
@@ -136,13 +154,13 @@ function animasiGauge(ix, cepat) {
 let terakhir = '', sudahAnimasi = false;
 function tampil(baru) {
   const T = CTL && CTL.tur, pos = T ? AiTur.posisi(T, S.pid) : null;
-  const ix = D.indeks(S.a), k = D.kat(ix), rank = CTL && CTL.lb && CTL.lb.r[S.pid];
-  const sig = JSON.stringify([!!(CTL && CTL.org), ix, rank, CTL && CTL.lb && CTL.lb.n, T && [T.k, T.st, T.umum], pos, !!(CTL && CTL.mulaiDl)]);
+  const ix = D.indeks(S.a), k = D.kat(ix), rank = LB && LB.r[S.pid];
+  const sig = JSON.stringify([!!(CTL && CTL.org), ix, rank, LB && LB.n, T && [T.k, T.st, T.umum], pos, !!(CTL && CTL.mulaiDl)]);
   if (sig === terakhir && !baru) return; terakhir = sig;
   app.innerHTML = `<div class="card" style="text-align:center">${gauge(k.c)}
       <span class="kat pop" style="background:${k.c}22;color:${k.c};border:1px solid ${k.c}">${k.ik} ${k.nm}</span>
       <p style="margin:14px 0 0;color:#dbe6f6">${esc(k.pesan)}</p>
-      ${rank ? `<div class="rank"><span>Peringkat ketergantungan</span><b>#${rank}</b><small>dari ${CTL.lb.n} peserta</small></div>` : ''}</div>
+      ${rank ? `<div class="rank"><span>Peringkat ketergantungan</span><b>#${rank}</b><small>dari ${LB.n} peserta</small></div>` : ''}</div>
     ${statusDuel(T, pos)}
     ${S.kode ? '' : '<button class="btn sm ghost" id="ulang" type="button" style="width:100%">↺ Ulangi check-up</button>'}`;
   animasiGauge(ix, sudahAnimasi); sudahAnimasi = true;
@@ -213,7 +231,7 @@ function cekHasilBaru() {
 /* ---------- layar duel ---------- */
 function papanSkor(T, pos) {
   const jal = pos.jalur, mine = S.r && S.r.v.length ? D.indeks(S.r.v) : null;
-  const lv = CTL.live && CTL.live.k === T.k && CTL.live.s[pos.lawan], his = lv && lv[0] ? lv[1] : null, hisN = lv ? lv[0] : 0;
+  const lv = LIVE && LIVE.k === T.k && LIVE.t0 === T.t0 && LIVE.s[pos.lawan], his = lv && lv[0] ? lv[1] : null, hisN = lv ? lv[0] : 0;
   const naik = jal !== 'C';
   let st = '<span class="muted">mulai!</span>';
   if (mine != null && his != null) st = mine === his ? '<span class="lead eq">SERI</span>' : ((naik ? mine > his : mine < his) ? '<span class="lead up">UNGGUL ▲</span>' : '<span class="lead dn">TERTINGGAL ▼</span>');
