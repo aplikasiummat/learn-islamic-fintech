@@ -2,30 +2,35 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard AI Check-Up</title>
 <link rel="icon" href="../../assets/logo-tazkia.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ac.css?v=1">
+<link rel="stylesheet" href="ac.css?v=3">
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="../saham/lib/qrcode-1.0.0.min.js"></script>
-<script src="data.js?v=1"></script>
-<script src="kelas.js?v=1"></script>
-<script src="turnamen.js?v=1"></script>
+<script src="data.js?v=3"></script>
+<script src="kelas.js?v=2"></script>
+<script src="turnamen.js?v=2"></script>
+<script src="efek.js?v=1"></script>
+<script src="aman.js?v=1"></script>
 </head>
 <body>
 <canvas id="konfeti"></canvas>
-<div class="top"><a class="chip" href="index.html">☰ Menu</a><div class="t">Dashboard Pemateri · <span>AI Check-Up</span></div><span class="chip off" id="conn">○ Belum ada sesi</span><button class="chip" type="button" id="proj">📽️ Mode layar</button></div>
+<div class="top"><a class="chip" href="index.html">☰ Menu</a><div class="t">Dashboard Pemateri · <span>AI Check-Up</span></div><span class="chip jam" id="jam" title="Target seluruh permainan 10 menit">⏱ 00:00 / 10:00</span><span class="chip off" id="conn">○ Belum ada sesi</span><button class="chip" type="button" id="suara" aria-label="Suara">🔊</button><button class="chip" type="button" id="proj">📽️ Mode layar</button></div>
 <div class="wrap" id="app"></div>
 <script>
 'use strict';
 const D = window.AICHECK, $ = s => document.querySelector(s), app = $('#app');
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get(k, d) { try { const v = localStorage.getItem('aicekdosen.' + k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('aicekdosen.' + k, JSON.stringify(v)) } catch (e) { } } };
-let CH = null, KODE = store.get('kode', ''), CTL = store.get('ctl', null), P = store.get('peserta', {}), CFG = store.get('cfg', { n: 4, auto: true }), hapusT = store.get('hapusT', 0);
-let lbKirim = '', tickerTxt = '', juaraTampil = store.get('juaraTampil', false);
+let CH = null, KODE = store.get('kode', ''), CTL = store.get('ctl', null), P = store.get('peserta', {}), CFG = Object.assign({ n: 0, auto: true, autoMulai: true, batas: 210 }, store.get('cfg', {})), hapusT = store.get('hapusT', 0);
+let HK = null, autoTxt = '', tikMulai = 0, lbKirim = '', tickerTxt = '', juaraTampil = store.get('juaraTampil', false), liveKirim = '', liveT = 0, tahapLalu = '', popT = 0;
+const BATAS = 600; // seluruh permainan ditargetkan selesai dalam 10 menit
 const JALUR = { A: ['⚔️', 'Babak Penyisihan', '#e2b552'], W: ['🤖', 'Jalur Tergantung AI', 'var(--ai)'], C: ['🌿', 'Jalur Cuek AI', 'var(--cuek)'] };
 $('#proj').onclick = () => { document.body.classList.toggle('proj'); if (document.body.classList.contains('proj')) document.documentElement.requestFullscreen?.().catch(() => { }); else document.exitFullscreen?.().catch(() => { }) };
 
@@ -42,8 +47,8 @@ function awal() {
     <button class="btn gold" id="baru" type="button" style="font-size:1.3rem;min-height:70px;min-width:320px">▶ Buka sesi</button>
     <details style="margin-top:26px"><summary class="muted" style="cursor:pointer">Buka lagi sesi yang sudah ada</summary>
       <div class="row" style="justify-content:center;margin-top:12px"><input id="kd" placeholder="Kode sesi" maxlength="8" style="max-width:240px;text-transform:uppercase;font-family:'JetBrains Mono',monospace" value="${esc(KODE)}"><button class="btn" id="buka" type="button">Buka</button></div></details></div>`;
-  const ctlBaru = () => ({ judul: 'Apel Pagi Universitas Tazkia', buka: true, pesan: '', tur: null, lb: null, t: Date.now() });
-  $('#baru').onclick = () => { KODE = AiKelas.newCode(); P = {}; hapusT = 0; juaraTampil = false; CTL = ctlBaru(); simpan(); hubung() };
+  const ctlBaru = () => ({ judul: 'Apel Pagi Universitas Tazkia', buka: true, pesan: '', tur: null, lb: null, mulai: Date.now(), t: Date.now() });
+  $('#baru').onclick = () => { Efek.buka(); Efek.gong(); KODE = AiKelas.newCode(); P = {}; hapusT = 0; juaraTampil = false; CTL = ctlBaru(); simpan(); hubung() };
   $('#buka').onclick = () => { const k = AiKelas.cleanCode($('#kd').value); if (k.length < 4) return; if (k !== KODE) { P = {}; hapusT = 0; CTL = null } KODE = k; CTL = CTL || ctlBaru(); simpan(); hubung() };
 }
 
@@ -53,13 +58,32 @@ async function hubung() {
     if (CH) CH.close();
     CH = await AiKelas.join(KODE, {
       role: 'host',
-      onStatus: (id, o) => { if (o && (o.t || 0) < hapusT) return; const lama = P[id]; if (o) P[id] = o; else delete P[id]; if (o && o.done && !(lama && lama.done)) tickerTxt = `${o.nm} baru selesai · indeks ${o.q} ${D.kat(o.q).ik}`; jadwal() },
+      onStatus: async (id, m) => {
+        // abaikan penghapusan dari jaringan (hanya dashboard yang boleh mengosongkan peserta) dan pesan tak bertanda tangan
+        if (!m || !/^[A-Z0-9]{10}$/.test(id)) return;
+        const v = await Aman.periksa(m); if (!v) return;
+        const lama = P[id]; if (lama && lama.pk !== v.pk) return; // id ini sudah dikunci ke HP lain
+        if (!lama && Object.keys(P).length >= MAKS) return;
+        const o = bersihkan(v.o); if (!o || o.t < hapusT || (lama && o.t < lama.t)) return;
+        o.pk = v.pk; o.j = (lama && lama.j) || Date.now(); o.jd = (lama && lama.jd) || (o.done ? Date.now() : 0); P[id] = o; if (o && !lama && Date.now() - popT > 120) { popT = Date.now(); Efek.pop() } if (o && o.done && !(lama && lama.done)) tickerTxt = `${o.nm} baru selesai · indeks ${o.q} ${D.kat(o.q).ik}`; jadwal() },
       onConn: on => setConn(on),
     });
-    await CH.setCtl(CTL); setConn(true);
+    HK = await Aman.kunci('aicekdosen.key.' + KODE); await pubCtl(); setConn(true);
   } catch (e) { setConn(false, '✕ Gagal tersambung. Periksa internet, lalu muat ulang.') }
 }
-async function kirimCtl(ubah) { CTL = Object.assign({}, CTL, ubah, { t: Date.now() }); simpan(); if (CH) await CH.setCtl(CTL).catch(() => { }); jadwal() }
+async function pubCtl() { if (CH && HK) await CH.setCtl(await Aman.tanda(HK, CTL)).catch(() => { }) }
+async function kirimCtl(ubah) { CTL = Object.assign({}, CTL, ubah, { t: Date.now() }); simpan(); await pubCtl(); jadwal() }
+const MAKS = 600, ASAL = ['Mahasiswa', 'Dosen', 'Tendik / Staf', 'Tamu'];
+const nilaiSah = (a, n) => Array.isArray(a) && a.length <= n && a.every(x => Number.isInteger(x) && x >= 0 && x <= 3);
+// validasi ulang semua masukan peserta; indeks dihitung ulang di sini, bukan dipercaya dari HP
+function bersihkan(o) {
+  if (!o || typeof o !== 'object') return null;
+  const nm = String(o.nm || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  if (nm.length < 2 || !nilaiSah(o.a, D.SOAL.length)) return null;
+  const done = o.a.length === D.SOAL.length, x = { nm, un: ASAL.includes(o.un) ? o.un : 'Tamu', a: o.a.slice(), i: o.a.length, done, q: done ? D.indeks(o.a) : null, dt: Math.max(0, Math.min(36e5, +o.dt || 0)), t: +o.t || 0, r: null };
+  if (o.r && Number.isInteger(o.r.k) && nilaiSah(o.r.v, 5)) x.r = { k: o.r.k, t0: +o.r.t0 || 0, v: o.r.v.slice(), i: Math.min(5, +o.r.i || 0) };
+  return x;
+}
 
 let tunda = null; function jadwal() { if (!tunda) tunda = setTimeout(() => { tunda = null; simpan(); renderData() }, 350) }
 const rows = () => Object.entries(P).map(([id, o]) => Object.assign({ id }, o));
@@ -72,16 +96,20 @@ function render() {
     <div class="card"><div class="kicker">Kode sesi</div><div class="code">${KODE}</div>
       <p style="color:#dbe6f6;margin:10px 0 4px">Peserta membuka <b>learnislamicfintech.tazkia.ac.id/simulasi/aicheckup</b> lalu mengetik kode ini, atau memindai QR.</p>
       <p style="word-break:break-all;margin:0 0 12px"><a href="${urlMain()}" target="_blank" rel="noopener">${esc(urlMain())}</a></p>
-      <div class="row"><label style="margin:0">Soal per duel</label><select id="cfgN" style="width:auto">${[3, 4, 5].map(n => `<option value="${n}"${CFG.n === n ? ' selected' : ''}>${n} soal · ±${Math.round(n * D.DETIK / 60 * 10 + 2) / 10} menit</option>`).join('')}</select>
+      <div class="row"><label style="margin:0">Soal per duel</label><select id="cfgN" style="width:auto"><option value="0"${!CFG.n ? ' selected' : ''}>Otomatis, muat 10 menit</option>${[2, 3, 4].map(n => `<option value="${n}"${CFG.n === n ? ' selected' : ''}>${n} soal</option>`).join('')}</select>
         <label style="margin:0"><input type="checkbox" id="cfgAuto" style="width:auto;margin-right:6px"${CFG.auto ? ' checked' : ''}>Babak berikutnya otomatis</label></div>
+      <div class="row" style="margin-top:8px"><label style="margin:0"><input type="checkbox" id="cfgMulai" style="width:auto;margin-right:6px"${CFG.autoMulai ? ' checked' : ''}>Duel mulai otomatis saat semua selesai, paling lambat</label><select id="cfgBatas" style="width:auto">${[150, 180, 210, 240].map(n => `<option value="${n}"${CFG.batas === n ? ' selected' : ''}>${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')} menit</option>`).join('')}</select></div>
       <div class="row" style="margin-top:12px"><input id="pesan" placeholder="Pengumuman ke semua HP peserta" maxlength="120" style="flex:3"><button class="btn sm" id="kirimP" type="button">📣 Kirim</button></div>
       <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="csv" type="button">⬇️ Unduh CSV</button><button class="btn ghost sm" id="bersih" type="button">🧹 Kosongkan peserta</button><button class="btn ghost sm" id="tutup" type="button">Ganti sesi</button></div></div>
     <div class="card" style="text-align:center"><div id="qr"></div><p class="muted" style="margin:8px 0 0">Pindai untuk ikut</p></div>
   </div>
+  <div id="stageBox"></div>
   <div id="data"></div>`;
   if (window.QRCode) new QRCode($('#qr'), { text: urlMain(), width: 230, height: 230 });
   $('#cfgN').onchange = e => { CFG.n = +e.target.value; simpan() };
   $('#cfgAuto').onchange = e => { CFG.auto = e.target.checked; simpan() };
+  $('#cfgMulai').onchange = e => { CFG.autoMulai = e.target.checked; simpan() };
+  $('#cfgBatas').onchange = e => { CFG.batas = +e.target.value; simpan() };
   $('#kirimP').onclick = () => { const t = $('#pesan').value.trim(); if (t) kirimCtl({ pesan: t + ' ' + Date.now().toString(36).slice(-3) }) };
   $('#csv').onclick = csv;
   $('#bersih').onclick = () => { if (!konfirmasi('bersih', '🧹 Kosongkan peserta', 'Klik lagi untuk menghapus semua')) return; hapusT = Date.now(); Object.keys(P).forEach(id => CH && CH.clear(id)); P = {}; kirimCtl({ tur: null, lb: null }) };
@@ -92,6 +120,22 @@ const klik = {};
 function konfirmasi(id, asli, tanya) { const b = $('#' + id); if (Date.now() - (klik[id] || 0) < 4000) { klik[id] = 0; return true } klik[id] = Date.now(); b.textContent = tanya; setTimeout(() => { if ($('#' + id)) $('#' + id).textContent = asli }, 4000); return false }
 
 /* ---------- tampilan data ---------- */
+function kartuOrg(K, besar) {
+  if (!K) return '';
+  return `<div class="card org" style="border-color:${K.c}">
+    <div class="kicker">🏛️ Kesimpulan organisasi · ${K.n} peserta</div>
+    <div class="orgtop"><div class="orgix" style="color:${K.c}">${K.rata}<small>rata-rata indeks</small></div>
+      <div><h2 style="color:${K.c};margin:0 0 6px;font-size:${besar ? '2.2rem' : '1.5rem'}">${K.ik} ${K.nm}</h2><p style="margin:0;color:#dbe6f6">${K.teks}</p></div></div>
+    <div class="orgbar"><i style="width:${K.cuek}%;background:var(--cuek)"></i><i style="width:${100 - K.cuek - K.tinggi}%;background:var(--gold)"></i><i style="width:${K.tinggi}%;background:var(--ai)"></i></div>
+    <div class="row muted" style="justify-content:space-between;font-size:.9rem"><span>🌿 ${K.cuek}% cuek AI</span><span>🤖 ${K.tinggi}% ketergantungan tinggi</span></div>
+    <div class="orggrid">
+      <div><h3>Per kelompok</h3>${K.grup.map(([g, n, m]) => `<div class="orgrow"><span>${esc(g)} <small class="muted">(${n})</small></span><i><b style="width:${m}%;background:${D.kat(m).c}"></b></i><em>${m}</em></div>`).join('')}</div>
+      <div><h3>Paling bergantung pada AI</h3>${K.atas.map(([i, m]) => `<div class="orgq"><span>${D.SOAL[i].ik}</span>${esc(D.SOAL[i].q)} <b style="color:var(--ai)">${m}</b></div>`).join('')}
+        <h3 style="margin-top:12px">Masih paling mandiri</h3>${K.bawah.map(([i, m]) => `<div class="orgq"><span>${D.SOAL[i].ik}</span>${esc(D.SOAL[i].q)} <b style="color:var(--cuek)">${m}</b></div>`).join('')}</div>
+    </div>
+    <p class="orgsaran">💡 ${K.saran}</p></div>`;
+}
+
 function renderData() {
   const box = $('#data'); if (!box) return;
   const R = rows(), S = selesai(), T = CTL.tur;
@@ -105,13 +149,16 @@ function renderData() {
   const warna = v => v == null ? '#0a1730' : `hsl(${150 - v / 3 * 150},65%,${22 + v / 3 * 14}%)`;
   const tertinggi = per.map((v, i) => [v, i]).filter(x => x[0] != null).sort((a, b) => b[0] - a[0])[0];
   if ($('#gabung')) $('#gabung').style.display = T ? 'none' : '';
+  // panggung duel hanya digambar ulang bila babak/tahap berubah; skor langsung diperbarui oleh tickPanggung
+  const sb = $('#stageBox'), sig = T ? [T.id, T.k, T.st, T.umum, juaraTampil, T.hist.length].join('|') : '';
+  if (sb && sb.dataset.sig !== sig) { sb.dataset.sig = sig; sb.innerHTML = T ? panggung(T) : ''; bindPanggung(); if (T && T.st === 'main') tickPanggung(T, jawabanBabak(T)) }
   box.innerHTML = `
-  ${T ? panggung(T) : ''}
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="kicker">Tahap 1 · Check-up 15 pertanyaan</div><h2 style="margin:4px 0 0">Papan Ketergantungan AI</h2></div>
       ${T ? '' : `<button class="btn gold" id="mulaiT" type="button" style="font-size:1.15rem;min-height:60px"${S.length < 2 ? ' disabled' : ''}>⚔️ Tutup check-up, mulai duel (${S.length} peserta)</button>`}</div>
     <div class="kpi" style="margin-top:14px"><div><b>${R.length}</b><small>bergabung</small></div><div><b>${R.filter(r => !r.done).length}</b><small>sedang menjawab</small></div><div><b>${S.length}</b><small>selesai</small></div><div><b style="color:${S.length ? D.kat(rata).c : 'inherit'}">${S.length ? rata : '–'}</b><small>rata-rata indeks</small></div></div>
-    <p class="ticker" style="margin:12px 0 0">${esc(tickerTxt)}</p>
+    <p class="ticker" style="margin:12px 0 0">${esc(tickerTxt)} <span id="autoTx" style="float:right;color:var(--gold2)">${esc(autoTxt)}</span></p>
+    ${T ? '' : `<div class="wall">${R.slice().sort((a, b) => b.j - a.j).slice(0, 60).map(r => `<span class="${r.done ? 'ok' : ''}">${r.done ? '✓ ' : ''}${esc(r.nm)}</span>`).join('')}</div>`}
   </div>
   <div class="grid2">
     <div class="card lb"><div class="w"><h3 style="color:var(--ai)">🤖 Paling Bergantung</h3><ol>${atas.map((r, i) => li(r, i + 1)).join('') || '<li class="muted" style="display:block">Menunggu peserta ...</li>'}</ol></div>
@@ -120,8 +167,8 @@ function renderData() {
       <h3 style="margin-top:20px">Peta 15 pertanyaan</h3><div class="hq">${per.map((v, i) => `<div title="${esc(D.SOAL[i].q)}" style="background:${warna(v)}">${i + 1}</div>`).join('')}</div>
       <p class="muted" style="margin:8px 0 0;font-size:.92rem">${tertinggi ? `Paling bergantung: <b style="color:#fff">no. ${tertinggi[1] + 1}</b>, ${esc(D.SOAL[tertinggi[1]].q)}` : 'Hijau = mandiri, merah = bergantung.'}</p></div>
   </div>`;
+  if (S.length >= 2) box.insertAdjacentHTML('beforeend', kartuOrg(D.kesimpulan(S.map(r => ({ q: r.q, un: r.un, a: r.a })))));
   if ($('#mulaiT')) $('#mulaiT').onclick = mulaiTurnamen;
-  bindPanggung();
   kirimLb(S);
 }
 function kirimLb(S) {
@@ -134,17 +181,47 @@ function kirimLb(S) {
 /* ---------- turnamen ---------- */
 function mulaiTurnamen() {
   const S = selesai(); if (S.length < 2) return;
-  const T = AiTur.mulai(S.map(r => ({ id: r.id, nm: r.nm, un: r.un, q: r.q, dt: r.dt })), CFG.n);
-  juaraTampil = false; kirimCtl({ tur: T, buka: false }); window.scrollTo({ top: 0, behavior: 'smooth' });
+  const lewat = (Date.now() - (CTL.mulai || Date.now())) / 1000, n = CFG.n || AiTur.rencana(S.length, Math.max(150, BATAS - lewat - 20));
+  const T = AiTur.mulai(S.map(r => ({ id: r.id, nm: r.nm, un: r.un, q: r.q, dt: r.dt })), n);
+  juaraTampil = false; kirimCtl({ tur: T, buka: false, mulaiDl: null }); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function jawabanBabak(T) { const J = {}; AiTur.pemain(T).forEach(id => { const r = P[id] && P[id].r; if (r && r.k === T.k) J[id] = r.v.slice(0, T.n) }); return J }
+// skor sementara tiap pemain dikirim ke HP supaya peserta melihat lawannya bergerak
+function kirimLive(T, J) {
+  const s = {}; AiTur.pemain(T).forEach(id => { const v = J[id] || []; s[id] = [v.length, v.length ? D.indeks(v) : null] });
+  const sig = T.k + JSON.stringify(s); if (sig === liveKirim || Date.now() - liveT < 1500) return;
+  liveKirim = sig; liveT = Date.now(); CTL = Object.assign({}, CTL, { live: { k: T.k, s }, t: Date.now() }); pubCtl();
+}
+function skorJ(J, id) { const v = J && J[id] || []; return v.length ? D.indeks(v) : null }
+function jawabanBabak(T) { const J = {}; AiTur.pemain(T).forEach(id => { const r = P[id] && P[id].r; if (r && r.k === T.k && r.t0 === T.t0) J[id] = r.v.slice(0, T.n) }); return J }
+const mmss = s => Math.floor(s / 60).toString().padStart(2, '0') + ':' + Math.floor(s % 60).toString().padStart(2, '0');
 setInterval(() => {
-  const T = CTL && CTL.tur; if (!T) return;
+  if (!CTL || !KODE) return;
+  const lewat = (Date.now() - (CTL.mulai || Date.now())) / 1000, jam = $('#jam');
+  if (jam && !(CTL.tur && CTL.tur.st === 'juara')) { jam.textContent = '⏱ ' + mmss(lewat) + ' / 10:00'; jam.classList.toggle('telat', lewat > BATAS - 60) }
+  const T = CTL.tur;
+  if (!T) {
+    // mulai duel otomatis: semua yang bergabung sudah selesai (dan tidak ada yang baru masuk 12 detik), atau batas waktu check-up habis
+    // semua selesai: beri 15 detik untuk menikmati hasil dan peringkat; paling lambat batas waktu check-up
+    const R = rows(), S = R.filter(r => r.done), awal = Math.min(...R.map(r => r.j || Date.now())), tx = $('#autoTx');
+    let target = null;
+    if (CFG.autoMulai && S.length >= 2) {
+      target = awal + CFG.batas * 1000;
+      if (S.length === R.length) target = Math.min(target, Math.max(...S.map(r => r.jd || Date.now())) + 15000);
+    }
+    const sisa = target ? Math.ceil((target - Date.now()) / 1000) : null;
+    autoTxt = sisa != null ? (S.length === R.length ? '✅ Semua selesai! ' : '') + '⚔️ Duel dimulai dalam ' + mmss(Math.max(0, sisa)) : '';
+    if (tx) tx.textContent = sisa != null ? (S.length === R.length ? '✅ Semua selesai! ' : '') + '⚔️ Duel dimulai dalam ' + mmss(Math.max(0, sisa)) : '';
+    if (target && Math.abs((CTL.mulaiDl || 0) - target) > 1500) kirimCtl({ mulaiDl: target });
+    if (!target && CTL.mulaiDl) kirimCtl({ mulaiDl: null });
+    if (sisa != null && sisa <= 5 && sisa > 0 && sisa !== tikMulai) { tikMulai = sisa; Efek.tik(sisa === 1) }
+    if (target && Date.now() >= target) mulaiTurnamen();
+    return;
+  }
   if (T.st === 'main') {
     const J = jawabanBabak(T), ids = AiTur.pemain(T);
     const lengkap = ids.every(id => J[id] && J[id].length >= T.n);
-    if (lengkap || Date.now() > T.dl) { AiTur.tutup(T, J); kirimCtl({ tur: T }) }
-    else tickPanggung(T, J);
+    if (lengkap || Date.now() > T.dl) { AiTur.tutup(T, J); kirimCtl({ tur: T, live: null }) }
+    else { tickPanggung(T, J); kirimLive(T, J) }
   } else if (T.st === 'hasil') {
     if (CFG.auto && Date.now() > T.lanjutT) { AiTur.lanjut(T); kirimCtl({ tur: T }) } else tickPanggung(T);
   }
@@ -157,16 +234,22 @@ function kartu(T, j, d, live) {
   const sisi = (id, s) => {
     let cls = '';
     if (!live) cls = j === 'A' ? (id === w ? 'toW' : 'toC') : (id === w ? 'win' : '');
-    const nilai = live ? `<b data-p="${id}">${(live[id] || []).length}/${T.n}</b>` : `<b>${s == null ? '–' : s}</b>`;
+    const nilai = live ? `<b data-p="${id}" data-j="${j}">${skorJ(live, id) ?? '–'}<small class="muted" style="font-weight:400"> ${(live[id] || []).length}/${T.n}</small></b>` : `<b>${s == null ? '–' : s}</b>`;
     return `<div class="${cls}"><span>${j === 'A' && !live ? (id === w ? '🤖 ' : '🌿 ') : ''}${esc(nm(T, id))}</span>${nilai}</div>`;
   };
-  return `<div class="duel">${sisi(a, sa)}${sisi(b, sb)}</div>`;
+  return `<div class="duel" style="--i:${kartu.i = (kartu.i || 0) + 1}">${sisi(a, sa)}${sisi(b, sb)}${live ? `<div class="bar2" data-bar="${a}|${b}"><i style="width:50%;background:${j === 'C' ? 'var(--cuek)' : j === 'W' ? 'var(--ai)' : 'var(--gold)'}"></i></div>` : ''}</div>`;
 }
 function daftarKartu(T, j, list, live) {
-  const MAX = 30; const tampil = list.slice(0, MAX).map(d => kartu(T, j, d, live)).join('');
+  kartu.i = 0; const MAX = 30; const tampil = list.slice(0, MAX).map(d => kartu(T, j, d, live)).join('');
   return `<div class="duels">${tampil}</div>${list.length > MAX ? `<div class="more">+ ${list.length - MAX} duel lainnya</div>` : ''}`;
 }
+function bunyiTahap(T) {
+  const tg = T.id + T.k + T.st + (T.umum ? 'u' : '');
+  if (tg === tahapLalu) return; const awal = !tahapLalu; tahapLalu = tg; if (awal) return;
+  if (T.st === 'main') Efek.gong(); else if (T.st === 'hasil') { Efek.whoosh(); setTimeout(() => Efek.menang(), 250) } else if (T.st === 'juara' && !T.umum) Efek.drum(1.5);
+}
 function panggung(T) {
+  bunyiTahap(T);
   const fin = T.st === 'juara' ? T.hist.at(-1) : null;
   let judul, isi = '', aksi = '';
   if (T.st === 'main') {
@@ -189,14 +272,14 @@ function panggung(T) {
     judul = '🏆 Juara AI Check-Up';
     const jf = j => fin && fin[j] && fin[j][0] ? fin[j][0] : null;
     isi = `<div class="final">${['W', 'C'].map(j => jf(j) ? finalBox(T, j, jf(j), null, juaraTampil) : juaraTunggal(T, j)).join('')}</div>
-      ${juaraTampil ? '' : '<div style="text-align:center;margin-top:18px"><button class="btn gold" id="ungkap" type="button" style="font-size:1.3rem;min-height:66px;min-width:300px">🥁 Umumkan juara</button></div>'}`;
+      ${juaraTampil ? `<div style="margin-top:18px">${kartuOrg(CTL.org, true)}</div>` : '<div style="text-align:center;margin-top:18px"><button class="btn gold" id="ungkap" type="button" style="font-size:1.3rem;min-height:66px;min-width:300px">🥁 Umumkan juara</button></div>'}`;
     aksi = `<button class="btn ghost sm" id="csvT" type="button">⬇️ CSV</button><button class="btn ghost sm" id="ulangT" type="button">↺ Ulangi duel</button>`;
   }
   return `<div class="card stage" id="stage"><div class="row" style="justify-content:space-between"><div><div class="kicker">Tahap 2 · Duel</div><h2 class="foil" style="margin:4px 0 0">${judul}</h2></div><div class="row">${aksi}</div></div><div style="margin-top:14px">${isi}</div></div>`;
 }
 function finalBox(T, j, d, live, buka) {
   const [a, b, sa, sb, w] = d, k = j === 'C' ? 'c' : 'w';
-  const p = (id, s) => `<div class="p${buka && id === w ? ' juara' : ''}">${buka && id === w ? `<div class="champ">${j === 'C' ? '🌿' : '🤖'}</div>` : ''}<b>${esc(nm(T, id))}</b><small class="muted">${esc(T.nm[id][1])}</small><div class="s"${live ? ` data-p="${id}"` : ''}>${live ? (live[id] || []).length + '/' + T.n : buka ? (s == null ? '–' : s) : '<span class="drum">?</span>'}</div></div>`;
+  const p = (id, s) => `<div class="p${buka && id === w ? ' juara' : ''}">${buka && id === w ? `<div class="champ">${j === 'C' ? '🌿' : '🤖'}</div>` : ''}<b>${esc(nm(T, id))}</b><small class="muted">${esc(T.nm[id][1])}</small><div class="s${live ? ' live' : ''}"${live ? ` data-p="${id}" data-j="${j}"` : ''}>${live ? (skorJ(live, id) ?? '–') : buka ? (s == null ? '–' : s) : '<span class="drum">?</span>'}</div>${live ? `<small class="muted" data-n="${id}">${(live[id] || []).length}/${T.n} soal</small>` : ''}</div>`;
   return `<div class="fbox ${k}"><div class="kicker" style="color:${j === 'C' ? 'var(--cuek)' : 'var(--ai)'}">Final ${JALUR[j][1]}</div>
     <h3 style="font-size:1.5rem;margin-top:6px">${buka ? (j === 'C' ? 'Juara Paling Cuek AI' : 'Juara Paling Bergantung AI') : (j === 'C' ? 'Siapa paling cuek?' : 'Siapa paling bergantung?')}</h3>
     <div class="fvs">${p(a, sa)}<div class="vs">VS</div>${p(b, sb)}</div>${buka && sa != null && sa === sb ? '<p class="muted" style="margin:10px 0 0">Skor duel sama, ditentukan oleh indeks check-up 15 pertanyaan.</p>' : ''}</div>`;
@@ -207,14 +290,26 @@ function juaraTunggal(T, j) {
 }
 function tickPanggung(T, J) {
   const s = $('#sisaW'); if (!s) return;
-  if (T.st === 'main') { s.textContent = '⏱ ' + Math.max(0, Math.ceil((T.dl - Date.now()) / 1000)) + ' dtk'; if (J) document.querySelectorAll('[data-p]').forEach(e => e.textContent = (J[e.dataset.p] || []).length + '/' + T.n) }
+  if (T.st === 'main') {
+    s.textContent = '⏱ ' + Math.max(0, Math.ceil((T.dl - Date.now()) / 1000)) + ' dtk';
+    if (!J) return;
+    document.querySelectorAll('.duel [data-p]').forEach(e => { const id = e.dataset.p; e.innerHTML = `${skorJ(J, id) ?? '–'}<small class="muted" style="font-weight:400"> ${(J[id] || []).length}/${T.n}</small>` });
+    document.querySelectorAll('.fvs [data-p]').forEach(e => e.textContent = skorJ(J, e.dataset.p) ?? '–');
+    document.querySelectorAll('[data-n]').forEach(e => e.textContent = (J[e.dataset.n] || []).length + '/' + T.n + ' soal');
+    document.querySelectorAll('[data-bar]').forEach(e => {
+      const [a, b] = e.dataset.bar.split('|'), sa = skorJ(J, a), sb = skorJ(J, b), j = e.closest('.duel').querySelector('[data-j]').dataset.j, naik = j !== 'C';
+      e.firstElementChild.style.width = (sa == null && sb == null ? 50 : Math.max(6, Math.min(94, 50 + ((sa ?? 50) - (sb ?? 50)) / 2))) + '%';
+      const rows2 = e.parentElement.children, unggul = sa != null && sb != null && sa !== sb ? ((naik ? sa > sb : sa < sb) ? 0 : 1) : -1;
+      rows2[0].classList.toggle('lead1', unggul === 0); rows2[1].classList.toggle('lead1', unggul === 1);
+    });
+  }
   else if (T.st === 'hasil' && CFG.auto) s.textContent = '⏱ ' + Math.max(0, Math.ceil((T.lanjutT - Date.now()) / 1000)) + ' dtk';
 }
 function bindPanggung() {
   const T = CTL.tur; if (!T) return;
   if ($('#paksa')) $('#paksa').onclick = () => { AiTur.tutup(T, jawabanBabak(T)); kirimCtl({ tur: T }) };
   if ($('#lanjutB')) $('#lanjutB').onclick = () => { AiTur.lanjut(T); kirimCtl({ tur: T }) };
-  if ($('#ungkap')) $('#ungkap').onclick = () => { const b = $('#ungkap'); b.disabled = true; let n = 3; b.textContent = '🥁 ' + n; const t = setInterval(() => { n--; if (n > 0) b.textContent = '🥁 ' + n; else { clearInterval(t); juaraTampil = true; kirimCtl({ tur: Object.assign(T, { umum: true }) }); konfeti() } }, 900) };
+  if ($('#ungkap')) $('#ungkap').onclick = () => { const b = $('#ungkap'); b.disabled = true; Efek.drum(2.7); let n = 3; b.textContent = '🥁 ' + n; const t = setInterval(() => { n--; if (n > 0) b.textContent = '🥁 ' + n; else { clearInterval(t); juaraTampil = true; kirimCtl({ tur: Object.assign(T, { umum: true }), org: D.kesimpulan(selesai().map(r => ({ q: r.q, un: r.un, a: r.a }))) }); konfeti(); Efek.fanfare(); const j = $('#jam'); if (j) j.textContent = '🏁 ' + mmss((Date.now() - (CTL.mulai || Date.now())) / 1000) } }, 900) };
   if ($('#csvT')) $('#csvT').onclick = csv;
   if ($('#ulangT')) $('#ulangT').onclick = () => { if (!konfirmasi('ulangT', '↺ Ulangi duel', 'Klik lagi untuk mengulang')) return; juaraTampil = false; kirimCtl({ tur: null, buka: true }) };
 }
@@ -229,6 +324,8 @@ function csv() {
   const T = CTL.tur, q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const head = ['Nama', 'Asal', 'Indeks', 'Kategori'].concat(D.SOAL.map((_, i) => 'S' + (i + 1)), ['Posisi duel']);
   const lines = selesai().map(r => { const p = T ? AiTur.posisi(T, r.id) : {}; const pos = p.juara ? 'JUARA ' + (p.juara === 'W' ? 'Tergantung AI' : 'Cuek AI') : p.keluar ? `Tersingkir babak ${p.k} (${p.jalur === 'W' ? 'jalur AI' : 'jalur cuek'})` : p.jalur ? 'Bertahan di ' + (p.jalur === 'W' ? 'jalur AI' : 'jalur cuek') : ''; return [r.nm, r.un, r.q, D.kat(r.q).nm].concat(r.a || [], [pos]).map(q).join(',') });
+  const K = D.kesimpulan(selesai().map(r => ({ q: r.q, un: r.un, a: r.a })));
+  if (K) lines.push('', [q('KESIMPULAN'), q(K.nm), q('rata-rata ' + K.rata), q(K.tinggi + '% ketergantungan tinggi'), q(K.cuek + '% cuek AI')].join(','));
   const blob = new Blob(['﻿' + [head.map(q).join(',')].concat(lines).join('\n')], { type: 'text/csv' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ai-checkup-' + KODE + '.csv'; a.click();
 }

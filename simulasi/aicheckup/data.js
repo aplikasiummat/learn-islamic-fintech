@@ -2,7 +2,7 @@
    Tiap pilihan punya nilai 0 (cuek AI) sampai 3 (sangat bergantung). Indeks = jumlah / 45 x 100.
    Urutan pilihan diacak per peserta, jadi nilai tidak bisa ditebak dari posisi tombol. */
 window.AICHECK = {
-  DETIK: 15, // detik per soal duel
+  DETIK: 10, // detik per soal duel
   SOAL: [
     { ik: '📝', q: 'Dapat tugas atau pekerjaan baru. Langkah pertamamu?', o: [
       ['Mikir sendiri dulu, bikin coretan di kertas', 0], ['Cari buku, referensi, atau tanya teman', 1],
@@ -101,5 +101,23 @@ window.AICHECK = {
     { min: 0, ik: '🌿', nm: 'Cuek AI', c: '#5fd08a', pesan: 'Kamu nyaris tidak bergantung pada AI. Kemandirianmu kekuatan, tapi jangan sampai tertinggal: pelajari AI secukupnya supaya kamu yang mengendalikannya.' },
   ],
   kat(ix) { return this.KAT.find(k => ix >= k.min) },
+  /* Kesimpulan organisasi dari semua hasil check-up. hasil: [{q, un, a}] */
+  VONIS: [
+    { min: 65, ik: '🤖', c: '#38d6ff', nm: 'Sangat bergantung pada AI', teks: 'Sebagian besar dari kita sudah menyerahkan cara berpikir kepada AI. Ini sinyal bahaya bagi profesi: yang hanya meneruskan jawaban AI paling cepat tergantikan.', saran: 'Tetapkan aturan main: AI boleh membantu, tetapi setiap keputusan dan tulisan wajib bisa dijelaskan dan dipertanggungjawabkan oleh manusianya.' },
+    { min: 45, ik: '🛰️', c: '#8f8bff', nm: 'Cukup bergantung pada AI', teks: 'AI sudah menjadi bagian harian organisasi ini. Produktif, tetapi nalar mandiri mulai tergerus di beberapa kebiasaan.', saran: 'Perkuat kebiasaan yang masih mandiri, dan latih verifikasi: cek sumber, jelaskan tanpa catatan, putuskan dengan musyawarah.' },
+    { min: 25, ik: '🧭', c: '#e2b552', nm: 'Seimbang dan sadar', teks: 'Organisasi ini memakai AI secukupnya dan tetap memegang kemudi. Inilah posisi terbaik untuk bertahan di tengah gempuran AI.', saran: 'Pertahankan keseimbangan, lalu naikkan kualitas: pakai AI untuk mempercepat, bukan menggantikan amanah dan empati.' },
+    { min: 0, ik: '🌿', c: '#5fd08a', nm: 'Belum memanfaatkan AI', teks: 'Organisasi ini sangat mandiri, tetapi berisiko tertinggal karena belum memanfaatkan AI sebagai alat kerja.', saran: 'Mulai literasi AI yang terarah: kenali alatnya, pakai untuk pekerjaan rutin, dan jaga nilai serta tanggung jawab manusia.' },
+  ],
+  kesimpulan(hasil) {
+    if (!hasil.length) return null;
+    const rata = Math.round(hasil.reduce((a, r) => a + r.q, 0) / hasil.length), v = this.VONIS.find(x => rata >= x.min);
+    const pct = f => Math.round(hasil.filter(f).length / hasil.length * 100);
+    const grup = {}; hasil.forEach(r => { (grup[r.un || 'Tamu'] = grup[r.un || 'Tamu'] || []).push(r.q) });
+    const per = this.SOAL.map((s, i) => { const x = hasil.map(r => r.a && r.a[i]).filter(n => n != null); return [i, x.length ? x.reduce((a, b) => a + b, 0) / x.length : 0] });
+    const urut = per.slice().sort((a, b) => b[1] - a[1]);
+    return { n: hasil.length, rata, ik: v.ik, c: v.c, nm: v.nm, teks: v.teks, saran: v.saran, tinggi: pct(r => r.q >= 75), cuek: pct(r => r.q < 25),
+      grup: Object.entries(grup).map(([g, x]) => [g, x.length, Math.round(x.reduce((a, b) => a + b, 0) / x.length)]).sort((a, b) => b[2] - a[2]),
+      atas: urut.slice(0, 3).map(([i, m]) => [i, Math.round(m / 3 * 100)]), bawah: urut.slice(-2).reverse().map(([i, m]) => [i, Math.round(m / 3 * 100)]) };
+  },
   indeks(nilai) { return nilai.length ? Math.round(nilai.reduce((a, b) => a + b, 0) / (nilai.length * 3) * 100) : 0 },
 };

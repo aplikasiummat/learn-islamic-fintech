@@ -36,12 +36,12 @@
       if (rc && rc >= rw) T.M.C = pasangkan(T, 'C', T.C);
     }
     T.final = T.k === 1 ? (T.M.A.p.length === 1 && !T.M.A.bye) : ['W', 'C'].every(j => !T.M[j] || (T.M[j].p.length === 1 && !T.M[j].bye));
-    T.qs = pilihSoal(T); T.t0 = Date.now(); T.dl = T.t0 + T.n * D().DETIK * 1000 + 8000; T.st = 'main';
+    T.qs = pilihSoal(T); T.t0 = Date.now(); T.dl = T.t0 + T.n * D().DETIK * 1000 + 5000; T.st = 'main'; // +5 dtk: layar VS 3 dtk dan cadangan jaringan
   }
 
   /* peserta: [{id, nm, un, q, dt}] dengan q = indeks kualifikasi 0-100 */
   function mulai(peserta, n) {
-    const T = { v: 1, n: n || 4, k: 1, st: 'main', nm: {}, A: [], W: [], C: [], byes: [], pakai: [], hist: [], juara: null };
+    const T = { v: 1, id: Date.now().toString(36), n: n || 4, k: 1, st: 'main', nm: {}, A: [], W: [], C: [], byes: [], pakai: [], hist: [], juara: null };
     peserta.forEach(p => { T.nm[p.id] = [p.nm, p.un || '', p.q, p.dt || 0]; T.A.push(p.id) });
     if (T.A.length < 2) return null;
     babak(T); return T;
@@ -74,7 +74,7 @@
     T.hist.push(rec);
     if (T.W.length <= 1 && T.C.length <= 1) {
       T.st = 'juara'; T.juara = { W: T.W[0] || null, C: T.C[0] || null }; T.M = {}; T.qs = [];
-    } else { T.st = 'hasil'; T.lanjutT = Date.now() + 12000 }
+    } else { T.st = 'hasil'; T.lanjutT = Date.now() + 7000 }
     return T;
   }
   function lanjut(T) { if (T.st !== 'hasil') return T; T.k++; babak(T); return T }
@@ -93,6 +93,13 @@
     for (let i = T.hist.length - 1; i >= 0; i--) for (const j of ['W', 'C']) { const d = (T.hist[i][j] || []).find(x => x[0] === id || x[1] === id); if (d) return { ikut: true, keluar: true, jalur: j, k: T.hist[i].k, final: T.hist[i].final } }
     return { ikut: true };
   }
-  root.AiTur = { mulai, tutup, lanjut, pemain, posisi, sisaBabak };
+  // jumlah babak total untuk N peserta, dan soal per duel supaya duel muat dalam anggaran detik
+  function jumlahBabak(N) { return N < 2 ? 0 : 1 + Math.max(sisaBabak(Math.ceil(N / 2)), sisaBabak(Math.floor(N / 2))) }
+  function rencana(N, anggaran) {
+    const R = Math.max(1, jumlahBabak(N)), perBabak = anggaran / R;
+    // tiap babak: 3 dtk VS + 7 dtk jeda hasil + 3 dtk jaringan; rata-rata menjawab sekitar 8 dtk per soal
+    return Math.max(2, Math.min(4, Math.floor((perBabak - 13) / 8)));
+  }
+  root.AiTur = { mulai, tutup, lanjut, pemain, posisi, sisaBabak, jumlahBabak, rencana };
   if (typeof module !== 'undefined') module.exports = root.AiTur;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -56,13 +56,21 @@ window.AiKelas = (function () {
       if (!clients.length) throw new Error('net');
       if (h.findOnly) { const f = await Promise.all(clients.map(hasCtl)); if (!f.some(Boolean)) { clients.forEach(c => c.end(true)); throw new Error('notfound') } }
     } else {
-      for (let round = 0; round < 3 && !clients.length; round++)
-        for (const url of BROKERS) {
-          const c = await tryBroker(url, 6000); if (!c) continue;
-          if (await hasCtl(c)) { clients = [c]; break }
-          c.end(true);
-        }
-      if (!clients.length) throw new Error('notfound');
+      // Banyak HP di satu Wi-Fi kampus berbagi satu IP publik, dan broker publik memperlambat lonjakan koneksi dari satu IP.
+      // Karena itu kedua broker dicoba bersamaan, dan percobaan diulang dengan jeda acak sampai sekitar 2 menit.
+      // Kode dianggap salah hanya bila broker tersambung dua kali tetapi tidak ada pesan kontrol sesi.
+      let kosong = 0;
+      for (let round = 0; round < 8 && !clients.length; round++) {
+        if (round) await new Promise(r => setTimeout(r, 1500 + Math.random() * 2500 * Math.min(round, 3)));
+        h.onTry && h.onTry(round + 1);
+        const cs = (await Promise.all(BROKERS.map(u => tryBroker(u, 8000)))).filter(Boolean);
+        if (!cs.length) continue;
+        const ada = await Promise.all(cs.map(hasCtl));
+        const pilih = cs.find((c, i) => ada[i]);
+        cs.forEach(c => { if (c !== pilih) c.end(true) });
+        if (pilih) clients = [pilih]; else if (++kosong >= 2) throw new Error('notfound');
+      }
+      if (!clients.length) throw new Error('net');
     }
     // Setiap pesan terenkripsi unik (IV acak), jadi isi mentah yang pernah dilihat cukup diproses sekali.
     // Ini mencegah pantulan relay antarbroker menimpa status yang lebih baru dengan status lama.

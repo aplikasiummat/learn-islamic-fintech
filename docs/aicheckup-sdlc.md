@@ -1,0 +1,101 @@
+# AI Check-Up: dokumen SDLC
+
+Game interaktif untuk Apel Pagi Universitas Tazkia, 30 November 2026, pembuka materi "Profesi yang Bertahan di Tengah Gempuran AI" oleh Dr. Yaser Taufik Syamlan.
+Lokasi: `simulasi/aicheckup/` di situs learnislamicfintech.tazkia.ac.id.
+
+## 1. Kebutuhan
+
+| No | Kebutuhan | Sumber | Status |
+|----|-----------|--------|--------|
+| K1 | Semua peserta mendaftar dari HP (QR atau kode), lalu menjawab 15 pertanyaan kebiasaan memakai AI | Pak Yaser, 28 Nov | Selesai |
+| K2 | Setelah satu pertanyaan dijawab, langsung lanjut ke pertanyaan berikutnya | 28 Nov | Selesai |
+| K3 | Papan peringkat langsung (paling bergantung dan paling cuek) | 28 Nov | Selesai |
+| K4 | Duel acak: pemenang melawan pemenang sampai final "tergantung AI", yang kalah melawan yang kalah sampai final "cuek AI" | 28 Nov | Selesai |
+| K5 | Soal duel tidak itu-itu saja | 28 Nov | Selesai: bank 48 soal, tiap babak set baru, tidak berulang |
+| K6 | Tampilan mewah | 28 Nov | Selesai: navy-emas, Cinzel, pola geometris Islami |
+| K7 | Interaktif, memberi rasa senang (dopamin) | 29 Nov | Selesai: bunyi, getar, konfeti, meter AI, layar VS, hitung mundur, animasi hasil |
+| K8 | Skor duel terlihat langsung di layar dan HP | 29 Nov | Selesai: skor berjalan, bar tarik-tambang, label UNGGUL/TERTINGGAL |
+| K9 | Seluruh permainan selesai dalam 10 menit | 29 Nov | Selesai: 4,4 menit untuk 40 peserta (uji) |
+| K10 | Diuji untuk 40 orang | 29 Nov | Selesai: 31/31 lulus |
+| K11 | Aplikasi aman | 29 Nov | Selesai, lihat bagian 4 |
+| K12 | Kesimpulan organisasi: sangat bergantung atau tidak | 29 Nov | Selesai |
+
+## 2. Rancangan
+
+**Komponen**
+
+| Berkas | Peran |
+|--------|-------|
+| `index.html` | Halaman pengantar di situs (dua bahasa lewat `assets/site.js`) |
+| `main.html` | Aplikasi peserta (HP): daftar, check-up, hasil, duel |
+| `dosen.html` | Dashboard pemateri di proyektor; sekaligus wasit turnamen |
+| `data.js` | 15 soal check-up, 48 soal duel, kategori, rumus indeks, kesimpulan organisasi |
+| `turnamen.js` | Mesin turnamen (`AiTur`): pemasangan acak, bye, dua jalur, final bersamaan, rencana waktu |
+| `kelas.js` | Transport MQTT publik terenkripsi AES-GCM (kunci dari kode sesi), topik di-hash |
+| `aman.js` | Tanda tangan ECDSA P-256 untuk semua pesan (lihat bagian 4) |
+| `efek.js` | Bunyi WebAudio (tanpa berkas), getar, konfeti |
+| `ac.css` | Gaya bersama |
+
+**Alur**
+1. Pemateri membuka `dosen.html`, klik **Buka sesi**. Jam 10 menit mulai berjalan.
+2. Peserta memindai QR, mengisi nama, menjawab 15 soal. Indeks 0-100 = jumlah nilai / 45 x 100.
+3. Duel mulai otomatis 15 detik setelah semua selesai, paling lambat 3,5 menit setelah peserta pertama bergabung (bisa diubah atau dimulai manual).
+4. Babak 1 mengacak pasangan. Skor duel lebih tinggi masuk **Jalur Tergantung AI**, lebih rendah masuk **Jalur Cuek AI**. Di jalur AI yang lebih tinggi lanjut; di jalur cuek yang lebih rendah lanjut. Seri: indeks check-up, lalu waktu menjawab.
+5. Jumlah ganjil: bye untuk indeks tertinggi (jalur AI) atau terendah (jalur cuek) yang belum pernah bye. Jalur yang lebih pendek menunggu, sehingga dua final berlangsung bersamaan.
+6. Soal per duel dipilih otomatis agar muat 10 menit: 3 soal untuk 10-300 peserta, 10 detik per soal.
+7. **Umumkan juara**: drum, fanfare, konfeti, lalu kesimpulan organisasi tampil di layar dan semua HP.
+
+**Kesimpulan organisasi** (rata-rata indeks): 65 ke atas sangat bergantung; 45-64 cukup bergantung; 25-44 seimbang dan sadar; di bawah 25 belum memanfaatkan AI. Ditambah porsi peserta per kategori, rata-rata per kelompok (mahasiswa, dosen, tendik), tiga kebiasaan paling bergantung, dua yang paling mandiri, dan saran.
+
+## 3. Pengujian
+
+Skrip: `D:\UI Ngajar\PLKI\qa-bursa-syariah\run16-aicheckup.mjs <base> <outdir> <peserta> <jeda ms>` (Chrome headless, satu konteks browser per peserta, broker publik sungguhan).
+
+| Uji | Peserta | Jeda jawab | Hasil | Waktu total |
+|-----|---------|-----------|-------|-------------|
+| 1 | 10 | 0,3 dtk | 22/22 | 1,7 menit |
+| 2 | 16 | 1,2 dtk | 23/23 | 2,3 menit |
+| 3 | 20 | 4 dtk (kecepatan manusia) | 22/23* | 4,1 menit |
+| Keamanan | 12 | 0,6 dtk | 31/31 | 2,9 menit |
+| 40 orang | 40 | 2 dtk | 31/31 | 4,4 menit |
+
+*Satu label hitung mundur hilang sesaat ketika layar digambar ulang; sudah diperbaiki dan lulus di uji berikutnya.
+
+Cek yang dijalankan: halaman pengantar dan menu, sesi terbuka, QR, semua peserta sampai soal 1, hasil dan peringkat di HP, papan peringkat terurut, hitung mundur di dashboard dan HP, duel mulai otomatis, layar VS di setiap HP, skor langsung di HP dan dashboard, dua juara, soal duel tidak berulang, babak 1 membagi dua jalur, total di bawah 10 menit, pengumuman juara, layar juara di HP, perjalanan duel setiap peserta, kesimpulan organisasi di dashboard dan HP, enam uji keamanan, dan nol galat JavaScript.
+
+Cacat yang ditemukan dan diperbaiki selama pengujian:
+- Pernyataan `T.st = 'main'` tertelan komentar sehingga babak 2 tidak pernah mulai (uji 1).
+- Duel mulai seketika saat semua selesai sehingga peserta tidak sempat melihat hasil; ditambah jeda 15 detik dengan hitung mundur (uji 2).
+- Panggung dashboard digambar ulang setiap ada jawaban sehingga berkedip; kini hanya digambar ulang saat babak berganti, skor diperbarui di tempat.
+- Dengan 40 HP serentak, satu HP lambat tersambung karena broker publik memperlambat lonjakan dari satu IP (sama seperti Wi-Fi kampus). Kini kedua broker dicoba bersamaan dengan pengulangan berjeda acak sampai sekitar 2 menit.
+
+## 4. Keamanan
+
+**Ancaman utama:** kode sesi tampil di layar, sehingga siapa pun di ruangan dapat menerbitkan pesan ke broker publik.
+
+| Ancaman | Penanganan | Diuji |
+|---------|-----------|-------|
+| Pengumuman atau turnamen palsu ke semua HP | Pesan kontrol ditandatangani ECDSA P-256 oleh dashboard; HP mengunci kunci publik dashboard pertama (TOFU) dan menolak kunci lain | Ya |
+| Menimpa jawaban peserta lain | Status ditandatangani HP peserta; dashboard mengunci kunci publik pertama per id | Ya |
+| Menghapus peserta lewat jaringan | Penghapusan dari jaringan diabaikan; hanya tombol dashboard yang bisa mengosongkan | Ya |
+| Mengirim skor sendiri | Dashboard menghitung ulang indeks dari jawaban; nilai di luar 0-3 atau panjang salah ditolak | Ya |
+| HTML/skrip di nama (XSS) | Nama dibersihkan (tanpa `<`, `>`, karakter kontrol, maks. 24), semua keluaran di-escape, id harus `[A-Z0-9]{10}` | Ya |
+| Banjir peserta palsu | Batas 600 peserta per sesi | Kode |
+| Penyadapan di broker publik | Isi pesan terenkripsi AES-GCM 256 (PBKDF2 100.000 iterasi dari kode sesi); nama topik di-hash | Warisan, sudah dipakai di simulasi lain |
+| Pemuatan skrip pihak ketiga | Content-Security-Policy: skrip hanya dari situs sendiri, koneksi hanya ke dua broker, tanpa `object`, `base-uri`, `form-action`; `referrer: no-referrer` | Kode |
+
+**Data pribadi:** hanya nama panggilan dan kelompok (mahasiswa/dosen/tendik/tamu). Tidak ada NIM, email, nomor HP, atau login. Data tersimpan di localStorage perangkat masing-masing dan di dashboard pemateri; CSV diunduh manual oleh pemateri.
+
+**Batas yang diketahui:** penyerang yang membuka sesi lebih dulu dari dashboard asli (sebelum kode tampil) secara teoretis dapat dikunci oleh HP; ini tidak mungkin karena kode dibuat acak oleh dashboard dan baru diketahui setelah ditampilkan. Broker publik gratis tidak menjamin ketersediaan; jalur cadangan sudah ada (dua broker).
+
+## 5. Rilis dan operasi
+
+- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan).
+- Versi aset dinaikkan setiap berkas JS/CSS berubah (`?v=`), karena Cloudflare menyimpan cache 7 hari.
+
+**Panduan hari H**
+1. Laptop proyektor: buka `learnislamicfintech.tazkia.ac.id/simulasi/aicheckup/dosen.html`, klik **Buka sesi**, klik **📽️ Mode layar**, pastikan 🔊 menyala dan pengeras suara tersambung.
+2. Minta peserta memindai QR. Jam di pojok kanan atas menunjukkan sisa dari 10 menit.
+3. Biarkan duel mulai otomatis. Bila ada yang tertinggal, duel tetap mulai paling lambat 3,5 menit.
+4. Saat final selesai, klik **🥁 Umumkan juara**, lalu jelaskan kesimpulan organisasi sebagai jembatan ke materi.
+5. Unduh CSV bila perlu. Jangan menutup tab dashboard selama permainan: dashboard adalah wasitnya.
