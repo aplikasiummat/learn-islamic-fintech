@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="ac.css?v=3">
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="data.js?v=3"></script>
-<script src="kelas.js?v=2"></script>
+<script src="kelas.js?v=3"></script>
 <script src="turnamen.js?v=2"></script>
 <script src="efek.js?v=1"></script>
 <script src="aman.js?v=1"></script>
@@ -244,7 +244,7 @@ function duel(T, pos) {
     ${ord.map(o => `<button class="opt" type="button" data-v="${q.o[o][1]}">${esc(q.o[o][0])}</button>`).join('')}</div>`;
   const habis = Math.min(Date.now() + D.DETIK * 1000, T.dl);
   clearInterval(tmr); let tikLalu = 99;
-  const maju = (v, el) => { clearInterval(tmr); if (v != null) { r.v.push(v); Efek.pilih(v); el && terbang(el, IKON(v)) } r.i++; tulis(); kirim(true); setTimeout(() => { if ($('#dt')) $('#dt').id = ''; cekDuel() }, 240) };
+  const maju = (v, el) => { clearInterval(tmr); if (r.i >= T.n) return; if (v != null) { r.v.push(v); Efek.pilih(v); el && terbang(el, IKON(v)) } r.i++; tulis(); kirim(true); setTimeout(() => { if ($('#dt')) $('#dt').id = ''; cekDuel() }, 240) };
   tmr = setInterval(() => {
     const s = Math.max(0, (habis - Date.now()) / 1000), c = Math.ceil(s);
     if ($('#dt')) { $('#dt').textContent = c + 's'; $('#dt').classList.toggle('merah', s <= 3) }
@@ -252,10 +252,10 @@ function duel(T, pos) {
     if (s <= 3 && c < tikLalu && c > 0) { tikLalu = c; Efek.tik(c === 1) }
     if (s <= 0) maju(null);
   }, 200);
-  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (app.dataset.kunci) return; app.dataset.kunci = 1; b.classList.add('pick'); setTimeout(() => delete app.dataset.kunci, 250); maju(+b.dataset.v, b) });
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (app.dataset.kunci || r.i >= T.n) return; app.dataset.kunci = 1; b.classList.add('pick'); app.querySelectorAll('.opt').forEach(x => x.disabled = true); setTimeout(() => delete app.dataset.kunci, 250); maju(+b.dataset.v, b) });
 }
 function tunggu(T, pos) {
-  app.innerHTML = `<div id="papan">${papanSkor(T, pos)}</div><div class="banner ${pos.jalur === 'C' ? 'c' : 'w'} pulse-soft" style="margin-top:12px">✓ Semua jawabanmu terkirim<br><small class="sub">Menunggu lawan selesai <span class="dots"><i></i><i></i><i></i></span></small></div>`;
+  app.innerHTML = `<div id="papan">${papanSkor(T, pos)}</div><div id="menunggu" class="banner ${pos.jalur === 'C' ? 'c' : 'w'} pulse-soft" style="margin-top:12px">✓ Semua jawabanmu terkirim<br><small class="sub">Menunggu lawan selesai <span class="dots"><i></i><i></i><i></i></span></small></div>`;
 }
 // dipanggil saat kontrol berubah: masuk layar duel bila giliran kita, selain itu tampilkan status
 function cekDuel() {
@@ -263,7 +263,7 @@ function cekDuel() {
   const pos = T ? AiTur.posisi(T, S.pid) : null, r = T && S.r && S.r.k === T.k && S.r.t0 === T.t0 ? S.r : null;
   if (T && pos.main && T.st === 'main') {
     if (!r || r.i < T.n) { if (!document.getElementById('dt') && !document.querySelector('.vsbox')) duel(T, pos); else if ($('#papan')) $('#papan').innerHTML = papanSkor(T, pos) }
-    else { if ($('#papan')) $('#papan').innerHTML = papanSkor(T, pos); else tunggu(T, pos) }
+    else { clearInterval(tmr); if (document.getElementById('menunggu')) $('#papan').innerHTML = papanSkor(T, pos); else tunggu(T, pos) }
   }
   else { clearInterval(tmr); tampil() }
 }

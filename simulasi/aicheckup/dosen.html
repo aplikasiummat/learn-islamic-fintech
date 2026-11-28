@@ -14,7 +14,7 @@
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="../saham/lib/qrcode-1.0.0.min.js"></script>
 <script src="data.js?v=3"></script>
-<script src="kelas.js?v=2"></script>
+<script src="kelas.js?v=3"></script>
 <script src="turnamen.js?v=2"></script>
 <script src="efek.js?v=1"></script>
 <script src="aman.js?v=1"></script>
@@ -81,7 +81,8 @@ function bersihkan(o) {
   const nm = String(o.nm || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
   if (nm.length < 2 || !nilaiSah(o.a, D.SOAL.length)) return null;
   const done = o.a.length === D.SOAL.length, x = { nm, un: ASAL.includes(o.un) ? o.un : 'Tamu', a: o.a.slice(), i: o.a.length, done, q: done ? D.indeks(o.a) : null, dt: Math.max(0, Math.min(36e5, +o.dt || 0)), t: +o.t || 0, r: null };
-  if (o.r && Number.isInteger(o.r.k) && nilaiSah(o.r.v, 5)) x.r = { k: o.r.k, t0: +o.r.t0 || 0, v: o.r.v.slice(), i: Math.min(5, +o.r.i || 0) };
+  // hanya jawaban pertama sebanyak soal duel yang dipakai; ketukan berlebih tidak membatalkan jawaban yang sah
+  if (o.r && Number.isInteger(o.r.k) && Array.isArray(o.r.v) && nilaiSah(o.r.v.slice(0, 5), 5)) x.r = { k: o.r.k, t0: +o.r.t0 || 0, v: o.r.v.slice(0, 5), i: Math.min(5, +o.r.i || 0) };
   return x;
 }
 

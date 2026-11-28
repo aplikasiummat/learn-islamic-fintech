@@ -58,6 +58,8 @@ Skrip: `D:\UI Ngajar\PLKI\qa-bursa-syariah\run16-aicheckup.mjs <base> <outdir> <
 | 3 | 20 | 4 dtk (kecepatan manusia) | 22/23* | 4,1 menit |
 | Keamanan | 12 | 0,6 dtk | 31/31 | 2,9 menit |
 | 40 orang | 40 | 2 dtk | 31/31 | 4,4 menit |
+| Live, dummy di Chrome pemateri | 40 | 2,5 dtk acak | Menemukan cacat ketukan berlebih (di bawah) | - |
+| Regresi 40 orang + ketukan berulang | 40 | 1,5 dtk | 33/33 | 4,1 menit |
 
 *Satu label hitung mundur hilang sesaat ketika layar digambar ulang; sudah diperbaiki dan lulus di uji berikutnya.
 
@@ -67,6 +69,8 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 - Pernyataan `T.st = 'main'` tertelan komentar sehingga babak 2 tidak pernah mulai (uji 1).
 - Duel mulai seketika saat semua selesai sehingga peserta tidak sempat melihat hasil; ditambah jeda 15 detik dengan hitung mundur (uji 2).
 - Panggung dashboard digambar ulang setiap ada jawaban sehingga berkedip; kini hanya digambar ulang saat babak berganti, skor diperbarui di tempat.
+- Ketukan berulang setelah soal duel terakhir menambah jawaban (satu HP dummy mengirim 19 jawaban untuk 4 soal); dashboard lalu menolak seluruh pesan sehingga babak tercatat tanpa skor. Kini HP langsung pindah ke layar menunggu, jawaban berlebih diabaikan di HP, dan dashboard memakai jawaban pertama saja. Ditambah uji regresi ketukan berulang.
+- Bila dashboard hanya tersambung ke satu broker, HP yang hanya mencapai broker lain menyimpulkan "sesi tidak ditemukan". Kini dashboard terus mencoba broker yang gagal dan menerbitkan ulang sesi di sana, dan HP hanya menyimpulkan "tidak ditemukan" bila kedua broker tersambung.
 - Dengan 40 HP serentak, satu HP lambat tersambung karena broker publik memperlambat lonjakan dari satu IP (sama seperti Wi-Fi kampus). Kini kedua broker dicoba bersamaan dengan pengulangan berjeda acak sampai sekitar 2 menit.
 
 ## 4. Keamanan
@@ -90,7 +94,7 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 
 ## 5. Rilis dan operasi
 
-- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan).
+- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan), v1.17.1 (perbaikan ketukan berlebih dan sambungan broker).
 - Versi aset dinaikkan setiap berkas JS/CSS berubah (`?v=`), karena Cloudflare menyimpan cache 7 hari.
 
 **Panduan hari H**
@@ -98,4 +102,4 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 2. Minta peserta memindai QR. Jam di pojok kanan atas menunjukkan sisa dari 10 menit.
 3. Biarkan duel mulai otomatis. Bila ada yang tertinggal, duel tetap mulai paling lambat 3,5 menit.
 4. Saat final selesai, klik **🥁 Umumkan juara**, lalu jelaskan kesimpulan organisasi sebagai jembatan ke materi.
-5. Unduh CSV bila perlu. Jangan menutup tab dashboard selama permainan: dashboard adalah wasitnya.
+5. Unduh CSV bila perlu. Jangan menutup tab dashboard selama permainan: dashboard adalah wasitnya. Biarkan tab dashboard tetap tampil di layar (bukan tab latar belakang), karena Chrome memperlambat pewaktu di tab tersembunyi.

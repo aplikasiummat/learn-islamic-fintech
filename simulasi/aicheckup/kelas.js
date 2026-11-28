@@ -29,7 +29,7 @@ window.AiKelas = (function () {
   }
   function tryBroker(url, ms) {
     return new Promise(res => {
-      let c; try { c = window.mqtt.connect(url, { connectTimeout: ms, reconnectPeriod: 3000, clean: true, keepalive: 30 }) } catch (e) { res(null); return }
+      let c; try { c = window.mqtt.connect(url, { connectTimeout: ms, reconnectPeriod: 3000, clean: true, keepalive: 30 }); c.__url = url } catch (e) { res(null); return }
       const t = setTimeout(() => { try { c.end(true) } catch (e) { } res(null) }, ms + 500);
       c.once('connect', () => { clearTimeout(t); res(c) });
       c.once('error', () => { });
@@ -68,7 +68,9 @@ window.AiKelas = (function () {
         const ada = await Promise.all(cs.map(hasCtl));
         const pilih = cs.find((c, i) => ada[i]);
         cs.forEach(c => { if (c !== pilih) c.end(true) });
-        if (pilih) clients = [pilih]; else if (++kosong >= 2) throw new Error('notfound');
+        // "tidak ditemukan" hanya bila SEMUA broker tersambung dan tak satu pun memuat sesi;
+        // bila hanya sebagian tersambung, sesi mungkin ada di broker yang gagal, jadi coba lagi
+        if (pilih) clients = [pilih]; else if (cs.length === BROKERS.length && ++kosong >= 2) throw new Error('notfound');
       }
       if (!clients.length) throw new Error('net');
     }
@@ -91,13 +93,31 @@ window.AiKelas = (function () {
       else if (sub.startsWith('p/') && h.onPair) h.onPair(sub.slice(2), o);
     };
     const up = () => clients.some(c => c.connected);
-    clients.forEach(c => {
+    const pasang = c => {
       c.on('message', (t, m) => handle(t, m, c));
       c.on('connect', () => { h.onConn && h.onConn(true) });
       c.on('offline', () => { h.onConn && h.onConn(up()) });
       c.on('reconnect', () => { h.onConn && h.onConn(up()) });
       c.subscribe([base + '/ctl', base + '/p/+'].concat(h.role === 'host' ? [base + '/s/+'] : []), { qos: 1 });
-    });
+    };
+    clients.forEach(pasang);
+    // Pengajar: broker yang gagal saat sesi dibuka terus dicoba lagi, lalu pesan kontrol terakhir diterbitkan ulang di sana,
+    // supaya HP yang kebetulan hanya bisa mencapai broker itu tetap menemukan sesi.
+    let tutup = false;
+    if (h.role === 'host') {
+      const kurang = () => BROKERS.filter(u => !clients.some(c => c.__url === u));
+
+      const ulang = async () => {
+        if (tutup) return;
+        for (const u of kurang()) {
+          const c = await tryBroker(u, 8000); if (!c || tutup) { if (c) c.end(true); continue }
+          c.__url = u; clients.push(c); pasang(c);
+          const ctl = last[base + '/ctl']; if (ctl) c.publish(base + '/ctl', ctl, { qos: 1, retain: true });
+        }
+        if (kurang().length && !tutup) setTimeout(ulang, 10000);
+      };
+      setTimeout(ulang, 3000);
+    }
     const pub = async (path, obj, retain) => { const raw = obj === null ? '' : await seal(key, obj); if (raw) lihat(raw); last[base + '/' + path] = raw; clients.forEach(c => c.publish(base + '/' + path, raw, { qos: 1, retain: !!retain })) };
     return {
       code, brokers: clients.length,
@@ -106,7 +126,7 @@ window.AiKelas = (function () {
       setPair: (k, o) => pub('p/' + k, o, true),
       clear: id => pub('s/' + id, null, true),
       clearPair: k => pub('p/' + k, null, true),
-      close: () => clients.forEach(c => c.end()),
+      close: () => { tutup = true; clients.forEach(c => c.end()) },
     };
   }
   return { newCode, cleanCode, join, sha };
