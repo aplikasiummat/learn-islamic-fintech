@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="ac.css?v=3">
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="data.js?v=3"></script>
-<script src="kelas.js?v=4"></script>
+<script src="kelas.js?v=9"></script>
 <script src="turnamen.js?v=2"></script>
 <script src="efek.js?v=1"></script>
 <script src="aman.js?v=1"></script>
@@ -32,6 +32,8 @@ const KEY = 'aicek.state';
 const muat = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null } catch (e) { return null } };
 const tulis = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } };
 const urlKode = AiKelas.cleanCode(new URLSearchParams(location.search).get('kelas') || '');
+// diagnostik ringan, dibaca oleh uji otomatis
+window.__ac = { vs: 0, ctl: { masuk: 0, ttd: 0, kunci: 0, lama: 0, ok: 0 } };
 let S = muat(), CH = null, CTL = null, PK = null, LIVE = null, LB = null, pesanLama = '', tmr = null;
 if (S && urlKode && S.kode !== urlKode) S = null; // kode baru di URL = sesi baru
 
@@ -79,9 +81,11 @@ async function sambung() {
     PK = await Aman.kunci('aicek.key.' + S.pid);
     CH = await AiKelas.join(S.kode, { role: 'player', onTry: n => { const e = document.getElementById('tryN'); if (e) e.textContent = n > 1 ? 'Jaringan sedang ramai, mencoba lagi (percobaan ' + n + ') ...' : '' }, onCtl: async m => {
       // hanya terima kontrol bertanda tangan dari dashboard yang pertama membuka sesi ini
-      const v = await Aman.periksa(m); if (!v) return;
-      if (!S.hostPk) { S.hostPk = v.pk; tulis() } else if (S.hostPk !== v.pk) return;
-      if (CTL && (v.o.t || 0) < (CTL.t || 0)) return;
+      const d = window.__ac.ctl; d.masuk++;
+      const v = await Aman.periksa(m); if (!v) { d.ttd++; return }
+      if (!S.hostPk) { S.hostPk = v.pk; tulis() } else if (S.hostPk !== v.pk) { d.kunci++; return }
+      if (CTL && (v.o.t || 0) < (CTL.t || 0)) { d.lama++; return }
+      d.ok++; d.t = v.o.t; d.tur = v.o.tur ? v.o.tur.st + v.o.tur.k : null;
       CTL = v.o; onCtl() },
       // kanal kecil dari dashboard: L = skor duel berjalan, R = peringkat; juga harus bertanda tangan dashboard yang sama
       onPair: async (k, m) => {
@@ -89,7 +93,7 @@ async function sambung() {
         if (k === 'L') { if (LIVE && v.o.t < LIVE.t) return; LIVE = v.o; const T = CTL && CTL.tur, pos = T && AiTur.posisi(T, S.pid); if (T && pos && pos.main && $('#papan')) $('#papan').innerHTML = papanSkor(T, pos) }
         else if (k === 'R') { if (LB && v.o.t < LB.t) return; LB = v.o; if (S.done && !(CTL && CTL.tur && AiTur.posisi(CTL.tur, S.pid).main && CTL.tur.st === 'main')) tampil() }
       }, onConn: on => setConn(on) });
-    coba = 0; setConn(true); kirim(true);
+    coba = 0; window.__ac.broker = CH.url; setConn(true); kirim(true);
     if (!S.done) tanya(); else cekDuel();
   } catch (e) {
     CH = null;
@@ -238,7 +242,6 @@ function papanSkor(T, pos) {
   const pct = (mine == null && his == null) ? 50 : Math.max(8, Math.min(92, 50 + ((mine ?? 50) - (his ?? 50)) / 2));
   return `<div class="score ${jal === 'C' ? 'c' : 'w'}"><div class="sc"><small>KAMU</small><b class="bump">${mine ?? '–'}</b></div><div class="mid">${st}<div class="tug"><i style="width:${pct}%"></i></div><small class="muted">${naik ? 'lebih bergantung AI = unggul' : 'lebih cuek AI = unggul'}</small></div><div class="sc"><small>${nmT(T, pos.lawan).slice(0, 12)}</small><b>${his ?? '–'}</b><small class="muted">${hisN}/${T.n}</small></div></div>`;
 }
-window.__ac = { vs: 0 }; // penghitung untuk uji otomatis
 function vs(T, pos) {
   window.__ac.vs++;
   const jal = pos.jalur;

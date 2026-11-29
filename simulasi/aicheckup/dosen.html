@@ -14,7 +14,7 @@
 <script src="../saham/lib/mqtt-5.10.1.min.js"></script>
 <script src="../saham/lib/qrcode-1.0.0.min.js"></script>
 <script src="data.js?v=3"></script>
-<script src="kelas.js?v=4"></script>
+<script src="kelas.js?v=9"></script>
 <script src="turnamen.js?v=2"></script>
 <script src="efek.js?v=1"></script>
 <script src="aman.js?v=1"></script>
@@ -66,13 +66,18 @@ async function hubung() {
         if (!lama && Object.keys(P).length >= MAKS) return;
         const o = bersihkan(v.o); if (!o || o.t < hapusT || (lama && o.t < lama.t)) return;
         o.pk = v.pk; o.j = (lama && lama.j) || Date.now(); o.jd = (lama && lama.jd) || (o.done ? Date.now() : 0); P[id] = o; if (o && !lama && Date.now() - popT > 120) { popT = Date.now(); Efek.pop() } if (o && o.done && !(lama && lama.done)) tickerTxt = `${o.nm} baru selesai · indeks ${o.q} ${D.kat(o.q).ik}`; jadwal() },
-      onConn: on => setConn(on),
+      onConn: on => { setConn(on); if (on) pubCtl() },
     });
     HK = await Aman.kunci('aicekdosen.key.' + KODE); await pubCtl(); setConn(true);
   } catch (e) { setConn(false, '✕ Gagal tersambung. Periksa internet, lalu muat ulang.') }
 }
 async function pubKecil(k, o) { if (CH && HK) await CH.setPair(k, await Aman.tanda(HK, Object.assign({ t: Date.now() }, o))).catch(() => { }) }
-async function pubCtl() { if (CH && HK) await CH.setCtl(await Aman.tanda(HK, CTL)).catch(() => { }) }
+// pesan kontrol dikirim berurutan; tiap giliran menandatangani keadaan TERBARU, sehingga pesan lama tidak pernah menimpa yang baru
+let antreCtl = Promise.resolve(), ctlMenunggu = false;
+function pubCtl() {
+  if (ctlMenunggu) return antreCtl; ctlMenunggu = true;
+  return antreCtl = antreCtl.then(async () => { ctlMenunggu = false; if (CH && HK) await CH.setCtl(await Aman.tanda(HK, CTL)).catch(() => { }) });
+}
 async function kirimCtl(ubah) { CTL = Object.assign({}, CTL, ubah, { t: Date.now() }); simpan(); await pubCtl(); jadwal() }
 const MAKS = 600, ASAL = ['Mahasiswa', 'Dosen', 'Tendik / Staf', 'Tamu'];
 const nilaiSah = (a, n) => Array.isArray(a) && a.length <= n && a.every(x => Number.isInteger(x) && x >= 0 && x <= 3);
@@ -202,6 +207,8 @@ setInterval(() => {
   const lewat = (Date.now() - (CTL.mulai || Date.now())) / 1000, jam = $('#jam');
   if (jam && !(CTL.tur && CTL.tur.st === 'juara')) { jam.textContent = '⏱ ' + mmss(lewat) + ' / 10:00'; jam.classList.toggle('telat', lewat > BATAS - 60) }
   const T = CTL.tur;
+  // Dashboard terputus dari semua broker: hentikan jam babak supaya tidak ada babak yang diputus tanpa jawaban peserta
+  if (T && CH && !CH.up) { if (T.st === 'main') T.dl += 1000; if (T.st === 'hasil') T.lanjutT += 1000; return }
   if (!T) {
     // mulai duel otomatis: semua yang bergabung sudah selesai (dan tidak ada yang baru masuk 12 detik), atau batas waktu check-up habis
     // semua selesai: beri 15 detik untuk menikmati hasil dan peringkat; paling lambat batas waktu check-up

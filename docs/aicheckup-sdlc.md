@@ -62,6 +62,8 @@ Skrip: `D:\UI Ngajar\PLKI\qa-bursa-syariah\run16-aicheckup.mjs <base> <outdir> <
 | Regresi 40 orang + ketukan berulang | 40 | 1,5 dtk | 33/33 | 4,1 menit |
 | Live kedua, dummy di Chrome pemateri | 40 | 2,5 dtk acak | Menemukan jeda pesan 23 detik (di bawah) | - |
 | Regresi akhir 40 orang | 40 | 1,5 dtk | 33/33 | 4,8 menit |
+| Investigasi koneksi (dashboard di Chrome pemateri) | 10-40 | 1,2-2,5 dtk | 10 dummy lancar; 40 dummy dari satu laptop memicu pembatasan broker | - |
+| Regresi v1.17.3 | 12 | 1,2 dtk | 33/33 | - |
 
 *Satu label hitung mundur hilang sesaat ketika layar digambar ulang; sudah diperbaiki dan lulus di uji berikutnya.
 
@@ -75,6 +77,11 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 - Bila dashboard hanya tersambung ke satu broker, HP yang hanya mencapai broker lain menyimpulkan "sesi tidak ditemukan". Kini dashboard terus mencoba broker yang gagal dan menerbitkan ulang sesi di sana, dan HP hanya menyimpulkan "tidak ditemukan" bila kedua broker tersambung.
 - Pesan kontrol besar (seluruh bagan + peringkat + skor berjalan) dikirim ulang tiap 1,5-2,5 detik, sehingga broker publik menumpuk antrean: HP baru menerima awal babak 1 setelah 23 detik dan babak tercatat tanpa skor. Kini skor berjalan (kanal L) dan peringkat (kanal R) dikirim lewat pesan kecil bertanda tangan tersendiri; pesan kontrol hanya dikirim saat keadaan berubah. Jeda turun menjadi di bawah 1 detik untuk 40 HP.
 - HP yang gagal menemukan sesi di tengah lonjakan kembali ke formulir. Kini HP mencoba lagi otomatis sampai 8 kali dan menunggu pesan sesi sampai 9 detik.
+- Pustaka MQTT menutup koneksi yang diam sekitar 50 detik (PINGREQ tidak terkirim). Kini setiap koneksi mengirim detak kecil QoS 1 tiap 15 detik; uji diam 2 menit: 0 putus.
+- Pemeriksaan sesi melakukan unsubscribe lalu subscribe ulang ke topik yang sama; pustaka melewatkan subscribe ulang sehingga HP tidak menerima pesan kontrol berikutnya. Unsubscribe dihapus.
+- Pesan kontrol dikirim berurutan dan selalu menandatangani keadaan terbaru (sebelumnya dua pesan serentak bisa tiba terbalik).
+- Jam babak berhenti selama dashboard terputus dari semua broker, dan pesan kontrol dikirim ulang begitu tersambung.
+- HP memakai satu broker (beban per IP separuh) dan berpindah ke broker lain bila broker utama putus lebih dari 8 detik.
 - Dengan 40 HP serentak, satu HP lambat tersambung karena broker publik memperlambat lonjakan dari satu IP (sama seperti Wi-Fi kampus). Kini kedua broker dicoba bersamaan dengan pengulangan berjeda acak sampai sekitar 2 menit.
 
 ## 4. Keamanan
@@ -94,16 +101,18 @@ Cacat yang ditemukan dan diperbaiki selama pengujian:
 
 **Data pribadi:** hanya nama panggilan dan kelompok (mahasiswa/dosen/tendik/tamu). Tidak ada NIM, email, nomor HP, atau login. Data tersimpan di localStorage perangkat masing-masing dan di dashboard pemateri; CSV diunduh manual oleh pemateri.
 
+**Risiko utama hari H: broker publik gratis.** Broker publik membatasi jumlah koneksi dan laju pesan per alamat IP. Pada uji malam 29 November, 40 HP dummy plus dashboard dari satu laptop membuat broker menolak koneksi baru ("connack timeout"), sedangkan 10 dummy berjalan lancar. Di Wi-Fi kampus semua HP berbagi satu IP publik, jadi risikonya nyata. Mitigasi: peserta memakai paket data seluler (IP tersebar), dan laptop dashboard memakai jaringan yang berbeda dari peserta (misalnya hotspot HP pemateri). Solusi permanen: broker khusus (misalnya EMQX Cloud) dengan batas yang jelas.
+
 **Batas yang diketahui:** penyerang yang membuka sesi lebih dulu dari dashboard asli (sebelum kode tampil) secara teoretis dapat dikunci oleh HP; ini tidak mungkin karena kode dibuat acak oleh dashboard dan baru diketahui setelah ditampilkan. Broker publik gratis tidak menjamin ketersediaan; jalur cadangan sudah ada (dua broker).
 
 ## 5. Rilis dan operasi
 
-- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan), v1.17.1 (perbaikan ketukan berlebih dan sambungan broker), v1.17.2 (kanal kecil untuk skor dan peringkat, sambung ulang otomatis).
+- Rilis lewat tag git `v*` di repo idtazkia/Belajar-Fintech (deploy GitHub Actions). AI Check-Up: v1.16.0 (awal), v1.17.0 (interaktif, aman, kesimpulan), v1.17.1 (perbaikan ketukan berlebih dan sambungan broker), v1.17.2 (kanal kecil untuk skor dan peringkat, sambung ulang otomatis), v1.17.3 (detak koneksi, perbaikan subscribe, jam berhenti saat dashboard terputus).
 - Versi aset dinaikkan setiap berkas JS/CSS berubah (`?v=`), karena Cloudflare menyimpan cache 7 hari.
 
 **Panduan hari H**
-1. Laptop proyektor: buka `learnislamicfintech.tazkia.ac.id/simulasi/aicheckup/dosen.html`, klik **Buka sesi**, klik **📽️ Mode layar**, pastikan 🔊 menyala dan pengeras suara tersambung.
-2. Minta peserta memindai QR. Jam di pojok kanan atas menunjukkan sisa dari 10 menit.
+1. Laptop proyektor: sambungkan ke hotspot HP sendiri (jangan ke Wi-Fi yang sama dengan peserta), lalu buka `learnislamicfintech.tazkia.ac.id/simulasi/aicheckup/dosen.html`, klik **Buka sesi**, klik **📽️ Mode layar**, pastikan 🔊 menyala dan pengeras suara tersambung.
+2. Minta peserta mematikan Wi-Fi dan memakai paket data, lalu memindai QR. Jam di pojok kanan atas menunjukkan sisa dari 10 menit.
 3. Biarkan duel mulai otomatis. Bila ada yang tertinggal, duel tetap mulai paling lambat 3,5 menit.
 4. Saat final selesai, klik **🥁 Umumkan juara**, lalu jelaskan kesimpulan organisasi sebagai jembatan ke materi.
 5. Unduh CSV bila perlu. Jangan menutup tab dashboard selama permainan: dashboard adalah wasitnya. Biarkan tab dashboard tetap tampil di layar (bukan tab latar belakang), karena Chrome memperlambat pewaktu di tab tersembunyi.
