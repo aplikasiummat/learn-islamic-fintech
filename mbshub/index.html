@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MbsHub · Learn Islamic Fintech with Tazkia</title>
+<meta name="description" content="MbsHub, ekosistem bisnis digital Prodi Manajemen Bisnis Syariah Universitas Tazkia: enam layanan terhubung dan aplikasi Peta UMKM radius 5 km kampus yang menautkan UMKM ke LAZ, BAZNAS, nazhir wakaf, dan keuangan syariah.">
+<link rel="icon" href="../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=20261112">
+<style>
+.mh-hero{padding-block:84px 96px;overflow:hidden}
+.mh-hero .wm{position:absolute;right:-2%;top:8%;font-family:var(--ar);font-size:clamp(110px,15vw,220px);color:var(--gold);opacity:.06;white-space:nowrap;pointer-events:none}
+.mh-hero .g{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:54px;align-items:center}
+.mh-hero h1{font-family:var(--cinzel);font-weight:600;font-size:clamp(58px,8.4vw,118px);letter-spacing:.03em;margin:14px 0 6px;line-height:.95}
+.mh-hero .tl{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);color:var(--gold2);margin:0 0 18px}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:38px;padding-top:24px;border-top:1px solid rgba(201,162,74,.3)}
+.facts4 b{display:block;font-family:var(--serif);font-size:42px;line-height:1;color:#fff;font-weight:500}
+.facts4 span{font-family:var(--cinzel);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a9b4ab}
+/* orbit emblem */
+.orbit{position:relative;max-width:480px;width:100%;margin-inline:auto;aspect-ratio:1}
+.orbit svg{width:100%;height:100%;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.orbit .rot{transform-origin:240px 240px;animation:spin 80s linear infinite}
+.orbit .rot2{transform-origin:240px 240px;animation:spin 60s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.prof p{color:#3c4a43;font-size:17px;margin:0 0 16px}
+.prof .drop:first-letter{font-family:var(--cinzel);float:left;font-size:66px;line-height:.85;padding:8px 12px 0 0;color:var(--terra)}
+.badge{background:radial-gradient(ellipse at 80% 0%,#145c47,#0b3d2f 55%,#061a14);color:#e9e4d5;border:1px solid var(--gold);padding:30px 28px;position:relative}
+.badge .ak{font-family:var(--cinzel);font-size:46px;letter-spacing:.08em;line-height:1;margin:8px 0}
+.badge dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:18px 0 0}
+.badge dt{color:var(--gold2);font-family:var(--cinzel);font-size:10.5px;letter-spacing:.14em;padding-top:3px}
+.badge dd{margin:0}
+.konst{display:grid;gap:10px;margin-top:20px}
+.konst div{border-left:2px solid var(--gold);padding:4px 0 4px 14px}
+.konst b{font-family:var(--serif);font-size:21px;color:var(--em);display:block;line-height:1.15}
+.konst span{font-size:14.5px;color:var(--muted)}
+/* tujuan */
+.goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:40px}
+.goals div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 20px;background:rgba(255,253,247,.7)}
+.goals i{font-style:normal;font-family:var(--cinzel);font-size:30px;color:var(--gold)}
+.goals p{margin:8px 0 0;font-size:15px;color:#3c4a43}
+/* pilar */
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:46px}
+.pc{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(201,162,74,.35);padding:30px 26px 26px;transition:.35s}
+.pc:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 30px 60px -30px #000}
+.pc .ar{font-family:var(--ar);font-size:34px;color:var(--gold2);line-height:1.1}
+.pc .n{position:absolute;right:20px;top:16px;font-family:var(--cinzel);font-size:13px;letter-spacing:.2em;color:rgba(201,162,74,.6)}
+.pc h3{font-family:var(--cinzel);font-size:19px;letter-spacing:.08em;color:#fff;margin:12px 0 8px}
+.pc p{color:#b9c6bd;font-size:15px;margin:0 0 14px}
+.pc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.pc li{font-size:11.5px;border:1px solid rgba(201,162,74,.35);color:var(--gold2);padding:3px 9px;letter-spacing:.02em}
+.pc.flag{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,162,74,.18),rgba(201,162,74,.03))}
+.pc.flag:before{content:"PERTAMA AKTIF";position:absolute;left:26px;top:-11px;background:linear-gradient(135deg,#f0dc9c,#c9a24a,#9c7425);color:#1a140a;font-family:var(--cinzel);font-size:10px;letter-spacing:.18em;padding:4px 10px;font-weight:700}
+/* flagship */
+.flag-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:50px;position:relative}
+.flow:before{content:"";position:absolute;left:12%;right:12%;top:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.flow div{text-align:center;padding:0 12px;position:relative}
+.flow .k{width:68px;height:68px;margin:0 auto 14px;display:grid;place-items:center;border:1px solid var(--gold);transform:rotate(45deg);background:var(--ivory)}
+.flow .k span{transform:rotate(-45deg);font-size:24px}
+.flow b{font-family:var(--serif);font-size:23px;color:var(--em);display:block;line-height:1.1}
+.flow p{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+.phone{width:290px;max-width:100%;margin:0 auto;border-radius:38px;padding:12px;background:linear-gradient(145deg,#1d2a24,#03100c);box-shadow:0 50px 80px -40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,162,74,.5)}
+.phone .scr{border-radius:28px;overflow:hidden;background:#dfe8e1;aspect-ratio:9/18.5;position:relative}
+.phone .bar{background:#061a14;color:var(--gold2);font-family:var(--cinzel);font-size:10px;letter-spacing:.16em;padding:12px 14px 9px;display:flex;justify-content:space-between}
+.phone svg{display:block;width:100%;height:auto}
+.phone .tabs{position:absolute;left:0;right:0;bottom:0;background:#03100c;height:52px;display:flex;justify-content:space-around;align-items:center;color:#a9b4ab;font-size:16px}
+.phone .fab{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f0dc9c,#c9a24a,#9c7425);color:#1a140a;display:grid;place-items:center;font-weight:800;margin-top:-26px;border:3px solid #03100c}
+.phone .card{position:absolute;left:10px;right:10px;bottom:62px;background:#fffdf7;border-radius:14px;padding:10px 12px;font-size:11px;border:1px solid var(--gold);box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.phone .card b{font-family:var(--serif);font-size:16px;color:var(--em);display:block}
+.dash{border:1px solid rgba(201,162,74,.45);background:#03100c;box-shadow:0 50px 80px -40px #000;margin-top:-90px;margin-left:46%;position:relative;z-index:-0;width:54%}
+.dash .t{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.dash .t div{background:#0b3d2f;border:1px solid rgba(201,162,74,.35);padding:8px;color:#a9b4ab;font-size:9px;letter-spacing:.1em}
+.dash .t b{display:block;font-family:var(--serif);font-size:22px;color:#fff;letter-spacing:0}
+.feat{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+.feat li{position:relative;padding-left:28px;color:#3c4a43;font-size:16px}
+.feat li:before{content:"";position:absolute;left:4px;top:9px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.feat b{color:var(--em)}
+.lem{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lem span{font-family:var(--cinzel);font-size:11px;letter-spacing:.14em;border:1px solid var(--gold);padding:7px 12px;color:var(--gold3);background:var(--paper)}
+/* tabel prioritas */
+.prio{width:100%;border-collapse:collapse;margin-top:36px;background:var(--paper);border:1px solid var(--line)}
+.prio th{font-family:var(--cinzel);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);background:var(--em);text-align:left;padding:14px 16px;font-weight:600}
+.prio td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px;color:#3c4a43}
+.prio td:first-child{font-family:var(--cinzel);font-size:28px;color:var(--gold);width:64px;text-align:center}
+.prio td b{font-family:var(--serif);font-size:21px;color:var(--em)}
+/* konsentrasi */
+.kons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.kc{background:linear-gradient(180deg,#fffdf7,#faf4e4);border:1px solid var(--line);padding:26px 22px;position:relative;overflow:hidden}
+.kc:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border:1px solid var(--gold);transform:rotate(45deg);opacity:.4}
+.kc small{font-family:var(--cinzel);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.kc h3{font-size:24px;color:var(--em);margin:8px 0 10px}
+.kc p{margin:0;font-size:14.5px;color:var(--muted)}
+/* tata kelola */
+.gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(201,162,74,.3);border-left:1px solid rgba(201,162,74,.3);margin-top:40px}
+.gov div{border-right:1px solid rgba(201,162,74,.3);border-bottom:1px solid rgba(201,162,74,.3);padding:24px 22px}
+.gov b{font-family:var(--cinzel);font-size:13px;letter-spacing:.12em;color:var(--gold2);display:block;margin-bottom:6px}
+.gov span{color:#b9c6bd;font-size:14.5px}
+.risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.rk{display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);padding:20px 22px}
+.rk i{font-style:normal;font-family:var(--cinzel);font-size:13px;width:38px;height:38px;border:1px solid var(--terra);color:var(--terra);display:grid;place-items:center;transform:rotate(45deg)}
+.rk i span{transform:rotate(-45deg)}
+.rk b{font-family:var(--serif);font-size:20px;color:var(--em);display:block;line-height:1.15}
+.rk p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.sus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
+.sus div{border-top:2px solid var(--gold);padding-top:12px;font-size:15px;color:#3c4a43}
+.sus b{display:block;font-family:var(--serif);font-size:20px;color:var(--em)}
+.rec{counter-reset:r;list-style:none;padding:0;margin:30px auto 0;max-width:860px;display:grid;gap:12px}
+.rec li{counter-increment:r;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(201,162,74,.3);padding:14px 18px;color:#d9e0da;font-size:16px}
+.rec li:before{content:counter(r,upper-roman);font-family:var(--cinzel);color:var(--gold);font-size:20px;text-align:center}
+.note{max-width:860px;margin:30px auto 0;border-left:3px solid var(--terra);padding:8px 0 8px 18px;color:var(--muted);font-size:15px}
+@media (max-width:980px){
+  .mh-hero .g,.prof,.flag-g{grid-template-columns:1fr}
+  .pil,.kons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .goals,.sus{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gov{grid-template-columns:1fr 1fr}
+  .dash{display:none}
+}
+@media (max-width:620px){
+  .pil,.kons,.goals,.sus,.gov,.risk{grid-template-columns:1fr}
+  .facts4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr 1fr;row-gap:30px}.flow:before{display:none}
+  .prio td:first-child{width:40px;font-size:22px}
+}
+</style>
+</head>
+<body data-page="mbshub" data-base="../">
+
+<div class="topbar"><div class="wrap">
+  <span><span data-i="topbar"></span> · <span data-i="topbar2"></span></span>
+  <span class="ar">رَبِّ زِدْنِيْ عِلْمًا</span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="../" aria-label="Learn Islamic Fintech with Tazkia">
+    <span class="chip"><img src="../assets/logo-tazkia.png" alt="Universitas Tazkia" width="600" height="206"></span>
+    <span><b>LEARN ISLAMIC FINTECH</b><small>WITH TAZKIA</small></span>
+  </a>
+  <nav class="menu" aria-label="Menu">
+    <a href="../" data-i="nav0"></a>
+    <div class="dd"><a href="../#selayang"><span data-i="menuAbout"></span><span>▼</span></a>
+      <div class="sub"><a href="../#selayang" data-i="mKisah"></a><a href="../#tentang" data-i="mPenyusun"></a><a href="../#cara" data-i="mCara"></a><a href="../#kolom" data-i="mKolom"></a></div></div>
+    <a href="../bahan-ajar/" data-i="nav1"></a>
+    <div class="dd"><a href="../simulasi/saham/"><span data-i="nav2"></span><span>▼</span></a>
+      <div class="sub"><a href="../simulasi/dbcf/" data-i="mSimDbcf"></a><a href="../simulasi/saham/" data-i="mSimSaham"></a><a href="../simulasi/sukuk/" data-i="mSimSukuk"></a><a href="../simulasi/amanah/" data-i="mSimAmanah"></a><a href="../simulasi/santribos/" data-i="mSimSantribos"></a><a href="../simulasi/aicheckup/" data-i="mSimAicheck"></a><a href="../simulasi/mmq/" data-i="mSimMmq"></a><a href="../simulasi/komite/" data-i="mSimKomite"></a><a href="../simulasi/rcf/" data-i="mSimRcf"></a><a href="../simulasi/agregator/" data-i="mSimAgg"></a><a href="../simulasi/liga/" data-i="mSimLiga"></a></div></div>
+    <a href="./" class="on">MbsHub</a>
+    <a href="../#peta" data-i="nav3"></a>
+  </nav>
+  <button class="icobtn" type="button" data-search aria-label="Cari">⌕</button>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+  <!-- HERO -->
+  <section class="dark mh-hero">
+    <div class="wm">خِدْمَةُ الْأُمَّةِ</div>
+    <div class="wrap g">
+      <div>
+        <div class="eyebrow">Prodi Manajemen Bisnis Syariah · Universitas Tazkia</div>
+        <h1 class="foil">MbsHub</h1>
+        <p class="tl">MBS Digital Business Ecosystem</p>
+        <p class="lead" style="color:#c3cec6">Satu rumah digital yang mempertemukan pembelajaran, usaha mahasiswa, kecerdasan buatan, produk halal dan UMKM, riset dosen, serta jejaring karier. Dimulai dari layanan kecil yang langsung dipakai, diuji bersama mahasiswa dan UMKM mitra, lalu tumbuh berdasarkan bukti.</p>
+        <div class="cta" style="margin-top:28px"><a class="btn gold" href="peta-umkm/">Buka Peta UMKM</a><a class="btn line" href="peta-umkm/dosen.html">Dashboard dosen</a><a class="btn line" href="#pilar">Enam pilar</a></div>
+        <div class="facts4">
+          <div><b>2000</b><span>Prodi berdiri</span></div>
+          <div><b>Unggul</b><span>Akreditasi LAMEMBa</span></div>
+          <div><b>6</b><span>Pilar layanan</span></div>
+          <div><b>5 km</b><span>Radius peta UMKM</span></div>
+        </div>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 480 480">
+          <defs>
+            <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2a9"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6520"/></linearGradient>
+            <radialGradient id="cr"><stop offset="0" stop-color="#145c47"/><stop offset="1" stop-color="#03100c"/></radialGradient>
+          </defs>
+          <circle cx="240" cy="240" r="226" fill="none" stroke="url(#gg)" stroke-width="1"/>
+          <circle cx="240" cy="240" r="206" fill="none" stroke="#c9a24a" stroke-opacity=".25" stroke-dasharray="2 8"/>
+          <g class="rot">
+            <circle cx="240" cy="240" r="170" fill="none" stroke="#c9a24a" stroke-opacity=".35"/>
+            <g font-family="Cinzel,serif" font-size="11" fill="#e6cf94" letter-spacing="2" text-anchor="middle">
+              <g transform="translate(240 70)"><circle r="30" fill="#0b3d2f" stroke="url(#gg)"/><text y="4">ACADEMY</text></g>
+              <g transform="translate(387 155)"><circle r="30" fill="#0b3d2f" stroke="url(#gg)"/><text y="4">HUB</text></g>
+              <g transform="translate(387 325)"><circle r="30" fill="#0b3d2f" stroke="url(#gg)"/><text y="4">AI LAB</text></g>
+              <g transform="translate(240 410)"><circle r="30" fill="#0b3d2f" stroke="url(#gg)"/><text y="4">HALAL</text></g>
+              <g transform="translate(93 325)"><circle r="30" fill="#0b3d2f" stroke="url(#gg)"/><text y="4">RISET</text></g>
+              <g transform="translate(93 155)"><circle r="30" fill="#0b3d2f" stroke="url(#gg)"/><text y="4">KARIER</text></g>
+            </g>
+          </g>
+          <g class="rot2" fill="none" stroke="url(#gg)" stroke-width="1.2">
+            <rect x="170" y="170" width="140" height="140"/><rect x="170" y="170" width="140" height="140" transform="rotate(45 240 240)"/>
+          </g>
+          <circle cx="240" cy="240" r="72" fill="url(#cr)" stroke="url(#gg)" stroke-width="2"/>
+          <text x="240" y="236" text-anchor="middle" font-family="Cinzel,serif" font-size="25" font-weight="700" fill="url(#gg)" letter-spacing="2">MBS</text>
+          <text x="240" y="260" text-anchor="middle" font-family="Cinzel,serif" font-size="12" fill="#e6cf94" letter-spacing="5">HUB</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <div class="zellige thin"></div>
+
+  <!-- PROFIL -->
+  <section class="sebka" id="profil">
+    <div class="wrap prof">
+      <div class="reveal">
+        <div class="eyebrow">Profil program studi</div>
+        <h2 class="h2">Dua puluh lima tahun menumbuhkan <em>pebisnis syariah</em></h2>
+        <p class="drop">Prodi Manajemen Bisnis Syariah Universitas Tazkia berdiri sejak tahun 2000 dan telah meluluskan banyak profesional keuangan dan bisnis syariah di tingkat nasional, regional, dan internasional. Keilmuan bisnis syariah ditanamkan sejak semester awal lewat perpaduan praktik, magang industri, dan diakhiri dengan proposal kelayakan bisnis.</p>
+        <p>Mahasiswa belajar di laboratorium mini bank, galeri investasi, dan inkubator bisnis. Mereka ditutup dengan sertifikasi general banking, sertifikasi profesi pasar modal, dan pendampingan bisnis. MbsHub melanjutkan tradisi itu ke ruang digital: tempat praktik, karya, dan dampak mahasiswa bisa dilihat, diukur, dan disambungkan ke masyarakat.</p>
+        <div class="konst">
+          <div><b>Keuangan Syariah dan Fintech</b><span>Lanskap keuangan digital yang terus berubah, dengan dasar prinsip syariah yang kuat.</span></div>
+          <div><b>Bisnis Digital</b><span>Membangun dan mengelola usaha digital yang berpijak pada nilai-nilai Islam.</span></div>
+          <div><b>Manajemen Haji dan Umrah</b><span>Mengelola layanan ibadah secara profesional dan beretika.</span></div>
+        </div>
+      </div>
+      <div class="badge corner reveal">
+        <div class="eyebrow" style="color:var(--gold2)">Akreditasi</div>
+        <div class="ak foil">UNGGUL</div>
+        <p style="margin:0;color:#b9c6bd">Lembaga Akreditasi Mandiri Ekonomi, Manajemen, Bisnis, dan Akuntansi (LAMEMBa)</p>
+        <dl><dt>JENJANG</dt><dd>Sarjana (S1)</dd><dt>NOMOR SK</dt><dd>3086/DE/A.5/AR.10/XI/2025</dd><dt>BERLAKU</dt><dd>21 Nov 2025 – 13 Okt 2028</dd><dt>FAKULTAS</dt><dd>Ekonomi &amp; Bisnis</dd><dt>KAMPUS</dt><dd>Sentul City, Kabupaten Bogor</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATAR & TUJUAN -->
+  <section id="tujuan">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Mengapa MbsHub</div><h2 class="h2">Kampus, pasar, dan umat dalam satu ekosistem</h2>
+      <p class="lead" style="margin-inline:auto">Dunia usaha menuntut lulusan yang memadukan manajemen, literasi digital, kewirausahaan, analisis data, dan etika bisnis. UMKM di sekitar kampus butuh pendampingan nyata: pemasaran digital, pencatatan keuangan, legalitas, sertifikasi halal, dan akses ke dana sosial maupun pembiayaan syariah. MbsHub menjadi ruang pertemuan keduanya.</p></div>
+      <div class="goals reveal">
+        <div><i>I</i><p>Membangun identitas dan produk digital unggulan Prodi MBS Tazkia.</p></div>
+        <div><i>II</i><p>Meningkatkan kompetensi praktis mahasiswa lewat proyek bisnis nyata dan portofolio digital.</p></div>
+        <div><i>III</i><p>Memadukan pembelajaran, kewirausahaan, riset, pengabdian, dan kerja sama industri.</p></div>
+        <div><i>IV</i><p>Menyediakan dukungan digital sederhana bagi mahasiswa dan UMKM binaan.</p></div>
+        <div><i>V</i><p>Menjaga keberlanjutan lewat kemitraan, model layanan, dan evaluasi berkala.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILAR -->
+  <section class="dark" id="pilar">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Konsep utama</div><h2 class="h2">Enam pilar yang saling terhubung</h2>
+      <p class="lead" style="margin-inline:auto">Tahap awal memakai website, LMS, formulir digital, spreadsheet, dan perangkat no-code. Aplikasi khusus dibangun setelah kebutuhan dan tingkat pemakaian terbukti.</p></div>
+      <div class="pil">
+        <div class="pc reveal"><span class="n">01</span><div class="ar">أَكَادِيمِيَّة</div><h3>MBS Academy</h3><p>Pembelajaran singkat dan penguatan kompetensi yang bisa diikuti kapan saja.</p><ul><li>Microlearning</li><li>Modul &amp; kuis</li><li>Digital badge</li></ul></div>
+        <div class="pc flag reveal"><span class="n">02</span><div class="ar">مَرْكَزُ الأَعْمَال</div><h3>MBS Business Hub</h3><p>Alat praktik lintas mata kuliah, termasuk <b style="color:var(--gold2)">Peta UMKM radius 5 km</b> yang sudah berjalan.</p><ul><li>Peta UMKM</li><li>BMC</li><li>HPP &amp; BEP</li><li>Marketing plan</li></ul></div>
+        <div class="pc reveal"><span class="n">03</span><div class="ar">مُخْتَبَرُ الذَّكَاء</div><h3>MBS AI Lab</h3><p>Eksplorasi AI untuk belajar dan berbisnis, dengan verifikasi manusia sebagai syarat.</p><ul><li>Asisten ide bisnis</li><li>SWOT</li><li>Draf konten</li></ul></div>
+        <div class="pc reveal"><span class="n">04</span><div class="ar">سُوقٌ حَلَال</div><h3>Halal Marketplace</h3><p>Etalase produk mahasiswa dan UMKM, dengan status sertifikasi yang dapat diverifikasi.</p><ul><li>Katalog</li><li>Profil usaha</li><li>Tautan pesan</li></ul></div>
+        <div class="pc reveal"><span class="n">05</span><div class="ar">مَرْكَزُ البَحْث</div><h3>MBS Research Center</h3><p>Menghubungkan riset, publikasi, dan kepakaran dosen dengan persoalan lapangan.</p><ul><li>Direktori pakar</li><li>Ringkasan riset</li><li>Repositori</li></ul></div>
+        <div class="pc reveal"><span class="n">06</span><div class="ar">جِسْرُ المِهْنَة</div><h3>MBS Career Connect</h3><p>Memperkuat hubungan mahasiswa dengan dunia kerja lewat portofolio dan proyek industri.</p><ul><li>Profil kompetensi</li><li>Portofolio</li><li>Proyek mitra</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <div class="zellige"></div>
+
+  <!-- FLAGSHIP: PETA UMKM -->
+  <section class="sebka" id="peta-umkm">
+    <div class="wrap flag-g">
+      <div class="reveal">
+        <div style="position:relative;z-index:1">
+          <div class="phone">
+            <div class="scr">
+              <div class="bar"><span>MBSHUB</span><span>● SERVER</span></div>
+              <svg viewBox="0 0 270 380" aria-hidden="true">
+                <rect width="270" height="380" fill="#e4ebe2"/>
+                <g stroke="#fff" stroke-width="7" fill="none" opacity=".9"><path d="M-10 120 C60 110 120 170 280 150"/><path d="M70 -10 C90 120 60 250 110 400"/><path d="M180 -10 C170 120 220 260 200 400"/></g>
+                <g stroke="#f6e8bf" stroke-width="4" fill="none"><path d="M-10 260 C80 240 160 280 280 250"/></g>
+                <circle cx="135" cy="185" r="150" fill="#c9a24a" fill-opacity=".06" stroke="#c9a24a" stroke-width="2"/>
+                <circle cx="135" cy="185" r="90" fill="none" stroke="#0b3d2f" stroke-dasharray="3 6"/>
+                <circle cx="135" cy="185" r="30" fill="none" stroke="#0b3d2f" stroke-dasharray="3 6"/>
+                <g transform="translate(135 185) rotate(45)"><rect x="-13" y="-13" width="26" height="26" fill="#061a14" stroke="#c9a24a" stroke-width="2"/></g>
+                <g>
+                  <circle cx="80" cy="120" r="8" fill="#0f8a5f" stroke="#fff" stroke-width="2"/><circle cx="190" cy="140" r="8" fill="#c9a24a" stroke="#fff" stroke-width="2"/>
+                  <circle cx="110" cy="250" r="8" fill="#1f6fb2" stroke="#fff" stroke-width="2"/><circle cx="210" cy="230" r="8" fill="#9aa39d" stroke="#fff" stroke-width="2"/>
+                  <circle cx="60" cy="210" r="8" fill="#0f8a5f" stroke="#fff" stroke-width="2"/><circle cx="160" cy="90" r="8" fill="#c9a24a" stroke="#fff" stroke-width="2"/>
+                  <circle cx="170" cy="290" r="8" fill="#0f8a5f" stroke="#fff" stroke-width="2"/><circle cx="235" cy="180" r="8" fill="#1f6fb2" stroke="#fff" stroke-width="2"/>
+                </g>
+              </svg>
+              <div class="card"><b>Keripik Singkong Mang Ujang</b>Kuliner · 1,8 km · Rp4,5 jt/bln<br><span style="color:#0f8a5f;font-weight:700">● Terhubung: BAZNAS</span></div>
+              <div class="tabs"><span>⌖</span><span>☰</span><span class="fab">+</span><span>◉</span><span>☺</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash" aria-hidden="true"><div class="t"><div>UMKM<b>128</b></div><div>VALID<b>96</b></div><div>TERHUBUNG<b>31</b></div></div></div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Layanan pertama yang aktif · Business Hub</div>
+        <h2 class="h2">Peta UMKM radius 5 km Tazkia</h2>
+        <p class="lead">Mahasiswa turun ke kampung sekitar kampus, menandai UMKM dari HP, lalu dosen memverifikasi dan menghubungkan UMKM itu ke lembaga yang tepat. Data lapangan menjadi pintu masuk zakat produktif, wakaf produktif, dan pembiayaan syariah.</p>
+        <ul class="feat">
+          <li><b>Tag dari HP:</b> GPS, foto usaha, penjualan per bulan, lama usaha, alamat dan pin rumah pemilik, NIB, halal, kanal digital, kebutuhan.</li>
+          <li><b>Peta interaktif:</b> cincin 1–5 km dari kampus, warna menurut status onboarding, citra satelit, tautan Google Maps per UMKM.</li>
+          <li><b>Dashboard dosen:</b> database dengan cari, saring, urut; verifikasi; papan kontribusi mahasiswa; unduh Excel.</li>
+          <li><b>Rujukan lembaga:</b> saran otomatis berbasis profil mustahik/rentan/mandiri, lalu kartu bergerak dari dirujuk sampai dana tersalurkan.</li>
+          <li><b>Database bersama:</b> Google Sheet + Drive milik prodi. Juga bisa jalan tanpa server dengan paket data.</li>
+        </ul>
+        <div class="cta"><a class="btn ink" href="peta-umkm/">Aplikasi mahasiswa</a><a class="btn" href="peta-umkm/dosen.html" style="color:var(--em)">Dashboard dosen</a></div>
+        <div class="lem"><span>LAZ</span><span>BAZNAS</span><span>Nazhir Wakaf</span><span>BMT</span><span>Bank Syariah</span><span>Fintech Syariah</span><span>Pendamping Halal</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="flow reveal">
+        <div><div class="k"><span>📍</span></div><b>Tandai</b><p>Mahasiswa menandai UMKM dengan GPS dan foto, atas izin pemilik.</p></div>
+        <div><div class="k"><span>✓</span></div><b>Verifikasi</b><p>Dosen memeriksa data dan meminta revisi bila perlu.</p></div>
+        <div><div class="k"><span>⇄</span></div><b>Rujuk</b><p>UMKM dirujuk ke LAZ, BAZNAS, nazhir wakaf, BMT, atau bank syariah.</p></div>
+        <div><div class="k"><span>◆</span></div><b>Terhubung</b><p>Dana, aset wakaf, atau pembiayaan tersalurkan, lalu dipantau.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIORITAS -->
+  <section id="prioritas">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Produk prioritas</div><h2 class="h2">Mulai dari yang paling cepat memberi manfaat</h2></div>
+      <div style="overflow-x:auto" class="reveal">
+      <table class="prio">
+        <thead><tr><th>#</th><th>Produk</th><th>Alasan prioritas</th><th>Versi awal</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>MBS Business Hub</b></td><td>Alat praktik lintas mata kuliah dan mudah diuji</td><td>Peta UMKM, templat BMC, HPP, BEP, SWOT, marketing plan</td></tr>
+          <tr><td>2</td><td><b>MBS Digital Portfolio</b></td><td>Mendokumentasikan kompetensi dan karya mahasiswa</td><td>Halaman profil dengan tautan karya dan bukti proyek</td></tr>
+          <tr><td>3</td><td><b>MBS Business Incubator</b></td><td>Mengubah pembelajaran menjadi pengalaman usaha nyata</td><td>Seleksi ide, mentoring, demo day, pencatatan progres</td></tr>
+          <tr><td>4</td><td><b>MBS AI Business Assistant</b></td><td>Literasi AI yang bertanggung jawab</td><td>Kumpulan prompt terkurasi dan panduan pemakaian AI</td></tr>
+          <tr><td>5</td><td><b>HalalPreneur Marketplace</b></td><td>Menghubungkan mahasiswa dengan UMKM dan pasar</td><td>Etalase digital dengan tautan transaksi eksternal</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note reveal">Kalkulator keuangan, informasi halal, dan rekomendasi AI selalu disertai asumsi, sumber, batasan, dan pemeriksaan oleh pengguna atau ahli. Platform tidak menyatakan suatu produk bersertifikat halal tanpa bukti yang dapat diverifikasi.</p>
+    </div>
+  </section>
+
+  <!-- KONSENTRASI -->
+  <section class="sebka" id="konsentrasi">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Inovasi per konsentrasi</div><h2 class="h2">Setiap konsentrasi punya laboratorium digitalnya</h2></div>
+      <div class="kons">
+        <div class="kc reveal"><small>Islamic Finance &amp; Fintech</small><h3>Islamic Finance Simulator</h3><p>Simulasi pembiayaan, investasi, pengelolaan keuangan, dan studi kasus akad. Sudah tersedia di <a href="../simulasi/saham/">Bursa Syariah</a>, <a href="../simulasi/dbcf/">DBCF</a>, dan <a href="../simulasi/mmq/">MMQ</a>.</p></div>
+        <div class="kc reveal"><small>Digital Business</small><h3>MBS Digital Business Lab</h3><p>Eksperimen e-commerce, kampanye digital, analitik, dan pengembangan toko online UMKM binaan.</p></div>
+        <div class="kc reveal"><small>Hajj &amp; Umrah Management</small><h3>Hajj &amp; Umrah Simulator</h3><p>Simulasi alur layanan jamaah, operasional, komunikasi, dan penanganan keluhan.</p></div>
+        <div class="kc reveal"><small>Islamic Tourism &amp; Hospitality</small><h3>Halal Tourism Digital Guide</h3><p>Kurasi destinasi, audit pengalaman layanan, dan rancangan promosi wisata ramah muslim di sekitar Sentul.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TATA KELOLA -->
+  <section class="dark" id="tata-kelola">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Model operasional</div><h2 class="h2">Siapa mengerjakan apa</h2>
+      <p class="lead" style="margin-inline:auto">Tata kelola menetapkan kepemilikan konten dan kekayaan intelektual, perlindungan data pribadi, hak akses, keamanan akun, moderasi konten, mekanisme pengaduan, dan prosedur pembaruan informasi.</p></div>
+      <div class="gov reveal">
+        <div><b>KAPRODI</b><span>Menetapkan arah, target, prioritas, dan koordinasi dengan fakultas serta universitas.</span></div>
+        <div><b>TIM PENGARAH</b><span>Perwakilan dosen, unit terkait, dan mitra; memberi masukan strategis dan memantau capaian.</span></div>
+        <div><b>PRODUCT OWNER</b><span>Mengelola kebutuhan pengguna, daftar fitur, jadwal rilis, dan evaluasi produk.</span></div>
+        <div><b>DOSEN</b><span>Mengintegrasikan proyek ke mata kuliah, menyusun konten, validasi akademik dan syariah.</span></div>
+        <div><b>MAHASISWA</b><span>Riset pengguna, desain, konten, uji coba, dokumentasi, dan dukungan operasional.</span></div>
+        <div><b>MITRA · UMKM · ALUMNI</b><span>Kasus nyata, mentoring, umpan balik, dan peluang kolaborasi.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISIKO -->
+  <section id="risiko">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Risiko dan mitigasi</div><h2 class="h2">Hati-hati sejak awal</h2></div>
+      <div class="risk">
+        <div class="rk reveal"><i><span>1</span></i><div><b>Produk tidak dipakai konsisten</b><p>Libatkan pengguna sejak awal, masukkan ke tugas mata kuliah, tunjuk student ambassador.</p></div></div>
+        <div class="rk reveal"><i><span>2</span></i><div><b>Biaya pengembangan membesar</b><p>Mulai dari MVP atau no-code, batasi fitur, evaluasi sebelum ekspansi.</p></div></div>
+        <div class="rk reveal"><i><span>3</span></i><div><b>Informasi bisnis atau keuangan keliru</b><p>Validasi dosen dan praktisi, tampilkan asumsi dan disclaimer, lakukan pengujian.</p></div></div>
+        <div class="rk reveal"><i><span>4</span></i><div><b>Privasi dan keamanan data</b><p>Kumpulkan data seperlunya, atur hak akses, minta persetujuan pemilik usaha. Di Peta UMKM, nomor HP dan rumah hanya terlihat oleh dosen.</p></div></div>
+        <div class="rk reveal"><i><span>5</span></i><div><b>Bergantung pada satu pengelola</b><p>Dokumentasikan SOP, bentuk tim lintas angkatan, lakukan serah terima berkala.</p></div></div>
+        <div class="rk reveal"><i><span>6</span></i><div><b>Klaim halal atau syariah tak terverifikasi</b><p>Gunakan sumber resmi, cantumkan bukti dan tanggal pemeriksaan, hindari klaim tanpa verifikasi.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEBERLANJUTAN -->
+  <section class="sebka" id="keberlanjutan">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Keberlanjutan</div><h2 class="h2">Manfaat dulu, model pendapatan kemudian</h2>
+      <p class="lead" style="margin-inline:auto">Tahap awal berorientasi pada manfaat akademik dan validasi pengguna. Setelah layanan terbukti dipakai, opsi keberlanjutan dikaji sesuai kebijakan keuangan dan kerja sama Universitas Tazkia, dengan tetap menjaga akses dasar mahasiswa.</p></div>
+      <div class="sus reveal">
+        <div><b>Pelatihan</b>berbayar untuk publik dan UMKM</div>
+        <div><b>Pendampingan</b>program bisnis bersama mitra</div>
+        <div><b>Sponsorship</b>kegiatan dan demo day</div>
+        <div><b>Proyek industri</b>kerja sama riset terapan</div>
+        <div><b>Produksi konten</b>layanan kreatif mahasiswa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REKOMENDASI -->
+  <section class="dark" id="rekomendasi">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">Rekomendasi keputusan</div><h2 class="h2">Langkah yang diusulkan</h2></div>
+      <ol class="rec reveal">
+        <li>Menyetujui MbsHub (MBS Digital Business Ecosystem) sebagai payung inovasi strategis Prodi MBS.</li>
+        <li>Menetapkan MBS Business Hub, dimulai dari Peta UMKM, dan MBS Digital Portfolio sebagai dua MVP prioritas.</li>
+        <li>Membentuk tim kecil lintas dosen dan mahasiswa dengan penanggung jawab yang jelas.</li>
+        <li>Melakukan validasi kebutuhan dan menyempurnakan prototipe sebelum pengembangan teknis lanjutan.</li>
+        <li>Menjalin nota kesepahaman dengan LAZ, BAZNAS, nazhir wakaf, dan BMT di sekitar Sentul sebagai penerima rujukan.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="zellige"></div>
+  <section class="dark ctaband">
+    <div class="wrap">
+      <div class="center"><div class="eyebrow">Mulai dari sekitar kampus</div></div>
+      <h2>Keberhasilan diukur dari <em>manfaat</em>, bukan banyaknya fitur.</h2>
+      <div class="cta"><a class="btn gold" href="peta-umkm/">Tandai UMKM pertama</a><a class="btn line" href="peta-umkm/dosen.html">Dashboard dosen</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../"><span class="chip"><img src="../assets/logo-tazkia.png" alt="Universitas Tazkia" width="600" height="206"></span><span><b>LEARN ISLAMIC FINTECH</b><small>WITH TAZKIA</small></span></a>
+      <p style="margin-top:18px" data-i="footAbout"></p>
+      <p data-i="footAddr" style="font-size:13.5px;color:#93a097"></p>
+      <div class="ar">وَلَا غَالِبَ إِلَّا اللّٰهُ</div>
+    </div>
+    <div>
+      <h4 data-i="footNav"></h4>
+      <ul><li><a href="../bahan-ajar/" data-i="nav1"></a></li><li><a href="./">MbsHub</a></li><li><a href="peta-umkm/">Peta UMKM · mahasiswa</a></li><li><a href="peta-umkm/dosen.html">Peta UMKM · dosen</a></li><li><a href="../simulasi/saham/" data-i="mSimSaham"></a></li><li><a href="../#tentang" data-i="nav4"></a></li></ul>
+    </div>
+    <div>
+      <h4 data-i="footRel"></h4>
+      <ul><li><a href="https://tazkia.ac.id/id/program-studi/manajemen-bisnis-syariah" target="_blank" rel="noopener">Prodi MBS Tazkia</a></li><li><a href="https://baznas.go.id/" target="_blank" rel="noopener">BAZNAS</a></li><li><a href="https://www.bwi.go.id/" target="_blank" rel="noopener">Badan Wakaf Indonesia</a></li><li><a href="https://halal.go.id/" target="_blank" rel="noopener">BPJPH</a></li></ul>
+      <h4 style="margin-top:22px" data-i="footLic"></h4>
+      <p style="font-size:13.5px;margin:0" data-i="footLicTxt"></p>
+    </div>
+    <div class="bottom"><span data-i="footBottom"></span><span data-i="topbar"></span></div>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="Ke atas">↑</button>
+
+<script src="../assets/site.js?v=20261124a"></script>
+</body>
+</html>

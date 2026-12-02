@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061a14">
+<title>MbsHub · Dashboard Dosen Peta UMKM</title>
+<meta name="description" content="Dashboard dosen MbsHub: peta UMKM radius 5 km Tazkia, database interaktif, verifikasi data mahasiswa, dan rujukan UMKM ke LAZ, BAZNAS, nazhir wakaf, BMT, dan bank syariah.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="app.css?v=2">
+<style>
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 57px)}
+.side{background:linear-gradient(180deg,#061a14,#03100c);border-right:1px solid rgba(201,162,74,.35);padding:18px 12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+.side button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#b9c6bd;padding:11px 12px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;margin-bottom:2px}
+.side button b{width:22px;text-align:center;color:var(--gold);font-weight:400}
+.side button.on{background:linear-gradient(90deg,rgba(201,162,74,.22),rgba(201,162,74,.04));color:var(--gold2);box-shadow:inset 2px 0 0 var(--gold)}
+.side .sep{font-family:var(--cinzel);font-size:9.5px;letter-spacing:.24em;color:#6f8077;margin:18px 12px 8px}
+.side .ar{font-family:var(--ar);color:var(--gold);opacity:.35;font-size:30px;text-align:center;margin-top:26px}
+main{padding:22px 26px 60px;min-width:0}
+.ph{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-family:var(--serif);font-size:38px;color:var(--em);margin:2px 0 0;line-height:1}
+.ph .sp{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.tile{background:radial-gradient(ellipse at 90% 0%,#145c47,#0b3d2f 60%,#061a14);color:#e9e4d5;border-radius:16px;padding:16px 18px;border:1px solid rgba(201,162,74,.45);position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;border:1px solid rgba(201,162,74,.25);transform:rotate(45deg)}
+.tile small{font-family:var(--cinzel);font-size:9.5px;letter-spacing:.2em;color:var(--gold2)}
+.tile b{display:block;font-family:var(--serif);font-size:40px;line-height:1.05;color:#fff;margin-top:4px}
+.tile span{font-size:12px;color:#a9b4ab}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.bars{display:grid;gap:9px;margin-top:10px}
+.bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:12.5px}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.bar .tr{height:12px;background:#efe6cf;border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0b3d2f,#1d7a5e);transition:width .6s ease}
+.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.funnel{display:grid;gap:8px;margin-top:12px}
+.funnel div{margin:0 auto;padding:10px 14px;border-radius:10px;color:#fff;display:flex;justify-content:space-between;font-weight:700;font-size:13px;min-width:44%}
+#bigmap{height:calc(100vh - 210px);min-height:460px;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
+.filters .in{width:auto;padding:9px 12px;font-size:13px}
+.filters .in.q{min-width:230px;flex:1}
+.tbl{overflow:auto;max-height:calc(100vh - 230px);border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow:auto;padding-bottom:8px}
+.col{background:#f4ecd8;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:300px}
+.col h4{margin:2px 4px 10px;font-family:var(--cinzel);font-size:11px;letter-spacing:.16em;color:var(--em);display:flex;justify-content:space-between}
+.kc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:9px;font-size:12.5px;box-shadow:0 6px 16px -12px rgba(6,26,20,.5)}
+.kc b{font-family:var(--serif);font-size:17px;color:var(--em);display:block;line-height:1.1;cursor:pointer}
+.kc .s{margin-top:6px;display:grid;gap:5px}
+.kc .sg{display:flex;justify-content:space-between;gap:6px;align-items:center;background:#f8f2e2;border-radius:8px;padding:5px 7px}
+.lb{display:grid;gap:10px}
+.lbr{display:grid;grid-template-columns:44px 1fr 90px 90px 120px;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.lbr .rk{font-family:var(--cinzel);font-size:22px;color:var(--gold3);text-align:center}
+.lbr.top .rk{color:#fff;background:linear-gradient(135deg,#f0dc9c,#c9a24a,#9c7425);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:17px}
+.prog{height:8px;background:#efe6cf;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
+pre.code{background:#03100c;color:#d7e6dc;border:1px solid rgba(201,162,74,.4);border-radius:12px;padding:14px;font-size:12px;max-height:340px;overflow:auto;white-space:pre}
+ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin-bottom:8px}
+#gate{position:fixed;inset:0;z-index:2600;background:radial-gradient(ellipse 90% 60% at 70% 10%,#0f3a2c,#061a14 60%,#03100c);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .card{width:min(400px,100%)}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.rjrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px;font-size:13px}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:sticky;top:57px;height:auto;display:flex;overflow-x:auto;padding:8px;z-index:800;gap:4px}
+  .side button{width:auto;white-space:nowrap;margin:0;padding:9px 12px}
+  .side .sep,.side .ar{display:none}
+  main{padding:16px 14px 50px}
+  .bar{grid-template-columns:110px 1fr 40px}
+  .lbr{grid-template-columns:36px 1fr 70px;}.lbr .hide{display:none}
+}
+@media print{.abar,.side,.filters,.act,.btn{display:none!important}.shell{display:block}main{padding:0}.tile{color:#000;background:#fff}}
+</style>
+</head>
+<body>
+<header class="abar"><div class="bar-in">
+  <a class="brand" href="../"><span class="gem"><span>M</span></span><span><b>MBSHUB</b><small>DASHBOARD DOSEN · PETA UMKM</small></span></a>
+  <span class="sp"></span>
+  <span class="pill" id="modePill"><i></i><span>—</span></span>
+  <button class="btn sm line" type="button" id="bReload" style="color:var(--gold2)">↻ Muat ulang</button>
+</div></header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="sep">PANTAU</div>
+    <button type="button" data-p="ring" class="on"><b>◆</b>Ringkasan</button>
+    <button type="button" data-p="peta"><b>⌖</b>Peta interaktif</button>
+    <button type="button" data-p="db"><b>☰</b>Database UMKM</button>
+    <div class="sep">TINDAK LANJUT</div>
+    <button type="button" data-p="rujuk"><b>⇄</b>Rujukan lembaga</button>
+    <button type="button" data-p="mhs"><b>★</b>Mahasiswa</button>
+    <div class="sep">SISTEM</div>
+    <button type="button" data-p="set"><b>⚙</b>Pengaturan &amp; data</button>
+    <div class="ar">بَارَكَ اللّٰهُ</div>
+  </aside>
+
+  <main>
+    <!-- RINGKASAN -->
+    <section data-pg="ring">
+      <div class="ph"><div><div class="eyb">Radius 5 km · Universitas Tazkia Sentul</div><h1>Ringkasan pemetaan UMKM</h1></div><span class="sp"></span><div class="act"><button class="btn ghost sm" type="button" onclick="print()">⎙ Cetak</button><button class="btn em sm" type="button" data-csv>⇩ Unduh Excel (CSV)</button></div></div>
+      <div id="demoNote" class="hint" style="margin-bottom:14px" hidden></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="grid2">
+        <div class="card"><div class="eyb">Alur onboarding</div><h3>Dari didata sampai terhubung</h3><div class="funnel" id="cFunnel"></div></div>
+        <div class="card"><div class="eyb">Sebaran jarak</div><h3>Seberapa dekat ke kampus</h3><div class="bars" id="cJarak"></div></div>
+        <div class="card"><div class="eyb">Sektor</div><h3>Kategori usaha</h3><div class="bars" id="cKat"></div></div>
+        <div class="card"><div class="eyb">Kebutuhan</div><h3>Yang paling dibutuhkan UMKM</h3><div class="bars" id="cNeed"></div></div>
+        <div class="card"><div class="eyb">Profil sosial</div><h3>Mustahik, rentan, mandiri</h3><div class="bars" id="cProf"></div><p class="muted" style="font-size:12.5px;margin:10px 0 0">Mustahik → zakat produktif (LAZ/BAZNAS). Rentan → qardhul hasan, BMT. Mandiri → KUR syariah, bank, urun dana.</p></div>
+        <div class="card"><div class="eyb">Kesiapan</div><h3>Legalitas, halal &amp; digital</h3><div class="bars" id="cSiap"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="eyb">Aktivitas terbaru</div><h3>Data yang baru masuk</h3><div id="recent" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- PETA -->
+    <section data-pg="peta" hidden>
+      <div class="filters" id="mFilters">
+        <select class="in" id="mfKat"></select><select class="in" id="mfOnb"></select><select class="in" id="mfProf"></select>
+        <span class="chk"><label><input type="checkbox" id="mfRumah">Tampilkan rumah pemilik</label></span>
+        <span class="chk"><label><input type="checkbox" id="mfSat">Citra satelit</label></span>
+        <span class="muted" id="mfN" style="font-size:13px"></span>
+      </div>
+      <div id="bigmap" class="map"></div>
+    </section>
+
+    <!-- DATABASE -->
+    <section data-pg="db" hidden>
+      <div class="ph"><div><div class="eyb">Database interaktif</div><h1>Semua UMKM</h1></div><span class="sp"></span><div class="act"><button class="btn em sm" type="button" data-csv>⇩ Unduh CSV</button></div></div>
+      <div class="filters">
+        <input class="in q" id="qQ" placeholder="Cari nama usaha, pemilik, produk, alamat, mahasiswa…">
+        <select class="in" id="qKat"></select><select class="in" id="qOnb"></select><select class="in" id="qVer"><option value="">Semua verifikasi</option><option value="menunggu">Menunggu</option><option value="valid">Terverifikasi</option><option value="revisi">Perlu revisi</option></select>
+        <span class="muted" id="qN" style="font-size:13px"></span>
+      </div>
+      <div class="tbl"><table class="zebra" id="tbl"><thead><tr><th></th><th data-s="nama">Usaha</th><th data-s="kategori">Kategori</th><th data-s="omzet" class="num">Penjualan/bln</th><th data-s="mulaiTahun">Lama</th><th data-s="jarak" class="num">Jarak</th><th data-s="onboarding">Onboarding</th><th data-s="verif">Verifikasi</th><th data-s="namaMhs">Pendata</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- RUJUKAN -->
+    <section data-pg="rujuk" hidden>
+      <div class="ph"><div><div class="eyb">Tautkan ke LAZ · BAZNAS · Nazhir Wakaf · BMT · Bank Syariah</div><h1>Rujukan lembaga</h1></div><span class="sp"></span><div class="act"><select class="in" id="rjLem" style="width:auto;padding:8px 12px"></select><button class="btn em sm" type="button" id="rjCsv">⇩ Daftar rujukan lembaga ini</button></div></div>
+      <p class="muted" style="margin:-6px 0 14px;max-width:80ch">Kolom pertama menampilkan saran lembaga berdasarkan profil sosial, kebutuhan, omzet, dan legalitas UMKM. Aturannya sederhana dan bisa dibaca. Dosen tetap yang memutuskan, lalu menggeser kartu sampai dana tersalurkan.</p>
+      <div class="kan" id="kan"></div>
+    </section>
+
+    <!-- MAHASISWA -->
+    <section data-pg="mhs" hidden>
+      <div class="ph"><div><div class="eyb">Kontribusi lapangan</div><h1>Papan mahasiswa</h1></div></div>
+      <div class="lb" id="lb"></div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section data-pg="set" hidden>
+      <div class="ph"><div><div class="eyb">Sistem</div><h1>Pengaturan &amp; data</h1></div></div>
+      <div class="grid2">
+        <div class="card">
+          <div class="eyb">Penyimpanan</div><h3>Mode database</h3>
+          <div class="seg" style="margin:10px 0 12px"><label><input type="radio" name="smode" value="lokal">Lokal (perangkat ini)</label><label><input type="radio" name="smode" value="server">Server Google Sheet</label></div>
+          <div class="fld"><label for="sUrl">Alamat Web App Apps Script</label><input class="in" id="sUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+          <div class="fld"><label for="sKelas">Kode kelas (dibagikan ke mahasiswa)</label><input class="in" id="sKelas" style="text-transform:uppercase"></div>
+          <div class="act"><button class="btn gold sm" type="button" id="sSave">Simpan pengaturan</button><button class="btn ghost sm" type="button" id="sTest">Uji koneksi</button></div>
+          <div id="sMsg" class="hint" style="margin-top:12px" hidden></div>
+        </div>
+        <div class="card">
+          <div class="eyb">Bagikan ke kelas</div><h3>Tautan &amp; QR mahasiswa</h3>
+          <p class="muted" style="font-size:13px;margin:6px 0 10px">Mahasiswa cukup membuka tautan ini di HP. Kode kelas (dan server, bila aktif) terisi otomatis.</p>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:8px;border:1px solid var(--line);border-radius:10px"></div><div style="flex:1;min-width:200px"><input class="in" id="sLink" readonly style="font-size:12px"><div class="act" style="margin-top:8px"><button class="btn em sm" type="button" id="sCopy">Salin tautan</button><a class="btn ghost sm" id="sOpen" target="_blank" rel="noopener">Buka</a></div></div></div>
+        </div>
+        <div class="card">
+          <div class="eyb">Impor &amp; ekspor</div><h3>Paket data</h3>
+          <p class="muted" style="font-size:13px;margin:6px 0 10px">Mode lokal: mahasiswa mengirim file <code>mbshub-umkm-NIM.json</code>. Impor beberapa file sekaligus; data yang sama digabung (versi terbaru menang).</p>
+          <div class="act"><label class="btn em sm">⇪ Impor paket JSON<input type="file" id="sImp" accept=".json,application/json" multiple hidden></label><button class="btn ghost sm" type="button" id="sExp">⇩ Ekspor semua (JSON)</button><button class="btn ghost sm" type="button" data-csv>⇩ CSV untuk Excel</button></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+          <div class="act"><button class="btn ghost sm" type="button" id="sDemo">Muat 28 data contoh</button><button class="btn ghost sm" type="button" id="sDemoX">Hapus data contoh</button></div>
+          <p class="muted" style="font-size:12px;margin:8px 0 0">Data contoh bersifat fiktif dan hanya ada di mode lokal.</p>
+        </div>
+        <div class="card" id="pinCard">
+          <div class="eyb">Keamanan</div><h3>PIN dosen (mode lokal)</h3>
+          <div class="fld" style="margin-top:8px"><label for="sPin">PIN baru</label><input class="in" id="sPin" type="password" autocomplete="new-password"></div>
+          <button class="btn ghost sm" type="button" id="sPinSave">Ganti PIN</button>
+          <p class="muted" style="font-size:12px;margin:8px 0 0">Mode server memakai PIN yang ditulis di Code.gs (tidak tersimpan di browser).</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="eyb">Sekali pasang ± 10 menit</div><h3>Menyambungkan ke Google Sheet (database bersama)</h3>
+        <ol class="steps">
+          <li>Buat Google Sheet baru di akun Google prodi, beri nama <b>MbsHub Peta UMKM</b>.</li>
+          <li>Menu <b>Ekstensi → Apps Script</b>. Hapus isinya, tempel kode di bawah, lalu ganti <code>KODE_KELAS</code> dan <code>PIN_DOSEN</code>.</li>
+          <li>Klik <b>Terapkan → Deployment baru → Jenis: Aplikasi web</b>. Jalankan sebagai: <b>Saya</b>. Akses: <b>Siapa saja</b>. Izinkan akses Drive &amp; Sheets.</li>
+          <li>Salin URL yang berakhiran <code>/exec</code> ke kolom "Alamat Web App" di atas, pilih mode <b>Server</b>, lalu <b>Simpan</b> dan <b>Uji koneksi</b>.</li>
+          <li>Bagikan tautan/QR kelas. Foto tersimpan di folder Drive <b>MbsHub UMKM Foto</b>; tabel bisa dibaca langsung di Sheet.</li>
+        </ol>
+        <div class="act" style="margin-bottom:8px"><button class="btn em sm" type="button" id="sCopyCode">Salin kode Apps Script</button><a class="btn ghost sm" href="server/Code.gs" download>⇩ Unduh Code.gs</a></div>
+        <pre class="code" id="codeGs">memuat…</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- detail drawer -->
+<div class="modal" id="mDet" hidden><div class="sheet" style="width:min(860px,100%)"><div class="hd"><div><div class="eyb" id="dEyb"></div><h3 id="dTitle"></h3></div><button class="x" type="button" data-close>×</button></div><div id="dBody"></div></div></div>
+
+<!-- PIN gate -->
+<div id="gate" hidden><form class="card" id="gForm">
+  <div class="eyb">MbsHub · Dashboard dosen</div><h3 style="font-size:30px">Masuk dosen</h3>
+  <p class="muted" style="font-size:13px" id="gInfo"></p>
+  <div class="fld"><label for="gPin">PIN dosen</label><input class="in" id="gPin" type="password" autocomplete="current-password" required></div>
+  <div id="gErr" class="hint bad" hidden style="margin-bottom:10px"></div>
+  <button class="btn gold blk" type="submit">Masuk</button>
+  <p style="font-size:12px;text-align:center;margin:12px 0 0"><a href="./">Aplikasi mahasiswa</a> · <a href="../">Tentang MbsHub</a></p>
+</form></div>
+<div id="toast"></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="../../simulasi/saham/lib/qrcode-1.0.0.min.js"></script>
+<script src="store.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let ALL=[],big,bigBase,bigSat,bigLayer=L.layerGroup(),sortK='updatedAt',sortD=-1,page='ring';
+function toast(t,ms=2600){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)c.closest('.modal').hidden=true;if(e.target.classList&&e.target.classList.contains('modal'))e.target.hidden=true});
+const foto=r=>r.foto||UM.fotoPengganti(r);
+const vst=r=>(r.verif&&r.verif.status)||'menunggu';
+const VT={valid:['v','✓ Terverifikasi'],menunggu:['w','Menunggu'],revisi:['r','Perlu revisi']};
+const RJ=[{k:'saran',t:'Saran'},{k:'dirujuk',t:'Dirujuk'},{k:'diterima',t:'Diterima lembaga'},{k:'disalurkan',t:'Dana/aset tersalurkan'}];
+function pill(){const c=UM.cfg(),p=$('#modePill');p.className='pill '+(c.mode==='server'?'on':'lok');p.querySelector('span').textContent=c.mode==='server'?'Server Google Sheet':'Mode lokal'}
+
+/* ---------- gate ---------- */
+function gate(){const c=UM.cfg();$('#gate').hidden=false;$('#gInfo').innerHTML=c.mode==='server'?'Tersambung ke database Google Sheet. Masukkan PIN yang tertulis di Code.gs.':'Mode lokal (data di browser ini). PIN awal: <b>tazkia</b>. Ganti di Pengaturan.';setTimeout(()=>$('#gPin').focus(),50)}
+$('#gForm').addEventListener('submit',async e=>{e.preventDefault();$('#gErr').hidden=true;try{await UM.loginDosen($('#gPin').value);$('#gate').hidden=true;boot()}catch(x){$('#gErr').hidden=false;$('#gErr').textContent=x.message}});
+
+/* ---------- navigasi ---------- */
+function go(p){page=p;$$('[data-pg]').forEach(s=>s.hidden=s.dataset.pg!==p);$$('#side [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render();if(p==='peta')setTimeout(()=>{initBig();big.invalidateSize();drawBig()},40);try{history.replaceState(null,'','#'+p)}catch(_){}}
+$$('#side [data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
+$('#bReload').onclick=()=>load();
+
+async function load(){try{ALL=await UM.list()}catch(e){toast('Gagal memuat: '+e.message,5000)}render();if(big)drawBig()}
+function render(){({ring:rRing,db:rDb,rujuk:rRujuk,mhs:rMhs,set:rSet,peta:()=>{}})[page]()}
+
+/* ---------- ringkasan ---------- */
+function bars(el,rows,max){max=max||Math.max(1,...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="bar"><span class="t" title="${UM.esc(r[0])}">${UM.esc(r[0])}</span><span class="tr"><i style="width:${(r[1]/max*100).toFixed(1)}%;${r[2]?'background:'+r[2]:''}"></i></span><span class="n">${r[3]??r[1]}</span></div>`).join('')||'<div class="muted">Belum ada data</div>'}
+function count(arr,f){const m=new Map();arr.forEach(r=>[].concat(f(r)||[]).forEach(k=>m.set(k,(m.get(k)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1])}
+function rRing(){const n=ALL.length,ver=ALL.filter(r=>vst(r)==='valid').length,hub=ALL.filter(r=>r.onboarding==='terhubung').length;
+  const om=ALL.map(r=>+r.omzet||0).filter(Boolean),avg=om.length?om.reduce((a,b)=>a+b,0)/om.length:0;
+  const salur=ALL.flatMap(r=>r.rujukan||[]).filter(x=>x.status==='disalurkan').reduce((a,x)=>a+(+x.nilai||0),0);
+  const mhs=new Set(ALL.map(r=>r.nim)).size;
+  $('#demoNote').hidden=!ALL.some(r=>r.demo);$('#demoNote').innerHTML='Sedang menampilkan <b>data contoh fiktif</b>. Hapus di <a href="#set" data-go="set">Pengaturan</a> sebelum dipakai kelas.';
+  $('#tiles').innerHTML=[['UMKM TERPETAKAN',n,'dalam radius 5 km'],['TERVERIFIKASI',ver,n?Math.round(ver/n*100)+'% dari total':'—'],['TERHUBUNG LEMBAGA',hub,'LAZ · BAZNAS · wakaf · BMT'],['RATA-RATA PENJUALAN',UM.rupiahPendek(avg),'per bulan'],['DANA TERSALURKAN',UM.rupiahPendek(salur),'via rujukan'],['MAHASISWA AKTIF',mhs,'pendata lapangan']].map(t=>`<div class="tile"><small>${t[0]}</small><b>${t[1]}</b><span>${t[2]}</span></div>`).join('');
+  const fn=UM.ONBOARD.map((o,i)=>[o,ALL.filter(r=>UM.ONBOARD.findIndex(x=>x.k===r.onboarding)>=i).length]);
+  $('#cFunnel').innerHTML=fn.map(([o,c],i)=>`<div style="background:${o.c};width:${100-i*14}%"><span>${o.t}</span><span>${c}</span></div>`).join('');
+  bars($('#cJarak'),[['0–1 km',ALL.filter(r=>r.jarak<=1).length,'#1d7a5e'],['1–3 km',ALL.filter(r=>r.jarak>1&&r.jarak<=3).length,'#c9a24a'],['3–5 km',ALL.filter(r=>r.jarak>3).length,'#a8452c']]);
+  bars($('#cKat'),count(ALL,r=>r.kategori));bars($('#cNeed'),count(ALL,r=>r.kebutuhan).slice(0,8));
+  bars($('#cProf'),UM.PROFIL.map((p,i)=>[p.t,ALL.filter(r=>r.profil===p.k).length,['#a8452c','#c9a24a','#1d7a5e'][i]]));
+  bars($('#cSiap'),[['Punya NIB',ALL.filter(r=>r.nib).length],['Halal bersertifikat',ALL.filter(r=>r.halal==='ada').length],['Halal dalam proses',ALL.filter(r=>r.halal==='proses').length],['Jualan online',ALL.filter(r=>(r.digital||[]).some(d=>!/WhatsApp|QRIS/.test(d))).length],['Pakai QRIS',ALL.filter(r=>(r.digital||[]).includes('QRIS')).length]],Math.max(1,n));
+  const rc=[...ALL].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,6);
+  $('#recent').innerHTML=rc.length?`<table class="zebra"><tbody>${rc.map(r=>`<tr data-id="${r.id}" style="cursor:pointer"><td style="width:54px"><img src="${foto(r)}" alt=""></td><td><b>${UM.esc(r.nama)}</b><br><span class="muted">${UM.esc(r.kategori||'')} · ${(r.jarak||0).toFixed(2)} km</span></td><td>${UM.esc(r.namaMhs||'')}<br><span class="muted">${UM.tgl(r.updatedAt)}</span></td><td><span class="tag ${VT[vst(r)][0]}">${VT[vst(r)][1]}</span></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Belum ada data. Bagikan tautan kelas di Pengaturan, atau muat data contoh untuk mencoba.</div>';
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}const t=e.target.closest('tr[data-id],[data-open]');if(t)detail(t.dataset.id||t.dataset.open);const c=e.target.closest('[data-csv]');if(c)UM.unduh('mbshub-umkm-'+new Date().toISOString().slice(0,10)+'.csv',UM.toCSV(filtered(true)),'text/csv;charset=utf-8')});
+
+/* ---------- peta ---------- */
+function opt(el,label,items){el.innerHTML=`<option value="">${label}</option>`+items.map(i=>`<option value="${i.k||i}">${i.t||i}</option>`).join('')}
+opt($('#mfKat'),'Semua kategori',UM.KATEGORI);opt($('#mfOnb'),'Semua status',UM.ONBOARD);opt($('#mfProf'),'Semua profil',UM.PROFIL);opt($('#qKat'),'Semua kategori',UM.KATEGORI);opt($('#qOnb'),'Semua onboarding',UM.ONBOARD);
+function initBig(){if(big)return;big=L.map('bigmap').setView([UM.TAZKIA.lat,UM.TAZKIA.lng],13);
+  bigBase=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(big);
+  bigSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Citra © Esri'});
+  [1,2,3,4,5].forEach(k=>L.circle([UM.TAZKIA.lat,UM.TAZKIA.lng],{radius:k*1000,color:k===5?'#c9a24a':'#0b3d2f',weight:k===5?2.5:.8,dashArray:k===5?null:'3 7',fillOpacity:k===5?.035:0,fillColor:'#c9a24a',interactive:false}).addTo(big).bindTooltip(k+' km',{permanent:k%2===1,direction:'top',className:'',offset:[0,-2]}));
+  L.marker([UM.TAZKIA.lat,UM.TAZKIA.lng],{icon:L.divIcon({className:'',html:'<div class="campus"><span>TZK</span></div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(big).bindPopup('<div class="pp"><b>Universitas Tazkia</b>Sentul City · titik pusat radius</div>');
+  bigLayer.addTo(big);
+  const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>Status onboarding</b><br>'+UM.ONBOARD.map(o=>`<div><i style="background:${o.c}"></i>${o.t}</div>`).join('')+'<div><i style="background:#1f3f73;border-radius:3px"></i>Rumah pemilik</div>';return d};lg.addTo(big);
+  ['mfKat','mfOnb','mfProf','mfRumah'].forEach(id=>$('#'+id).addEventListener('change',drawBig));
+  $('#mfSat').addEventListener('change',e=>{if(e.target.checked){big.removeLayer(bigBase);bigSat.addTo(big)}else{big.removeLayer(bigSat);bigBase.addTo(big)}});
+}
+function drawBig(){if(!big)return;bigLayer.clearLayers();const k=$('#mfKat').value,o=$('#mfOnb').value,p=$('#mfProf').value,rm=$('#mfRumah').checked;
+  const rows=ALL.filter(r=>r.lat!=null&&(!k||r.kategori===k)&&(!o||r.onboarding===o)&&(!p||r.profil===p));
+  rows.forEach(r=>{const ob=UM.onb(r.onboarding);
+    const m=L.marker([r.lat,r.lng],{icon:L.divIcon({className:'',html:`<div class="pin" style="background:${ob.c}"><span>${(r.kategori||'?')[0]}</span></div>`,iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]})});
+    m.bindPopup(`<div class="pp"><b>${UM.esc(r.nama)}</b><span class="muted">${UM.esc(r.pemilik||'')} · ${UM.esc(r.kategori||'')}</span><img src="${foto(r)}" alt=""><div>${UM.rupiah(r.omzet)}/bln · ${UM.lamaUsaha(r)} · ${(r.jarak||0).toFixed(2)} km</div><div style="margin-top:6px"><span class="tag"><i style="background:${ob.c}"></i>${ob.t}</span> <span class="tag ${VT[vst(r)][0]}">${VT[vst(r)][1]}</span></div><div style="margin-top:8px;display:flex;gap:12px"><a href="#" data-open="${r.id}">Detail &amp; tindak lanjut</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}">Google Maps ↗</a></div></div>`);
+    bigLayer.addLayer(m);
+    if(rm&&!r.rumahSama&&r.rumahLat!=null){bigLayer.addLayer(L.marker([r.rumahLat,r.rumahLng],{icon:L.divIcon({className:'',html:'<div class="homepin">⌂</div>',iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip('Rumah '+UM.esc(r.pemilik||'')));bigLayer.addLayer(L.polyline([[r.lat,r.lng],[r.rumahLat,r.rumahLng]],{color:'#1f3f73',weight:1.5,dashArray:'4 5'}))}});
+  $('#mfN').textContent=rows.length+' UMKM tampil';}
+
+/* ---------- database ---------- */
+function filtered(all){const q=$('#qQ').value.toLowerCase().trim(),k=$('#qKat').value,o=$('#qOnb').value,v=$('#qVer').value;
+  let rows=all&&page!=='db'?ALL.slice():ALL.filter(r=>(!k||r.kategori===k)&&(!o||r.onboarding===o)&&(!v||vst(r)===v)&&(!q||[r.nama,r.pemilik,r.produk,r.alamatUsaha,r.namaMhs,r.nim,r.kategori].join(' ').toLowerCase().includes(q)));
+  const val=r=>sortK==='verif'?vst(r):sortK==='onboarding'?UM.ONBOARD.findIndex(x=>x.k===r.onboarding):r[sortK];
+  return rows.sort((a,b)=>{const x=val(a),y=val(b);return (x>y?1:x<y?-1:0)*sortD})}
+function rDb(){const rows=filtered();$('#qN').textContent=rows.length+' dari '+ALL.length;
+  $('#tbl tbody').innerHTML=rows.map(r=>{const ob=UM.onb(r.onboarding);return `<tr data-id="${r.id}" style="cursor:pointer"><td><img src="${foto(r)}" alt="" loading="lazy"></td><td><b>${UM.esc(r.nama)}</b><br><span class="muted">${UM.esc(r.pemilik||'')}</span></td><td>${UM.esc(r.kategori||'')}</td><td class="num">${UM.rupiah(r.omzet)}</td><td>${UM.lamaUsaha(r)}</td><td class="num">${(r.jarak||0).toFixed(2)} km</td><td><span class="tag"><i style="background:${ob.c}"></i>${ob.t}</span></td><td><span class="tag ${VT[vst(r)][0]}">${VT[vst(r)][1]}</span></td><td>${UM.esc(r.namaMhs||'')}<br><span class="muted">${UM.esc(r.nim||'')}</span></td></tr>`}).join('')||'<tr><td colspan="9"><div class="empty">Tidak ada data yang cocok.</div></td></tr>'}
+['qQ','qKat','qOnb','qVer'].forEach(id=>$('#'+id).addEventListener('input',rDb));
+$$('#tbl th[data-s]').forEach(th=>th.onclick=()=>{const k=th.dataset.s;sortD=sortK===k?-sortD:1;sortK=k;rDb()});
+
+/* ---------- detail & tindakan ---------- */
+async function patch(id,p,msg){try{const r=await UM.patch(id,p);const i=ALL.findIndex(x=>x.id===id);if(i>=0)ALL[i]=Object.assign(ALL[i],r||p);toast(msg||'Tersimpan');render();if(big)drawBig();detail(id)}catch(e){toast('Gagal: '+e.message,4500)}}
+function detail(id){const r=ALL.find(x=>x.id===id);if(!r)return;const v=r.verif||{},ob=UM.onb(r.onboarding);
+  $('#dEyb').textContent=(r.kategori||'')+' · '+(r.jarak||0).toFixed(2)+' km dari kampus';$('#dTitle').textContent=r.nama;
+  const sar=UM.saranLembaga(r);
+  $('#dBody').innerHTML=`<div class="grid2" style="gap:18px"><div><img class="dhero" src="${foto(r)}" alt="">
+   <dl class="kv"><dt>Pemilik</dt><dd>${UM.esc(r.pemilik)}${r.hp?` · <a href="https://wa.me/${String(r.hp).replace(/\D/g,'').replace(/^0/,'62')}" target="_blank" rel="noopener">${UM.esc(r.hp)}</a>`:''}</dd>
+   <dt>Produk</dt><dd>${UM.esc(r.produk||'—')}</dd><dt>Alamat usaha</dt><dd>${UM.esc(r.alamatUsaha||'—')}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}">${r.lat}, ${r.lng} ↗</a></dd>
+   <dt>Rumah pemilik</dt><dd>${r.rumahSama?'Sama dengan tempat usaha':UM.esc(r.rumahAlamat||'—')+(r.rumahLat!=null?`<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${r.rumahLat},${r.rumahLng}">pin rumah ↗</a>`:'')}</dd>
+   <dt>Penjualan</dt><dd>${UM.rupiah(r.omzet)}/bulan · ${UM.skala(r.omzet)}</dd><dt>Lama usaha</dt><dd>${UM.lamaUsaha(r)} (sejak ${r.mulaiTahun||'—'}) · ${r.karyawan||0} tenaga kerja</dd>
+   <dt>Profil sosial</dt><dd>${(UM.PROFIL.find(p=>p.k===r.profil)||{}).t||'—'}</dd><dt>NIB · Halal</dt><dd>${r.nib?'NIB ada':'Belum NIB'} · ${(UM.HALAL.find(h=>h.k===r.halal)||{}).t||'—'}</dd>
+   <dt>Digital</dt><dd>${(r.digital||[]).join(', ')||'—'}</dd><dt>Kebutuhan</dt><dd>${(r.kebutuhan||[]).join(', ')||'—'}</dd>
+   <dt>Catatan</dt><dd>${UM.esc(r.catatan||'—')}</dd><dt>Pendata</dt><dd>${UM.esc(r.namaMhs||'')} (${UM.esc(r.nim||'')}) · ${UM.tgl(r.createdAt)}</dd></dl></div>
+   <div>
+    <div class="card" style="box-shadow:none"><div class="eyb">Verifikasi dosen</div><p style="margin:6px 0 8px"><span class="tag ${VT[vst(r)][0]}">${VT[vst(r)][1]}</span> ${v.catatan?'<span class="muted">— '+UM.esc(v.catatan)+'</span>':''}</p>
+     <input class="in" id="vCat" placeholder="Catatan untuk mahasiswa (opsional)" style="margin-bottom:8px"><div class="act"><button class="btn em sm" type="button" data-v="valid">✓ Valid</button><button class="btn ghost sm" type="button" data-v="revisi">Minta revisi</button></div></div>
+    <div class="card" style="box-shadow:none;margin-top:12px"><div class="eyb">Status onboarding</div><div class="seg" style="margin-top:8px">${UM.ONBOARD.map(o=>`<label><input type="radio" name="dOnb" value="${o.k}" ${o.k===r.onboarding?'checked':''}>${o.t}</label>`).join('')}</div></div>
+    <div class="card" style="box-shadow:none;margin-top:12px"><div class="eyb">Rujukan lembaga</div>
+     ${(r.rujukan||[]).map(x=>`<div class="rjrow"><div><b>${UM.lem(x.lembaga).t}</b>${x.nama?' · '+UM.esc(x.nama):''}<br><span class="muted">${x.program?UM.esc(x.program)+' · ':''}${x.nilai?UM.rupiah(x.nilai)+' · ':''}${UM.tgl(x.at)}</span></div><select class="in" data-rs="${x.id}" style="width:auto;padding:6px 8px;font-size:12px">${RJ.slice(1).map(s=>`<option value="${s.k}" ${s.k===x.status?'selected':''}>${s.t}</option>`).join('')}<option value="hapus">✕ Hapus</option></select></div>`).join('')||'<p class="muted" style="font-size:13px">Belum dirujuk.</p>'}
+     ${sar.length?`<p style="font-size:12.5px;margin:8px 0 4px"><b>Saran:</b></p>${sar.map(s=>`<div class="sg" style="display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f8f2e2;border-radius:8px;padding:6px 8px;margin-bottom:5px;font-size:12.5px"><span><b>${UM.lem(s.k).t}</b> — ${s.why}</span><button class="btn sm em" type="button" data-rj="${s.k}">Rujuk</button></div>`).join('')}`:''}
+     <div class="row2" style="margin-top:10px"><select class="in" id="rjK">${UM.LEMBAGA.map(l=>`<option value="${l.k}">${l.t}</option>`).join('')}</select><input class="in" id="rjNama" placeholder="Nama lembaga (mis. LAZ …)"></div>
+     <div class="row2" style="margin-top:8px"><input class="in" id="rjProg" placeholder="Program (mis. modal bergulir)"><input class="in" id="rjNil" inputmode="numeric" placeholder="Nilai (Rp, bila ada)"></div>
+     <button class="btn gold sm" type="button" id="rjAdd" style="margin-top:8px">+ Tambah rujukan</button></div>
+    <div class="act" style="margin-top:12px"><button class="btn bad sm" type="button" id="dDel">Hapus UMKM</button></div>
+   </div></div>`;
+  $('#mDet').hidden=false;
+  $$('#dBody [data-v]').forEach(b=>b.onclick=()=>patch(r.id,{verif:{status:b.dataset.v,catatan:$('#vCat').value.trim(),oleh:'Dosen',at:Date.now()}},b.dataset.v==='valid'?'✓ Terverifikasi':'Dikembalikan ke mahasiswa'));
+  $$('#dBody input[name="dOnb"]').forEach(i=>i.onchange=()=>patch(r.id,{onboarding:i.value},'Status onboarding diperbarui'));
+  const addRj=(k,nama,prog,nil)=>{const rj=(r.rujukan||[]).concat([{id:UM.uid(),lembaga:k,nama:nama||lemNama(k),program:prog||'',nilai:+nil||0,status:'dirujuk',at:Date.now()}]);
+    patch(r.id,{rujukan:rj,onboarding:UM.ONBOARD.findIndex(o=>o.k===r.onboarding)<2?'onboarding':r.onboarding},'Dirujuk ke '+UM.lem(k).t)};
+  $$('#dBody [data-rj]').forEach(b=>b.onclick=()=>addRj(b.dataset.rj));
+  $('#rjAdd').onclick=()=>addRj($('#rjK').value,$('#rjNama').value.trim(),$('#rjProg').value.trim(),String($('#rjNil').value).replace(/\D/g,''));
+  $$('#dBody [data-rs]').forEach(s=>s.onchange=()=>setRj(r,s.dataset.rs,s.value));
+  const dl=$('#dDel');dl.onclick=async()=>{if(dl.dataset.k!=='1'){dl.dataset.k='1';dl.textContent='Yakin? Tekan lagi';return}try{await UM.remove(r.id);ALL=ALL.filter(x=>x.id!==r.id);$('#mDet').hidden=true;render();if(big)drawBig();toast('Dihapus')}catch(e){toast(e.message,4000)}};
+}
+function setRj(r,rid,st){let rj=(r.rujukan||[]).map(x=>x.id===rid?Object.assign({},x,{status:st,at:Date.now()}):x);if(st==='hapus')rj=rj.filter(x=>x.id!==rid);
+  const mitra=[...new Set(rj.filter(x=>x.status==='diterima'||x.status==='disalurkan').map(x=>x.lembaga))];
+  let onb=r.onboarding;if(rj.some(x=>x.status==='disalurkan'||x.status==='diterima'))onb='terhubung';else if(rj.length&&onb==='terhubung')onb='onboarding';
+  patch(r.id,{rujukan:rj,mitra:[...new Set((r.mitra||[]).filter(m=>!(r.rujukan||[]).some(x=>x.lembaga===m)).concat(mitra))],onboarding:onb},'Rujukan diperbarui');}
+const LEM_KEY='mbshub-lembaga-nama';function lemNama(k){try{return (JSON.parse(localStorage.getItem(LEM_KEY)||'{}'))[k]||''}catch(e){return ''}}
+
+/* ---------- rujukan kanban ---------- */
+opt($('#rjLem'),'Semua lembaga',UM.LEMBAGA);$('#rjLem').addEventListener('change',rRujuk);
+function rRujuk(){const L0=$('#rjLem').value;const cols={saran:[],dirujuk:[],diterima:[],disalurkan:[]};
+  ALL.forEach(r=>{const rj=(r.rujukan||[]).filter(x=>!L0||x.lembaga===L0);
+    if(rj.length)rj.forEach(x=>cols[x.status]&&cols[x.status].push({r,x}));
+    else if(!(r.rujukan||[]).length){const s=UM.saranLembaga(r).filter(s=>!L0||s.k===L0);if(s.length)cols.saran.push({r,s})}});
+  $('#kan').innerHTML=RJ.map(c=>`<div class="col"><h4><span>${c.t}</span><span>${cols[c.k].length}</span></h4>${cols[c.k].slice(0,60).map(({r,x,s})=>`<div class="kc"><b data-open="${r.id}">${UM.esc(r.nama)}</b><span class="muted">${UM.esc(r.kategori||'')} · ${UM.rupiahPendek(r.omzet)}/bln · ${(UM.PROFIL.find(p=>p.k===r.profil)||{}).t||''}</span>
+    ${x?`<div class="s"><div class="sg"><span><b>${UM.lem(x.lembaga).t}</b>${x.nama?' · '+UM.esc(x.nama):''}${x.nilai?' · '+UM.rupiahPendek(x.nilai):''}</span>${c.k!=='disalurkan'?`<button class="btn sm em" type="button" data-adv="${r.id}|${x.id}|${RJ[RJ.findIndex(z=>z.k===c.k)+1].k}">→</button>`:'✓'}</div></div>`
+     :`<div class="s">${s.slice(0,3).map(z=>`<div class="sg"><span title="${UM.esc(z.why)}"><b>${UM.lem(z.k).t}</b> <span class="muted">${UM.esc(z.why)}</span></span><button class="btn sm em" type="button" data-sug="${r.id}|${z.k}">Rujuk</button></div>`).join('')}</div>`}</div>`).join('')||'<p class="muted" style="font-size:12.5px;padding:4px">Kosong</p>'}</div>`).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-adv]');if(a){const[id,rid,st]=a.dataset.adv.split('|');const r=ALL.find(x=>x.id===id);if(r)setRj(r,rid,st)}
+  const s=e.target.closest('[data-sug]');if(s){const[id,k]=s.dataset.sug.split('|');const r=ALL.find(x=>x.id===id);if(r)patch(id,{rujukan:(r.rujukan||[]).concat([{id:UM.uid(),lembaga:k,nama:lemNama(k),program:'',nilai:0,status:'dirujuk',at:Date.now()}]),onboarding:UM.ONBOARD.findIndex(o=>o.k===r.onboarding)<2?'onboarding':r.onboarding},'Dirujuk ke '+UM.lem(k).t).then(()=>{$('#mDet').hidden=true})}});
+$('#rjCsv').onclick=()=>{const L0=$('#rjLem').value;const rows=ALL.filter(r=>(r.rujukan||[]).some(x=>!L0||x.lembaga===L0));if(!rows.length){toast('Belum ada rujukan');return}
+  UM.unduh(`rujukan-${L0||'semua'}-${new Date().toISOString().slice(0,10)}.csv`,UM.toCSV(rows),'text/csv;charset=utf-8')};
+
+/* ---------- mahasiswa ---------- */
+function rMhs(){const m=new Map();ALL.forEach(r=>{const k=r.nim||'?';const o=m.get(k)||{nim:k,nama:r.namaMhs||'',n:0,v:0,last:0};o.n++;if(vst(r)==='valid')o.v++;o.last=Math.max(o.last,r.updatedAt||0);m.set(k,o)});
+  const a=[...m.values()].sort((x,y)=>y.v-x.v||y.n-x.n),mx=Math.max(1,...a.map(x=>x.n));
+  $('#lb').innerHTML=a.length?a.map((o,i)=>`<div class="lbr${i<3?' top':''}"><div class="rk">${i+1}</div><div><b>${UM.esc(o.nama)}</b> <span class="muted">${UM.esc(o.nim)}</span><div class="prog" style="margin-top:6px"><i style="width:${o.n/mx*100}%"></i></div></div><div class="num"><b>${o.n}</b><br><span class="muted" style="font-size:11px">UMKM</span></div><div class="num hide"><b>${o.v}</b><br><span class="muted" style="font-size:11px">valid</span></div><div class="hide muted" style="font-size:12px">${UM.tgl(o.last)}</div></div>`).join(''):'<div class="empty">Belum ada mahasiswa yang mendata.</div>'}
+
+/* ---------- pengaturan ---------- */
+function link(){const c=UM.cfg();const u=new URL('./',location.href);if(c.mode==='server'&&c.url)u.searchParams.set('srv',c.url);u.searchParams.set('kelas',c.kelas);return u.href}
+function rSet(){const c=UM.cfg();document.querySelector(`input[name="smode"][value="${c.mode}"]`).checked=true;$('#sUrl').value=c.url||'';$('#sKelas').value=c.kelas||'';
+  const l=link();$('#sLink').value=l;$('#sOpen').href=l;$('#qr').innerHTML='';if(window.QRCode)new QRCode($('#qr'),{text:l,width:150,height:150});
+  $('#pinCard').hidden=c.mode==='server';
+  if($('#codeGs').textContent==='memuat…')fetch('server/Code.gs').then(r=>r.text()).then(t=>$('#codeGs').textContent=t).catch(()=>$('#codeGs').textContent='(buka server/Code.gs)')}
+function msg(t,cls){const e=$('#sMsg');e.hidden=false;e.className='hint '+(cls||'');e.innerHTML=t}
+$('#sSave').onclick=()=>{const mode=document.querySelector('input[name="smode"]:checked').value,url=$('#sUrl').value.trim(),kelas=$('#sKelas').value.trim().toUpperCase()||'MBS2026';
+  if(mode==='server'&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){msg('Alamat harus URL Web App Apps Script (https://script.google.com/macros/s/…/exec).','bad');return}
+  const prev=UM.mode();UM.setCfg({mode,url,kelas});pill();rSet();msg('Tersimpan.','ok');if(prev!==mode){sessionStorage.removeItem('mbshub-pin');setTimeout(()=>location.reload(),600)}else load()};
+$('#sTest').onclick=async()=>{const url=$('#sUrl').value.trim();if(!url){msg('Isi alamat Web App dulu.','bad');return}const old=UM.cfg();UM.setCfg({url,kelas:$('#sKelas').value.trim().toUpperCase()||old.kelas});
+  msg('<span class="spin"></span> Menghubungi server…');try{const j=await UM.cekServer();msg(`✓ Server menjawab: <b>${UM.esc(j.app||'MbsHub')}</b> · ${j.n} UMKM di Sheet · kode kelas ${j.kelasOk?'cocok':'<b>TIDAK cocok</b>'}.`,j.kelasOk?'ok':'bad')}catch(e){msg('✕ '+UM.esc(e.message)+'. Pastikan deployment "Siapa saja" dan URL berakhiran /exec.','bad')}finally{UM.setCfg({url:old.url,kelas:old.kelas})}};
+$('#sCopy').onclick=()=>{navigator.clipboard.writeText($('#sLink').value).then(()=>toast('Tautan disalin'))};
+$('#sCopyCode').onclick=()=>{navigator.clipboard.writeText($('#codeGs').textContent).then(()=>toast('Kode disalin'))};
+$('#sImp').addEventListener('change',async e=>{let n=0,f=0;for(const file of e.target.files){try{const j=JSON.parse(await file.text());const arr=Array.isArray(j)?j:(j.data||[]);n+=await UM.impor(arr);f++}catch(x){toast('Gagal membaca '+file.name,4000)}}e.target.value='';toast(`${n} data diimpor dari ${f} file`);load()});
+$('#sExp').onclick=async()=>UM.unduh('mbshub-umkm-semua-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'mbshub-umkm',v:1,data:await UM.ekspor()}),'application/json');
+$('#sDemo').onclick=async()=>{if(UM.mode()!=='lokal'){toast('Data contoh hanya untuk mode lokal');return}const n=await UM.muatContoh();toast(n+' data contoh dimuat');load()};
+$('#sDemoX').onclick=async()=>{const n=await UM.hapusContoh();toast(n+' data contoh dihapus');load()};
+$('#sPinSave').onclick=()=>{const p=$('#sPin').value.trim();if(p.length<4){toast('PIN minimal 4 karakter');return}UM.setCfg({pinLokal:p});$('#sPin').value='';toast('PIN diganti')};
+
+async function boot(){pill();await load();const h=(location.hash||'').slice(1);go(['ring','peta','db','rujuk','mhs','set'].includes(h)?h:'ring');
+  if(UM.mode()==='lokal'&&!ALL.length){await UM.muatContoh();await load();toast('Data contoh dimuat agar dashboard bisa dicoba',3500)}}
+window.__dh={all:()=>ALL,load,go,detail};
+pill();if(sessionStorage.getItem('mbshub-pin'))boot();else gate();
+})();
+</script>
+</body>
+</html>

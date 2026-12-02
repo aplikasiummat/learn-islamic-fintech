@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061a14">
+<title>MbsHub · Peta UMKM Mahasiswa</title>
+<meta name="description" content="Aplikasi mahasiswa MBS Tazkia untuk menandai UMKM dalam radius 5 km kampus: lokasi, foto, penjualan, rumah pemilik, lama usaha, dan status onboarding ke LAZ, BAZNAS, dan nazhir wakaf.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="app.css?v=2">
+<style>
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+#vMap{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0}
+#map .leaflet-bottom{bottom:calc(84px + env(safe-area-inset-bottom))}
+.view{flex:1;min-height:0;overflow:auto;padding:16px 16px 100px}
+.view .inner{max-width:760px;margin:0 auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:end;background:rgba(3,16,12,.97);border-top:1px solid rgba(201,162,74,.5);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs button{background:none;border:0;color:#a9b4ab;display:grid;justify-items:center;gap:2px;font-size:10.5px;font-weight:600;padding:6px 0;cursor:pointer}
+nav.tabs button b{font-size:19px;line-height:1;font-weight:400}
+nav.tabs button.on{color:var(--gold2)}
+nav.tabs .fab{width:66px;height:66px;margin:-30px auto 0;border-radius:50%;background:linear-gradient(135deg,#f0dc9c,#c9a24a 48%,#9c7425);color:#1a140a;border:3px solid #03100c;box-shadow:0 10px 24px -8px rgba(201,162,74,.9);font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1.05}
+nav.tabs .fab b{font-size:26px}
+.mapbtns{position:absolute;right:12px;top:12px;z-index:800;display:grid;gap:8px}
+.mapbtns button{width:42px;height:42px;border-radius:12px;border:1px solid var(--gold);background:rgba(255,253,247,.96);font-size:18px;cursor:pointer;box-shadow:var(--sh)}
+.mapstat{position:absolute;left:12px;top:12px;z-index:800;background:rgba(3,16,12,.92);color:#e9e4d5;border:1px solid rgba(201,162,74,.5);border-radius:12px;padding:9px 12px;font-size:12px;max-width:62vw}
+.mapstat b{font-family:var(--serif);font-size:22px;color:var(--gold2);line-height:1}
+/* login */
+#vLogin{position:fixed;inset:0;z-index:2000;overflow:auto;background:radial-gradient(ellipse 90% 60% at 70% 10%,#0f3a2c 0%,#061a14 60%,#03100c 100%);color:#e9e4d5;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+#vLogin .box{width:min(440px,100%)}
+#vLogin .wm{font-family:var(--ar);font-size:64px;color:var(--gold);opacity:.13;text-align:center;line-height:1}
+#vLogin h1{font-family:var(--cinzel);font-weight:600;letter-spacing:.06em;font-size:40px;text-align:center;margin:6px 0 2px}
+#vLogin .sub{text-align:center;color:#b9c6bd;margin:0 0 22px;font-size:14px}
+#vLogin .card{background:rgba(255,253,247,.98);color:var(--text)}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold);font-family:var(--cinzel);font-size:10.5px;letter-spacing:.3em;margin-bottom:6px}
+.orn:before,.orn:after{content:"";width:40px;height:1px;background:var(--gold)}
+/* list */
+.mine{display:grid;gap:12px}
+.mi{display:grid;grid-template-columns:86px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer}
+.mi img{width:86px;height:86px;object-fit:cover;border-radius:10px}
+.mi b{font-family:var(--serif);font-size:19px;color:var(--em);line-height:1.1;display:block}
+.mi .m{font-size:12px;color:var(--muted)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
+.stats3 div{background:var(--em);color:#e9e4d5;border-radius:12px;padding:12px;border:1px solid rgba(201,162,74,.5)}
+.stats3 b{display:block;font-family:var(--serif);font-size:30px;color:var(--gold2);line-height:1}
+.stats3 span{font-size:11px;letter-spacing:.04em}
+/* form */
+.step{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px;margin-bottom:12px}
+.step>h4{margin:0 0 10px;font-family:var(--serif);font-size:21px;color:var(--em);display:flex;gap:10px;align-items:center}
+.step>h4 em{font-style:normal;font-family:var(--cinzel);font-size:12px;width:26px;height:26px;border:1px solid var(--gold);display:grid;place-items:center;transform:rotate(45deg);flex:none}
+.step>h4 em span{transform:rotate(-45deg);color:var(--gold3)}
+#fmap{height:260px;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+.locbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.photo{display:grid;place-items:center;height:170px;border:1.5px dashed var(--gold);border-radius:12px;background:#fbf6e8;cursor:pointer;overflow:hidden;position:relative;color:var(--gold3);font-weight:700;font-size:13px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sticky-save{position:sticky;bottom:-24px;background:linear-gradient(180deg,rgba(250,246,236,0),var(--ivory) 30%);padding:16px 0 6px;display:flex;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="abar"><div class="bar-in">
+  <a class="brand" href="../"><span class="gem"><span>M</span></span><span><b>MBSHUB</b><small>PETA UMKM · RADIUS 5 KM TAZKIA</small></span></a>
+  <span class="sp"></span>
+  <span class="pill" id="modePill"><i></i><span>—</span></span>
+</div></header>
+
+<section id="vMap">
+  <div id="map" class="map"></div>
+  <div class="mapstat" id="mapStat"><b id="msN">0</b> UMKM tertandai<br><span id="msMe" class="muted" style="color:#b9c6bd"></span></div>
+  <div class="mapbtns">
+    <button type="button" id="bLoc" title="Lokasi saya">◎</button>
+    <button type="button" id="bLayer" title="Ganti peta / satelit">🛰</button>
+    <button type="button" id="bHome" title="Kembali ke kampus">⌂</button>
+  </div>
+</section>
+
+<section class="view" id="vMine" hidden><div class="inner">
+  <div class="eyb">Data saya</div>
+  <h2 style="font-family:var(--serif);font-size:32px;color:var(--em);margin:4px 0 0">UMKM yang saya tandai</h2>
+  <div class="stats3"><div><b id="sN">0</b><span>UMKM didata</span></div><div><b id="sV">0</b><span>Terverifikasi dosen</span></div><div><b id="sH">0</b><span>Terhubung lembaga</span></div></div>
+  <div id="kirimBox" class="hint" style="margin-bottom:14px" hidden>Mode lokal: data tersimpan di HP ini. Kirim paket data ke dosen lewat WhatsApp/e-mail, dosen mengimpornya di dashboard. <div style="margin-top:8px"><button class="btn sm em" type="button" id="bKirim">⇪ Unduh paket untuk dosen</button></div></div>
+  <div class="mine" id="mineList"></div>
+</div></section>
+
+<section class="view" id="vAkun" hidden><div class="inner">
+  <div class="eyb">Akun</div>
+  <h2 style="font-family:var(--serif);font-size:32px;color:var(--em);margin:4px 0 12px" id="akNama">—</h2>
+  <div class="card">
+    <dl class="kv" style="margin:0"><dt>NIM</dt><dd id="akNim"></dd><dt>Kode kelas</dt><dd id="akKelas"></dd><dt>Penyimpanan</dt><dd id="akMode"></dd></dl>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost sm" type="button" id="bCek">Cek koneksi server</button><button class="btn bad sm" type="button" id="bOut">Keluar</button></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="eyb">Etika pendataan</div>
+    <ul style="margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)">
+      <li>Minta izin pemilik sebelum memotret dan mencatat data. Jelaskan bahwa data dipakai untuk pendampingan dan penghubungan ke lembaga zakat/wakaf.</li>
+      <li>Nomor HP dan alamat rumah hanya dilihat dosen dan lembaga mitra yang ditunjuk.</li>
+      <li>Jangan menulis "halal" bila belum ada sertifikat yang bisa dicek di BPJPH.</li>
+      <li>Penjualan adalah perkiraan pemilik; tulis apa adanya.</li>
+    </ul>
+  </div>
+</div></section>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-v="map" class="on"><b>⌖</b>Peta</button>
+  <button type="button" data-v="mine"><b>☰</b>Data saya</button>
+  <button type="button" class="fab" id="bTag"><span><b>+</b><br>TAG</span></button>
+  <button type="button" data-v="near"><b>◉</b>Terdekat</button>
+  <button type="button" data-v="akun"><b>☺</b>Akun</button>
+</nav>
+
+<!-- login -->
+<div id="vLogin" hidden><div class="box">
+  <div class="wm">خِدْمَةُ الْأُمَّةِ</div>
+  <div class="orn">MBS TAZKIA</div>
+  <h1 class="foil">MbsHub</h1>
+  <p class="sub">Peta UMKM radius 5 km dari kampus Tazkia Sentul. Setiap tanda dari HP Anda menjadi pintu bagi UMKM untuk terhubung dengan zakat, wakaf, dan pembiayaan syariah.</p>
+  <form class="card" id="fLogin" autocomplete="on">
+    <div class="fld"><label for="lgNama">Nama lengkap</label><input class="in" id="lgNama" required autocomplete="name"></div>
+    <div class="row2"><div class="fld"><label for="lgNim">NIM</label><input class="in" id="lgNim" required inputmode="numeric"></div>
+    <div class="fld"><label for="lgKelas">Kode kelas</label><input class="in" id="lgKelas" required style="text-transform:uppercase"></div></div>
+    <div class="hint" id="lgMode" style="margin-bottom:14px"></div>
+    <button class="btn gold blk" type="submit">Masuk &amp; mulai memetakan</button>
+    <p style="font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center">Dosen? <a href="dosen.html">Buka dashboard dosen</a></p>
+  </form>
+</div></div>
+
+<!-- form tag -->
+<div class="modal" id="mForm" hidden><div class="sheet">
+  <div class="hd"><div><div class="eyb" id="fEyb">Tag UMKM baru</div><h3 id="fTitle">Tandai UMKM</h3></div><button class="x" type="button" data-close>×</button></div>
+  <form id="fTag" novalidate>
+    <div class="step"><h4><em><span>1</span></em>Lokasi usaha</h4>
+      <div class="locbar"><button class="btn em sm" type="button" id="fGps">◎ Pakai GPS saya</button><div class="seg" style="flex:1;min-width:210px"><label><input type="radio" name="pinmode" value="usaha" checked>Pin usaha</label><label><input type="radio" name="pinmode" value="rumah" id="pmRumah">Pin rumah</label></div></div>
+      <div id="fmap" class="map"></div>
+      <div id="fLocInfo" class="hint">Ketuk peta atau pakai GPS untuk menaruh pin usaha.</div>
+      <div id="fDup" class="hint bad" style="margin-top:8px" hidden></div>
+      <div class="fld" style="margin-top:12px"><label for="fAlamat">Alamat usaha</label><input class="in" id="fAlamat" placeholder="Kp./Jalan, RT/RW, desa"></div>
+    </div>
+    <div class="step"><h4><em><span>2</span></em>Identitas usaha</h4>
+      <div class="fld"><label>Foto usaha / produk</label><label class="photo" id="fPhoto"><span>📷 Ambil atau pilih foto</span><input type="file" accept="image/*" capture="environment" id="fFile" hidden></label></div>
+      <div class="fld"><label for="fNama">Nama usaha *</label><input class="in" id="fNama" required></div>
+      <div class="row2"><div class="fld"><label for="fPemilik">Nama pemilik *</label><input class="in" id="fPemilik" required></div><div class="fld"><label for="fHp">No. HP/WA</label><input class="in" id="fHp" inputmode="tel"></div></div>
+      <div class="fld"><label for="fKat">Kategori *</label><select class="in" id="fKat" required></select></div>
+      <div class="fld"><label for="fProduk">Produk / layanan utama</label><input class="in" id="fProduk" placeholder="mis. keripik singkong balado"></div>
+    </div>
+    <div class="step"><h4><em><span>3</span></em>Rumah pemilik</h4>
+      <div class="seg" style="margin-bottom:10px"><label><input type="radio" name="rumah" value="sama" checked>Sama dengan tempat usaha</label><label><input type="radio" name="rumah" value="beda">Di tempat lain</label></div>
+      <div id="rumahBeda" hidden>
+        <div class="fld"><label for="fRumah">Alamat rumah</label><input class="in" id="fRumah" placeholder="Kp./Jalan, RT/RW, desa"></div>
+        <div class="hint" id="fRumahInfo">Opsional: pilih "Pin rumah" di langkah 1 lalu ketuk peta untuk menandai rumah.</div>
+      </div>
+    </div>
+    <div class="step"><h4><em><span>4</span></em>Penjualan &amp; lama usaha</h4>
+      <div class="row2"><div class="fld"><label for="fOmzet">Penjualan per bulan (Rp)</label><input class="in" id="fOmzet" inputmode="numeric" placeholder="mis. 4.500.000"><small id="fSkala"></small></div>
+      <div class="fld"><label for="fMulai">Mulai usaha (tahun)</label><input class="in" id="fMulai" inputmode="numeric" placeholder="mis. 2019"><small id="fLama"></small></div></div>
+      <div class="fld"><label for="fKary">Jumlah tenaga kerja (selain pemilik)</label><input class="in" id="fKary" type="number" min="0" value="0"></div>
+    </div>
+    <div class="step"><h4><em><span>5</span></em>Legalitas &amp; digital</h4>
+      <div class="fld"><span class="lbl">Punya NIB (OSS)?</span><div class="seg"><label><input type="radio" name="nib" value="1">Sudah</label><label><input type="radio" name="nib" value="0" checked>Belum</label></div></div>
+      <div class="fld"><span class="lbl">Sertifikat halal</span><div class="seg" id="fHalal"></div><small>Pilih "Bersertifikat" hanya bila pemilik bisa menunjukkan sertifikat/nomornya.</small></div>
+      <div class="fld"><span class="lbl">Kanal penjualan digital</span><div class="chk" id="fDigi"></div></div>
+    </div>
+    <div class="step"><h4><em><span>6</span></em>Profil sosial, kebutuhan &amp; onboarding</h4>
+      <div class="fld"><span class="lbl">Profil sosial (perkiraan)</span><div class="seg" id="fProfil"></div><small id="fProfilD"></small></div>
+      <div class="fld"><span class="lbl">Kebutuhan utama</span><div class="chk" id="fNeed"></div></div>
+      <div class="fld"><span class="lbl">Status onboarding</span><div class="seg" id="fOnb"></div></div>
+      <div class="fld"><span class="lbl">Sudah terhubung dengan</span><div class="chk" id="fMitra"></div></div>
+      <div class="fld"><label for="fCat">Catatan lapangan</label><textarea class="in" id="fCat" placeholder="cerita singkat, kendala, potensi"></textarea></div>
+    </div>
+    <div class="step"><h4><em><span>7</span></em>Persetujuan</h4>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px"><input type="checkbox" id="fOk" style="margin-top:4px;accent-color:#0b3d2f;width:18px;height:18px"> Pemilik usaha sudah setuju difoto dan datanya dicatat untuk pendampingan MBS Tazkia serta dihubungkan ke lembaga zakat, wakaf, atau keuangan syariah.</label>
+    </div>
+    <div id="fErr" class="hint bad" hidden></div>
+    <div class="sticky-save"><button class="btn ghost" type="button" data-close>Batal</button><button class="btn gold" style="flex:1" type="submit" id="fSave">Simpan UMKM</button></div>
+  </form>
+</div></div>
+
+<!-- detail -->
+<div class="modal" id="mDet" hidden><div class="sheet"><div class="hd"><h3 id="dTitle"></h3><button class="x" type="button" data-close>×</button></div><div id="dBody"></div></div></div>
+<div id="toast"></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="store.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ME_KEY='mbshub-umkm-me';
+let me=null, ALL=[], map, layerBase, layerSat, sat=false, markers=L.layerGroup(), meMarker=null;
+function toast(t,ms=2600){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)}
+function open(id){$(id).hidden=false} function close(el){el.closest('.modal').hidden=true}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)close(c);const m=e.target.classList&&e.target.classList.contains('modal')?e.target:null;if(m)m.hidden=true});
+
+/* ---------- mode pill ---------- */
+function pill(){const c=UM.cfg(),p=$('#modePill');p.className='pill '+(c.mode==='server'?'on':'lok');p.querySelector('span').textContent=c.mode==='server'?'Tersambung server':'Mode lokal'}
+
+/* ---------- login ---------- */
+function loadMe(){try{me=JSON.parse(localStorage.getItem(ME_KEY)||'null')}catch(e){me=null}}
+function showLogin(){const c=UM.cfg();$('#vLogin').hidden=false;$('#lgKelas').value=c.kelas||'';
+  $('#lgMode').innerHTML=c.mode==='server'?'✓ Tersambung ke database kelas. Data Anda langsung masuk ke dashboard dosen.':'Mode lokal: data tersimpan di HP ini, lalu dikirim ke dosen sebagai paket. Minta <b>tautan kelas</b> dari dosen agar tersambung langsung.'}
+$('#fLogin').addEventListener('submit',e=>{e.preventDefault();
+  me={nama:$('#lgNama').value.trim(),nim:$('#lgNim').value.trim(),kelas:$('#lgKelas').value.trim().toUpperCase()};
+  if(!me.nama||!me.nim||!me.kelas)return;
+  UM.setCfg({kelas:me.kelas});try{localStorage.setItem(ME_KEY,JSON.stringify(me))}catch(_){}
+  $('#vLogin').hidden=true;start();});
+$('#bOut').onclick=()=>{try{localStorage.removeItem(ME_KEY)}catch(_){}location.reload()};
+$('#bCek').onclick=async()=>{if(UM.mode()!=='server'){toast('Mode lokal: tidak memakai server');return}try{const j=await UM.cekServer();toast('Server OK · '+(j.n??'?')+' UMKM di database')}catch(e){toast('Gagal: '+e.message,4000)}};
+
+/* ---------- peta ---------- */
+function pinIcon(r,mine){const o=UM.onb(r.onboarding);return L.divIcon({className:'',html:`<div class="pin${mine?' me':''}" style="background:${o.c}"><span>${(r.kategori||'?')[0]}</span></div>`,iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]})}
+function campusIcon(){return L.divIcon({className:'',html:'<div class="campus"><span>TZK</span></div>',iconSize:[44,44],iconAnchor:[22,22]})}
+function gmaps(lat,lng){return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+function baseLayers(m){
+  layerBase=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+  layerSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Citra © Esri'});
+  layerBase.addTo(m);
+}
+function rings(m){[1,3,5].forEach(k=>L.circle([UM.TAZKIA.lat,UM.TAZKIA.lng],{radius:k*1000,color:k===5?'#c9a24a':'#0b3d2f',weight:k===5?2.5:1,dashArray:k===5?null:'4 6',fillColor:'#c9a24a',fillOpacity:k===5?.04:0,interactive:false}).addTo(m));
+  L.marker([UM.TAZKIA.lat,UM.TAZKIA.lng],{icon:campusIcon(),zIndexOffset:1000}).addTo(m).bindPopup('<div class="pp"><b>Universitas Tazkia</b>Pusat radius 5 km · Sentul City</div>')}
+function initMap(){
+  map=L.map('map',{zoomControl:false}).setView([UM.TAZKIA.lat,UM.TAZKIA.lng],13);
+  L.control.zoom({position:'bottomleft'}).addTo(map);baseLayers(map);rings(map);markers.addTo(map);
+  const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=UM.ONBOARD.map(o=>`<div><i style="background:${o.c}"></i>${o.t}</div>`).join('');return d};lg.addTo(map);
+}
+$('#bLayer').onclick=()=>{sat=!sat;if(sat){map.removeLayer(layerBase);layerSat.addTo(map)}else{map.removeLayer(layerSat);layerBase.addTo(map)}};
+$('#bHome').onclick=()=>map.setView([UM.TAZKIA.lat,UM.TAZKIA.lng],13);
+$('#bLoc').onclick=()=>gps().then(p=>{map.setView([p.lat,p.lng],16);if(meMarker)meMarker.remove();meMarker=L.circleMarker([p.lat,p.lng],{radius:8,color:'#fff',weight:3,fillColor:'#1f6fb2',fillOpacity:1}).addTo(map);
+  const d=UM.jarakTazkia(p);$('#msMe').textContent='Anda '+d.toFixed(2)+' km dari kampus'}).catch(e=>toast(e.message,4000));
+function gps(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Perangkat tidak mendukung GPS'));
+  navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),e=>rej(new Error(e.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini.':'Lokasi belum didapat. Coba di tempat terbuka.')),{enableHighAccuracy:true,timeout:15000,maximumAge:0})})}
+
+function isMine(r){return me&&String(r.nim)===String(me.nim)}
+function foto(r){return r.foto||UM.fotoPengganti(r)}
+function drawMarkers(){markers.clearLayers();
+  ALL.forEach(r=>{if(r.lat==null)return;const m=L.marker([r.lat,r.lng],{icon:pinIcon(r,isMine(r))});
+    m.bindPopup(`<div class="pp"><b>${UM.esc(r.nama)}</b><span class="muted">${UM.esc(r.kategori||'')} · ${(r.jarak??UM.jarakTazkia(r)).toFixed(2)} km</span>${r.foto||isMine(r)?`<img src="${foto(r)}" alt="">`:''}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><span class="tag"><i style="background:${UM.onb(r.onboarding).c}"></i>${UM.onb(r.onboarding).t}</span></div><div style="margin-top:8px;display:flex;gap:10px"><a href="${gmaps(r.lat,r.lng)}" target="_blank" rel="noopener">Google Maps ↗</a>${isMine(r)?`<a href="#" data-det="${r.id}">Detail</a>`:''}</div></div>`);
+    markers.addLayer(m)});
+  $('#msN').textContent=ALL.length;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-det]');if(a){e.preventDefault();detail(a.dataset.det)}});
+
+/* ---------- data ---------- */
+async function refresh(){try{ALL=await UM.list({nim:me.nim})}catch(e){toast('Gagal memuat: '+e.message,4500);ALL=ALL||[]}
+  drawMarkers();renderMine()}
+function renderMine(){const mine=ALL.filter(isMine);
+  $('#sN').textContent=mine.length;$('#sV').textContent=mine.filter(r=>r.verif&&r.verif.status==='valid').length;$('#sH').textContent=mine.filter(r=>r.onboarding==='terhubung').length;
+  $('#kirimBox').hidden=UM.mode()==='server';
+  $('#mineList').innerHTML=mine.length?mine.map(r=>{const v=(r.verif&&r.verif.status)||'menunggu';const vt={valid:['v','✓ Terverifikasi'],revisi:['r','Perlu revisi'],menunggu:['w','Menunggu verifikasi']}[v]||['w',v];
+    return `<div class="mi" data-det="${r.id}"><img src="${foto(r)}" alt=""><div><b>${UM.esc(r.nama)}</b><div class="m">${UM.esc(r.pemilik||'')} · ${UM.esc(r.kategori||'')} · ${(r.jarak??0).toFixed(2)} km</div><div class="m">${UM.rupiah(r.omzet)}/bln · ${UM.lamaUsaha(r)}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><span class="tag ${vt[0]}">${vt[1]}</span><span class="tag"><i style="background:${UM.onb(r.onboarding).c}"></i>${UM.onb(r.onboarding).t}</span></div></div></div>`}).join('')
+   :'<div class="empty">Belum ada UMKM. Tekan tombol <b>+ TAG</b> di bawah untuk menandai UMKM pertama Anda.</div>'}
+
+/* ---------- detail ---------- */
+function detail(id){const r=ALL.find(x=>x.id===id);if(!r)return;
+  $('#dTitle').textContent=r.nama;const v=r.verif||{};
+  $('#dBody').innerHTML=`<img class="dhero" src="${foto(r)}" alt="">
+  <dl class="kv"><dt>Pemilik</dt><dd>${UM.esc(r.pemilik)} ${r.hp?'· '+UM.esc(r.hp):''}</dd><dt>Kategori</dt><dd>${UM.esc(r.kategori)} — ${UM.esc(r.produk||'')}</dd>
+  <dt>Lokasi usaha</dt><dd>${UM.esc(r.alamatUsaha||'—')}<br><span class="muted">${r.lat}, ${r.lng} · ${(r.jarak??0).toFixed(2)} km dari kampus</span></dd>
+  <dt>Rumah pemilik</dt><dd>${r.rumahSama?'Sama dengan tempat usaha':UM.esc(r.rumahAlamat||'—')}</dd>
+  <dt>Penjualan</dt><dd>${UM.rupiah(r.omzet)}/bulan · usaha ${UM.skala(r.omzet)}</dd><dt>Lama usaha</dt><dd>${UM.lamaUsaha(r)} (sejak ${r.mulaiTahun||'—'}) · ${r.karyawan||0} tenaga kerja</dd>
+  <dt>Onboarding</dt><dd>${UM.onb(r.onboarding).t}</dd><dt>Terhubung</dt><dd>${(r.mitra||[]).map(k=>UM.lem(k).t).join(', ')||'—'}</dd>
+  <dt>Kebutuhan</dt><dd>${(r.kebutuhan||[]).join(', ')||'—'}</dd><dt>Verifikasi</dt><dd>${v.status||'menunggu'}${v.catatan?' — '+UM.esc(v.catatan):''}</dd></dl>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost sm" target="_blank" rel="noopener" href="${gmaps(r.lat,r.lng)}">Buka di Google Maps ↗</a>${isMine(r)?`<button class="btn em sm" type="button" id="dEdit">✎ Ubah data</button>${v.status!=='valid'?'<button class="btn bad sm" type="button" id="dDel">Hapus</button>':''}`:''}</div>`;
+  open('#mDet');
+  const ed=$('#dEdit');if(ed)ed.onclick=()=>{$('#mDet').hidden=true;form(r)};
+  const dl=$('#dDel');if(dl)dl.onclick=async()=>{if(dl.dataset.k!=='1'){dl.dataset.k='1';dl.textContent='Tekan lagi untuk menghapus';return}try{await UM.remove(r.id,me.nim);$('#mDet').hidden=true;toast('Data dihapus');refresh()}catch(e){toast(e.message,4000)}};
+}
+
+/* ---------- form ---------- */
+let fm, fPin, fHome, F={};
+function seg(el,name,items,val){el.innerHTML=items.map(i=>`<label><input type="radio" name="${name}" value="${i.k}" ${i.k===val?'checked':''}>${i.t}</label>`).join('')}
+function chk(el,name,items,vals){el.innerHTML=items.map(i=>{const k=i.k||i,t=i.t||i;return `<label><input type="checkbox" name="${name}" value="${k}" ${(vals||[]).includes(k)?'checked':''}>${t}</label>`}).join('')}
+const rv=n=>{const x=document.querySelector(`input[name="${n}"]:checked`);return x?x.value:null};
+const cv=n=>$$(`input[name="${n}"]:checked`).map(x=>x.value);
+const angka=s=>+(String(s||'').replace(/[^\d]/g,''))||0;
+function form(r){
+  F=r?JSON.parse(JSON.stringify(r)):{onboarding:'didata',profil:'rentan',halal:'belum',kebutuhan:[],digital:[],mitra:[],rumahSama:true};
+  $('#fEyb').textContent=r?'Ubah data':'Tag UMKM baru';$('#fTitle').textContent=r?r.nama:'Tandai UMKM';
+  $('#fKat').innerHTML='<option value="">— pilih —</option>'+UM.KATEGORI.map(k=>`<option ${k===F.kategori?'selected':''}>${k}</option>`).join('');
+  seg($('#fHalal'),'halal',UM.HALAL,F.halal);seg($('#fProfil'),'profil',UM.PROFIL,F.profil);seg($('#fOnb'),'onb',UM.ONBOARD,F.onboarding);
+  chk($('#fDigi'),'digi',['WhatsApp','Instagram','Facebook','Shopee','Tokopedia','TikTok Shop','GoFood/GrabFood','QRIS'],F.digital);
+  chk($('#fNeed'),'need',UM.KEBUTUHAN,F.kebutuhan);chk($('#fMitra'),'mitra',UM.LEMBAGA,F.mitra);
+  $('#fNama').value=F.nama||'';$('#fPemilik').value=F.pemilik||'';$('#fHp').value=F.hp||'';$('#fProduk').value=F.produk||'';$('#fAlamat').value=F.alamatUsaha||'';
+  $('#fOmzet').value=F.omzet?(+F.omzet).toLocaleString('id-ID'):'';$('#fMulai').value=F.mulaiTahun||'';$('#fKary').value=F.karyawan||0;$('#fRumah').value=F.rumahAlamat||'';$('#fCat').value=F.catatan||'';
+  document.querySelector(`input[name="nib"][value="${F.nib?1:0}"]`).checked=true;
+  document.querySelector(`input[name="rumah"][value="${F.rumahSama===false?'beda':'sama'}"]`).checked=true;$('#rumahBeda').hidden=F.rumahSama!==false;
+  document.querySelector('input[name="pinmode"][value="usaha"]').checked=true;
+  $('#fOk').checked=!!F.persetujuan;$('#fErr').hidden=true;$('#fDup').hidden=true;
+  setPhoto(F.foto);hitung();
+  open('#mForm');
+  setTimeout(()=>{if(!fm){fm=L.map('fmap',{zoomControl:true}).setView([UM.TAZKIA.lat,UM.TAZKIA.lng],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(fm);
+      L.circle([UM.TAZKIA.lat,UM.TAZKIA.lng],{radius:UM.RADIUS_KM*1000,color:'#c9a24a',weight:2,fillOpacity:.03,interactive:false}).addTo(fm);L.marker([UM.TAZKIA.lat,UM.TAZKIA.lng],{icon:campusIcon(),interactive:false}).addTo(fm);
+      fm.on('click',e=>{if(rv('pinmode')==='rumah')setHome(e.latlng.lat,e.latlng.lng);else setPin(e.latlng.lat,e.latlng.lng)})}
+    fm.invalidateSize();if(fPin){fPin.remove();fPin=null}if(fHome){fHome.remove();fHome=null}
+    if(F.lat!=null){setPin(F.lat,F.lng,true);fm.setView([F.lat,F.lng],16)}else{fm.setView([UM.TAZKIA.lat,UM.TAZKIA.lng],14);locInfo()}
+    if(F.rumahLat!=null)setHome(F.rumahLat,F.rumahLng);
+    if(!r)gps().then(p=>{if(F.lat==null){setPin(p.lat,p.lng);fm.setView([p.lat,p.lng],17)}}).catch(()=>{});
+  },60);
+}
+function setPin(lat,lng,quiet){F.lat=+(+lat).toFixed(6);F.lng=+(+lng).toFixed(6);
+  if(!fPin){fPin=L.marker([F.lat,F.lng],{draggable:true,icon:pinIcon({onboarding:rv('onb')||'didata',kategori:$('#fKat').value||'U'},true)}).addTo(fm);fPin.on('dragend',()=>{const p=fPin.getLatLng();setPin(p.lat,p.lng)})}else fPin.setLatLng([F.lat,F.lng]);
+  locInfo();cekDup();}
+function setHome(lat,lng){F.rumahLat=+(+lat).toFixed(6);F.rumahLng=+(+lng).toFixed(6);
+  document.querySelector('input[name="rumah"][value="beda"]').checked=true;$('#rumahBeda').hidden=false;
+  if(!fHome){fHome=L.marker([F.rumahLat,F.rumahLng],{draggable:true,icon:L.divIcon({className:'',html:'<div class="homepin">⌂</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(fm);fHome.on('dragend',()=>{const p=fHome.getLatLng();setHome(p.lat,p.lng)})}else fHome.setLatLng([F.rumahLat,F.rumahLng]);
+  $('#fRumahInfo').textContent='Pin rumah: '+F.rumahLat+', '+F.rumahLng+(F.lat!=null?' · '+(UM.jarak(F,{lat:F.rumahLat,lng:F.rumahLng})*1000).toFixed(0)+' m dari tempat usaha':'');}
+function locInfo(){const el=$('#fLocInfo');if(F.lat==null){el.className='hint';el.textContent='Ketuk peta atau pakai GPS untuk menaruh pin usaha.';return}
+  const d=UM.jarakTazkia(F);el.className='hint '+(d<=UM.RADIUS_KM?'ok':'bad');
+  el.innerHTML=d<=UM.RADIUS_KM?`✓ ${d.toFixed(2)} km dari kampus Tazkia, di dalam radius ${UM.RADIUS_KM} km. <span class="muted">(${F.lat}, ${F.lng})</span>`:`✕ ${d.toFixed(2)} km dari kampus: di luar radius ${UM.RADIUS_KM} km. Program ini hanya memetakan UMKM dalam radius ${UM.RADIUS_KM} km.`}
+function cekDup(){const el=$('#fDup');if(F.lat==null){el.hidden=true;return}
+  const near=ALL.filter(x=>x.id!==F.id&&x.lat!=null).map(x=>({x,d:UM.jarak(F,x)*1000})).filter(o=>o.d<40).sort((a,b)=>a.d-b.d);
+  if(near.length){el.hidden=false;el.innerHTML='Perhatian: sudah ada UMKM tertandai di dekat sini — '+near.slice(0,3).map(o=>`<b>${UM.esc(o.x.nama)}</b> (${o.d.toFixed(0)} m)`).join(', ')+'. Pastikan ini usaha yang berbeda.'}else el.hidden=true}
+$('#fGps').onclick=()=>{const b=$('#fGps');b.disabled=true;b.innerHTML='<span class="spin"></span> Mencari lokasi…';
+  gps().then(p=>{if(rv('pinmode')==='rumah')setHome(p.lat,p.lng);else setPin(p.lat,p.lng);fm.setView([p.lat,p.lng],17);if(p.acc>60)toast('Akurasi GPS ±'+Math.round(p.acc)+' m. Geser pin bila perlu.',3500)}).catch(e=>toast(e.message,4500)).finally(()=>{b.disabled=false;b.textContent='◎ Pakai GPS saya'})};
+document.addEventListener('change',e=>{if(e.target.name==='rumah'){$('#rumahBeda').hidden=e.target.value!=='beda';if(e.target.value==='sama'&&fHome){fHome.remove();fHome=null;delete F.rumahLat;delete F.rumahLng}}
+  if(e.target.name==='profil')$('#fProfilD').textContent=(UM.PROFIL.find(p=>p.k===e.target.value)||{}).d||'';
+  if((e.target.name==='onb'||e.target.id==='fKat')&&fPin)fPin.setIcon(pinIcon({onboarding:rv('onb'),kategori:$('#fKat').value||'U'},true));});
+$('#fOmzet').addEventListener('input',e=>{const n=angka(e.target.value);e.target.value=n?n.toLocaleString('id-ID'):'';hitung()});
+$('#fMulai').addEventListener('input',hitung);
+function hitung(){const n=angka($('#fOmzet').value);$('#fSkala').textContent=n?`≈ ${UM.rupiahPendek(n*12)}/tahun · usaha ${UM.skala(n)} (PP 7/2021)`:'';
+  const y=+$('#fMulai').value;$('#fLama').textContent=y>1950&&y<=new Date().getFullYear()?'Lama usaha: '+UM.lamaUsaha({mulaiTahun:y}):'';
+  $('#fProfilD').textContent=(UM.PROFIL.find(p=>p.k===rv('profil'))||{}).d||''}
+function setPhoto(src){const b=$('#fPhoto');b.querySelectorAll('img').forEach(i=>i.remove());if(src){const i=new Image();i.src=src;i.alt='';b.prepend(i)}b.querySelector('span').hidden=!!src}
+$('#fFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{F.foto=await UM.kecilkanFoto(f);setPhoto(F.foto)}catch(err){toast(err.message)}e.target.value=''});
+$('#fTag').addEventListener('submit',async e=>{e.preventDefault();const err=[];
+  F.nama=$('#fNama').value.trim();F.pemilik=$('#fPemilik').value.trim();F.hp=$('#fHp').value.trim();F.kategori=$('#fKat').value;F.produk=$('#fProduk').value.trim();F.alamatUsaha=$('#fAlamat').value.trim();
+  F.omzet=angka($('#fOmzet').value);F.mulaiTahun=+$('#fMulai').value||'';F.karyawan=+$('#fKary').value||0;
+  F.rumahSama=rv('rumah')==='sama';F.rumahAlamat=F.rumahSama?'':$('#fRumah').value.trim();if(F.rumahSama){delete F.rumahLat;delete F.rumahLng}
+  F.nib=rv('nib')==='1';F.halal=rv('halal');F.digital=cv('digi');F.profil=rv('profil');F.kebutuhan=cv('need');F.onboarding=rv('onb');F.mitra=cv('mitra');F.catatan=$('#fCat').value.trim();F.persetujuan=$('#fOk').checked;
+  if(F.lat==null)err.push('Taruh pin lokasi usaha di peta (langkah 1).');
+  else if(UM.jarakTazkia(F)>UM.RADIUS_KM)err.push('Lokasi di luar radius '+UM.RADIUS_KM+' km dari kampus.');
+  if(!F.nama)err.push('Nama usaha wajib diisi.');if(!F.pemilik)err.push('Nama pemilik wajib diisi.');if(!F.kategori)err.push('Pilih kategori usaha.');
+  if(F.mulaiTahun&&(F.mulaiTahun<1950||F.mulaiTahun>new Date().getFullYear()))err.push('Tahun mulai usaha tidak wajar.');
+  if(!F.persetujuan)err.push('Centang persetujuan pemilik (langkah 7).');
+  if(err.length){$('#fErr').hidden=false;$('#fErr').innerHTML=err.map(x=>'• '+x).join('<br>');$('#fErr').scrollIntoView({behavior:'smooth',block:'center'});return}
+  $('#fErr').hidden=true;
+  if(!F.id){F.nim=me.nim;F.namaMhs=me.nama;F.kelas=me.kelas;F.rujukan=[];F.verif={status:'menunggu'}}else if(F.verif&&F.verif.status==='revisi')F.verif={status:'menunggu',catatan:'Sudah diperbaiki mahasiswa'};
+  const b=$('#fSave');b.disabled=true;b.innerHTML='<span class="spin"></span> Menyimpan…';
+  try{await UM.save(F);$('#mForm').hidden=true;toast('✓ '+F.nama+' tersimpan');await refresh();show('map');map.setView([F.lat,F.lng],16)}
+  catch(x){$('#fErr').hidden=false;$('#fErr').textContent='Gagal menyimpan: '+x.message}
+  finally{b.disabled=false;b.textContent='Simpan UMKM'}});
+$('#bTag').onclick=()=>form(null);
+$('#bKirim').onclick=async()=>{const mine=ALL.filter(isMine);if(!mine.length){toast('Belum ada data');return}
+  UM.unduh(`mbshub-umkm-${me.nim}-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({app:'mbshub-umkm',v:1,dari:me,data:mine}),'application/json');toast('Paket diunduh. Kirim file ini ke dosen.')};
+
+/* ---------- navigasi ---------- */
+function show(v){$('#vMap').hidden=!(v==='map'||v==='near');$('#vMine').hidden=v!=='mine';$('#vAkun').hidden=v!=='akun';
+  $$('#tabs [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(!$('#vMap').hidden)setTimeout(()=>map.invalidateSize(),30)}
+$$('#tabs [data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;show(v);if(v==='near')$('#bLoc').click()});
+
+function start(){pill();$('#akNama').textContent=me.nama;$('#akNim').textContent=me.nim;$('#akKelas').textContent=me.kelas;
+  $('#akMode').textContent=UM.mode()==='server'?'Database kelas (Google Sheet)':'Perangkat ini (mode lokal)';
+  if(!map)initMap();refresh();}
+window.__mh={me:()=>me,all:()=>ALL,F:()=>F,setPin,setHome,refresh};
+loadMe();pill();if(me)start();else{initMap();showLogin()}
+})();
+</script>
+</body>
+</html>
