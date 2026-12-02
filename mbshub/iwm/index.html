@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik IWM · MbsHub</title>
+<meta name="description" content="Klinik IWM MbsHub: check-up keuangan keluarga muslim berurutan, dari networth dan cashflow, pembersihan riba, dana darurat, zakat, takaful, pensiun, waris, hibah, tujuan keuangan, sampai bookplan PDF.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css?v=20261112">
+<style>
+.iw-hero{padding-block:58px 64px;overflow:hidden}
+.iw-hero .wm{position:absolute;right:-1%;top:6%;font-family:var(--ar);font-size:clamp(90px,12vw,180px);color:var(--gold);opacity:.07;white-space:nowrap;pointer-events:none}
+.iw-hero h1{font-family:var(--cinzel);font-weight:600;font-size:clamp(40px,6vw,76px);letter-spacing:.03em;margin:12px 0 6px;line-height:1}
+.iw-hero .tl{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.2vw,27px);color:var(--gold2);margin:0 0 14px}
+.iw-hero p.lead{max-width:760px;margin:0}
+.rute{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.rute span{font-family:var(--cinzel);font-size:10.5px;letter-spacing:.12em;border:1px solid rgba(201,162,74,.45);color:var(--gold2);padding:6px 10px;background:rgba(201,162,74,.06)}
+.rute span b{color:#fff;margin-right:6px}
+
+.app{padding-block:40px 80px;background:var(--ivory)}
+.app-g{display:grid;grid-template-columns:270px minmax(0,1fr);gap:30px;align-items:start}
+.side{position:sticky;top:86px;background:var(--paper);border:1px solid var(--line)}
+.side h4{font-family:var(--cinzel);font-size:11px;letter-spacing:.2em;color:var(--gold3);margin:0;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.side ol{list-style:none;margin:0;padding:6px 0}
+.side button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;padding:9px 16px;cursor:pointer;font-size:14px;color:#3c4a43;border-left:3px solid transparent}
+.side button:hover{background:#f6eedb}
+.side button.on{background:linear-gradient(90deg,rgba(201,162,74,.2),transparent);border-left-color:var(--gold);color:var(--em);font-weight:600}
+.side button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.side .no{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--gold);transform:rotate(45deg);font-size:11px;font-family:var(--cinzel);color:var(--gold3)}
+.side .no i{transform:rotate(-45deg);font-style:normal}
+.side button.on .no{background:var(--em);color:var(--gold2);border-color:var(--em)}
+.side .st{font-size:11px;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.st.ok{background:#e1efe6;color:#1d6b46}.st.warn{background:#fbecd2;color:#8a5a12}.st.bad{background:#f8dcd4;color:#9b3720}
+.side .dl{padding:14px 16px 18px;border-top:1px solid var(--line)}
+.side .dl .btn{width:100%;justify-content:center;white-space:nowrap;padding:12px 10px;letter-spacing:.1em;color:#1a140a}
+.choice button{white-space:nowrap}
+
+.pn{background:var(--paper);border:1px solid var(--line);padding:30px 32px 34px;min-height:520px}
+.pn-h{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.pn-h small{font-family:var(--cinzel);font-size:11px;letter-spacing:.22em;color:var(--gold3)}
+.pn-h h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);color:var(--em);margin:4px 0 4px;line-height:1.05;font-weight:600}
+.pn-h p{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+.pn-h .ar{font-family:var(--ar);font-size:34px;color:var(--gold);line-height:1;white-space:nowrap}
+.pn h3{font-family:var(--cinzel);font-size:13px;letter-spacing:.16em;color:var(--em);margin:26px 0 10px;text-transform:uppercase}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:4px 0 8px}
+.kpi{border:1px solid var(--line);background:linear-gradient(180deg,#fffdf7,#faf4e4);padding:14px 16px}
+.kpi span{font-family:var(--cinzel);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:block}
+.kpi b{display:block;font-family:var(--serif);font-size:27px;color:var(--em);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.kpi.dark{background:var(--em);border-color:var(--em)}.kpi.dark b{color:#fff}.kpi.dark span,.kpi.dark em{color:var(--gold2)}
+.kpi.good b{color:#1d6b46}.kpi.bad b{color:var(--terra)}
+
+table.tb{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line)}
+.tb th{font-family:var(--cinzel);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);background:var(--em);text-align:left;padding:10px 12px;font-weight:600}
+.tb td{padding:9px 12px;border-bottom:1px solid #efe6cf;vertical-align:middle}
+.tb td.n,.tb th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb tr.sub td{background:#f6eedb;font-weight:600;color:var(--em)}
+.tb tr.tot td{background:var(--em);color:#fff;font-weight:700}
+.tb tr.cut td{color:#9b3720;text-decoration:line-through;text-decoration-color:rgba(155,55,32,.5)}
+.tb .tag{font-size:10.5px;padding:2px 7px;border-radius:9px;margin-left:6px;white-space:nowrap}
+.tag.r{background:#f8dcd4;color:#9b3720}.tag.s{background:#e1efe6;color:#1d6b46}.tag.g{background:#f3e7c6;color:#7a5a14}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+
+.saran{border-left:3px solid var(--gold);background:#fbf5e6;padding:14px 18px;margin:18px 0 0}
+.saran b.t{font-family:var(--cinzel);font-size:11px;letter-spacing:.18em;color:var(--gold3);display:block;margin-bottom:6px}
+.saran ul{margin:0;padding-left:18px}.saran li{margin:4px 0;color:#3c4a43;font-size:15px}
+.dalil{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--em);margin:16px 0 0;padding:12px 18px;border:1px dashed var(--line)}
+.dalil .ar{display:block;font-family:var(--ar);font-style:normal;font-size:24px;direction:rtl;text-align:right;color:var(--gold3);margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+.bar{display:flex;height:30px;border:1px solid var(--line);margin:8px 0 4px;overflow:hidden}
+.bar div{display:grid;place-items:center;font-size:11px;color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+
+/* form */
+.fbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.fs{border:1px solid var(--line);background:#fff;margin:16px 0 0}
+.fs>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--cinzel);font-size:12.5px;letter-spacing:.14em;color:var(--em);font-weight:600;background:#fbf5e6}
+.fs>summary::-webkit-details-marker{display:none}
+.fs>summary span{font-family:var(--sans);letter-spacing:0;font-size:13px;color:var(--gold3);font-weight:600}
+.fs .in{padding:14px 16px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 16px}
+.fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.fld input,.fld select,.rw input,.rw select{width:100%;box-sizing:border-box;border:1px solid #dccfae;background:#fffdf7;padding:8px 10px;font:inherit;font-size:14px;color:var(--text);border-radius:2px}
+.fld input:focus,.fld select:focus,.rw input:focus,.rw select:focus{outline:2px solid rgba(201,162,74,.6);border-color:var(--gold)}
+.rows{display:grid;gap:8px}
+.rw{display:grid;gap:8px;align-items:center}
+.rw.h{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.rw input.num{text-align:right;font-variant-numeric:tabular-nums}
+.rw .ck{display:flex;align-items:center;gap:5px;font-size:12.5px;white-space:nowrap}
+.rw .ck input{width:auto}
+.x{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;color:#9b3720;border:1px solid #ecd0c6;border-radius:2px}
+.x:hover{background:#f8dcd4}
+.add{all:unset;cursor:pointer;font-size:13px;color:var(--gold3);font-weight:600;margin-top:10px;display:inline-block}
+.add:hover{color:var(--em)}
+.r-inc{grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 92px 28px}
+.r-exp{grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr) 28px}
+.r-ast{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1.2fr) 70px 70px 28px}
+.r-dbt{grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr) 72px 70px 70px 28px}
+.r-goal{grid-template-columns:minmax(0,1.8fr) minmax(0,1.2fr) 80px 80px 28px}
+.r-hib{grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) 110px 28px}
+.choice{display:flex;gap:6px;flex-wrap:wrap}
+.choice button{all:unset;cursor:pointer;font-size:12px;padding:5px 10px;border:1px solid #dccfae;background:#fffdf7;color:#3c4a43}
+.choice button.on{background:var(--em);color:var(--gold2);border-color:var(--em)}
+.nextbar{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn.ghost{color:var(--em)}
+.big-cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;padding:22px 24px;background:radial-gradient(ellipse at 80% 0%,#145c47,#0b3d2f 55%,#061a14);color:#e9e4d5;border:1px solid var(--gold)}
+.big-cta b{font-family:var(--serif);font-size:26px;color:#fff;display:block;line-height:1.1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);background:var(--em);color:var(--gold2);padding:12px 20px;border:1px solid var(--gold);font-size:14px;transition:.3s;z-index:90}
+.toast.in{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:980px){
+  .app-g{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .side ol{display:flex;overflow-x:auto;padding:6px}
+  .side button{grid-template-columns:26px auto;width:auto;padding:8px 10px;border-left:0;border-bottom:3px solid transparent;white-space:nowrap}
+  .side button.on{border-bottom-color:var(--gold)}
+  .side .st{display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .pn{padding:22px 16px 26px}
+  .r-inc,.r-exp,.r-ast,.r-dbt,.r-goal,.r-hib{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rw.h{display:none}
+  .rw{border-bottom:1px dashed var(--line);padding-bottom:8px}
+}
+</style>
+</head>
+<body data-page="mbshub" data-base="../../">
+
+<div class="topbar"><div class="wrap">
+  <span><span data-i="topbar"></span> · <span data-i="topbar2"></span></span>
+  <span class="ar">رَبِّ زِدْنِيْ عِلْمًا</span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="../../" aria-label="Learn Islamic Fintech with Tazkia">
+    <span class="chip"><img src="../../assets/logo-tazkia.png" alt="Universitas Tazkia" width="600" height="206"></span>
+    <span><b>LEARN ISLAMIC FINTECH</b><small>WITH TAZKIA</small></span>
+  </a>
+  <nav class="menu" aria-label="Menu">
+    <a href="../../" data-i="nav0"></a>
+    <a href="../../bahan-ajar/" data-i="nav1"></a>
+    <div class="dd"><a href="../../simulasi/saham/"><span data-i="nav2"></span><span>▼</span></a>
+      <div class="sub"><a href="../../simulasi/dbcf/" data-i="mSimDbcf"></a><a href="../../simulasi/saham/" data-i="mSimSaham"></a><a href="../../simulasi/sukuk/" data-i="mSimSukuk"></a><a href="../../simulasi/amanah/" data-i="mSimAmanah"></a><a href="../../simulasi/santribos/" data-i="mSimSantribos"></a><a href="../../simulasi/mmq/" data-i="mSimMmq"></a><a href="../../simulasi/komite/" data-i="mSimKomite"></a></div></div>
+    <div class="dd"><a href="../" class="on"><span>MbsHub</span><span>▼</span></a>
+      <div class="sub"><a href="../">Ekosistem MbsHub</a><a href="../peta-umkm/">Peta UMKM</a><a href="./">Klinik IWM</a></div></div>
+    <a href="../../#peta" data-i="nav3"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+  <section class="dark iw-hero">
+    <div class="wm">المال الطيب</div>
+    <div class="wrap" style="position:relative">
+      <div class="eyebrow" style="justify-content:flex-start">MbsHub · Islamic Wealth Management</div>
+      <h1>Klinik IWM</h1>
+      <p class="tl">Isi angkanya sekali, rencana harta berkah keluarga tersusun berurutan.</p>
+      <p class="lead">Keuangan keluarga diperiksa dari kondisi awal, dibersihkan dari riba, diamankan dengan dana darurat, ditunaikan zakatnya, dilindungi takaful, disiapkan pensiunnya, diatur waris dan hibahnya, lalu dihitung tujuan-tujuannya. Hasil akhirnya berupa networth dan cashflow baru serta bookplan PDF yang bisa diunduh.</p>
+      <div class="rute" id="rute"></div>
+    </div>
+  </section>
+
+  <section class="app">
+    <div class="wrap app-g">
+      <aside class="side" aria-label="Langkah">
+        <h4>RUNUTAN KLINIK</h4>
+        <ol id="steps"></ol>
+        <div class="dl"><button class="btn gold sm" type="button" data-pdf>Unduh bookplan PDF</button></div>
+      </aside>
+      <div class="pn" id="panel" tabindex="-1"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../../"><span class="chip"><img src="../../assets/logo-tazkia.png" alt="Universitas Tazkia" width="600" height="206"></span><span><b>LEARN ISLAMIC FINTECH</b><small>WITH TAZKIA</small></span></a>
+      <p style="margin-top:18px" data-i="footAbout"></p>
+      <div class="ar">وَلَا غَالِبَ إِلَّا اللّٰهُ</div>
+    </div>
+    <div>
+      <h4 data-i="footNav"></h4>
+      <ul><li><a href="../">MbsHub</a></li><li><a href="../peta-umkm/">Peta UMKM</a></li><li><a href="./">Klinik IWM</a></li><li><a href="../../bahan-ajar/" data-i="nav1"></a></li></ul>
+    </div>
+    <div>
+      <h4>Rujukan</h4>
+      <ul><li><a href="https://baznas.go.id/" target="_blank" rel="noopener">BAZNAS</a></li><li><a href="https://www.bwi.go.id/" target="_blank" rel="noopener">Badan Wakaf Indonesia</a></li><li><a href="https://dsnmui.or.id/" target="_blank" rel="noopener">DSN-MUI</a></li><li><a href="https://www.ojk.go.id/" target="_blank" rel="noopener">OJK</a></li></ul>
+    </div>
+    <div class="bottom"><span data-i="footBottom"></span><span>Mockup v0.1 · hitungan bersifat edukatif, bukan fatwa atau nasihat investasi</span></div>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="Ke atas">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../simulasi/saham/lib/jspdf-2.5.1.umd.min.js"></script>
+<script src="../../assets/site.js?v=20261124a"></script>
+<script>
+(function(){
+"use strict";
+const KEY = "klinik-iwm-v1";
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rp = n => (n < 0 ? "−Rp " : "Rp ") + Math.round(Math.abs(n)).toLocaleString("id-ID");
+const rs = n => { const a = Math.abs(n), s = n < 0 ? "−" : ""; if (a >= 1e9) return s + "Rp " + (a / 1e9).toLocaleString("id-ID", {maximumFractionDigits: 2}) + " M"; if (a >= 1e6) return s + "Rp " + (a / 1e6).toLocaleString("id-ID", {maximumFractionDigits: 1}) + " jt"; return s + "Rp " + Math.round(a).toLocaleString("id-ID"); };
+const pc = (n, d) => (isFinite(n) ? (n * 100).toLocaleString("id-ID", {maximumFractionDigits: d == null ? 1 : d}) : "–") + "%";
+const sum = (a, f) => a.reduce((s, x) => s + (+f(x) || 0), 0);
+
+const STEPS = [
+  {k: "data", t: "Isi data", ar: "البيانات", s: "Masukkan angka sekali di awal. Semua langkah berikutnya dihitung otomatis dari sini."},
+  {k: "cek", t: "Check-up awal", ar: "الفحص المالي", s: "Networth dan cashflow apa adanya, sebelum ada perbaikan apa pun."},
+  {k: "riba", t: "Bersih dari riba", ar: "التطهير من الربا", s: "Aset dan utang ribawi dipindahkan, dilunasi, atau di-take-over ke akad syariah. Bunga yang sudah diterima disalurkan ke kepentingan umum."},
+  {k: "darurat", t: "Dana darurat", ar: "الاحتياط", s: "Bantalan likuid sebelum menempatkan dana ke investasi jangka panjang."},
+  {k: "zakat", t: "Zakat", ar: "الزكاة", s: "Hak Allah dan hak mustahik dikeluarkan dulu: zakat penghasilan, zakat maal, dan zakat fitrah."},
+  {k: "takaful", t: "Takaful", ar: "التكافل", s: "Berapa perlindungan jiwa yang dibutuhkan agar keluarga tetap tercukupi jika pencari nafkah wafat."},
+  {k: "pensiun", t: "Pensiun", ar: "التقاعد", s: "Dana yang perlu terkumpul pada usia pensiun dan setoran bulanan untuk mengejarnya."},
+  {k: "waris", t: "Waris (faraid)", ar: "الفرائض", s: "Simulasi pembagian jika pewaris wafat hari ini, setelah utang, biaya jenazah, dan wasiat."},
+  {k: "hibah", t: "Hibah & wasiat", ar: "الهبة والوصية", s: "Pemberian semasa hidup dan wasiat paling banyak sepertiga, termasuk wasiat wakaf."},
+  {k: "tujuan", t: "Tujuan keuangan", ar: "الأهداف", s: "Haji, pendidikan anak, wakaf, dan tujuan lain dihitung nilai masa depannya dan setoran bulanannya."},
+  {k: "akhir", t: "Networth & cashflow akhir", ar: "الخلاصة", s: "Kondisi setelah semua perbaikan, dibandingkan dengan check-up awal, lalu dicetak menjadi bookplan."}
+];
+
+/* ---------- contoh: Keluarga Iskandar (kasus kelas IWM Tazkia, disesuaikan) ---------- */
+const CONTOH = {
+  profil: {nama: "Iskandar", gender: "L", usia: 42, status: "menikah", pasangan: 1, usiaPasangan: 38, anakL: 2, anakP: 1, usiaBungsu: 6, ayah: false, ibu: true, kerja: "karyawan", bpjs: true, kota: "Bogor", risiko: "moderat", perencana: "Klinik IWM MbsHub"},
+  asumsi: {inflasi: 4, kenaikanGaji: 5, returnInv: 8, retSyariah: 4.5, marginTO: 9.5, hargaEmas: 2450000, fitrah: 47000, usiaPensiun: 56, harapanHidup: 75, rasioPensiun: 70, metodePensiun: "biaya", gajiPokok: 30000000, jht: 150000000, retJht: 5, takafulAda: 500000000, bungaMengendap: 12000000, bulanIsi: 12, biayaJenazah: 25000000, gonogini: true},
+  pendapatan: [
+    {nama: "Gaji bank (Pak Iskandar)", nilai: 30000000, riba: false},
+    {nama: "Honor mengajar", nilai: 4800000, riba: false},
+    {nama: "Royalti menulis", nilai: 2000000, riba: false},
+    {nama: "Laba usaha ruko (Bu Marhamah)", nilai: 12500000, riba: false},
+    {nama: "Bunga deposito bank konvensional", nilai: 1900000, riba: true}
+  ],
+  pengeluaran: [
+    {nama: "Nafkah ibu dan adik", nilai: 6800000, jenis: "rutin"},
+    {nama: "Belanja bulanan", nilai: 7000000, jenis: "rutin"},
+    {nama: "Uang sekolah anak", nilai: 2400000, jenis: "rutin"},
+    {nama: "Transportasi (bensin, tol, parkir)", nilai: 2000000, jenis: "rutin"},
+    {nama: "Listrik", nilai: 1500000, jenis: "rutin"},
+    {nama: "Telepon dan internet", nilai: 800000, jenis: "rutin"},
+    {nama: "STNK dan PBB (tahunan ÷ 12)", nilai: 620000, jenis: "rutin"},
+    {nama: "Donasi anak yatim", nilai: 1000000, jenis: "sosial"}
+  ],
+  aset: [
+    {nama: "Tabungan bank syariah", kelompok: "likuid", nilai: 190000000, riba: false, zakat: true},
+    {nama: "Deposito bank konvensional", kelompok: "investasi", nilai: 500000000, riba: true, zakat: true},
+    {nama: "Ruko (disewakan untuk usaha)", kelompok: "investasi", nilai: 900000000, riba: false, zakat: false},
+    {nama: "Rumah tinggal", kelompok: "guna", nilai: 1000000000, riba: false, zakat: false},
+    {nama: "Kijang Innova", kelompok: "guna", nilai: 180000000, riba: false, zakat: false},
+    {nama: "Mazda 2", kelompok: "guna", nilai: 180000000, riba: false, zakat: false},
+    {nama: "Sepeda motor", kelompok: "guna", nilai: 55000000, riba: false, zakat: false}
+  ],
+  utang: [
+    {nama: "Pembiayaan ruko (MMQ bank syariah)", jenis: "panjang", pokok: 850000000, cicilan: 8500000, bulan: 144, riba: false, margin: 9, aksi: "auto"},
+    {nama: "KPR rumah (bank konvensional)", jenis: "panjang", pokok: 450000000, cicilan: 6200000, bulan: 108, riba: true, margin: 11, aksi: "auto"},
+    {nama: "Kartu kredit konvensional", jenis: "pendek", pokok: 15000000, cicilan: 1500000, bulan: 10, riba: true, margin: 21, aksi: "auto"}
+  ],
+  hibah: [
+    {penerima: "Anak perempuan (bekal menikah)", nilai: 100000000, sekarang: false}
+  ],
+  wasiat: {persen: 10, untuk: "Wakaf produktif melalui nazhir"},
+  tujuan: [
+    {nama: "Haji reguler berdua", biaya: 120000000, tahun: 8, inflasi: 5},
+    {nama: "Kuliah anak sulung", biaya: 150000000, tahun: 4, inflasi: 8},
+    {nama: "Qurban kambing keluarga", biaya: 3500000, tahun: 1, inflasi: 5},
+    {nama: "Wakaf produktif keluarga", biaya: 50000000, tahun: 5, inflasi: 0}
+  ]
+};
+const KOSONG = {
+  profil: {nama: "", gender: "L", usia: 30, status: "lajang", pasangan: 0, usiaPasangan: 0, anakL: 0, anakP: 0, usiaBungsu: 0, ayah: true, ibu: true, kerja: "karyawan", bpjs: true, kota: "", risiko: "konservatif", perencana: ""},
+  asumsi: Object.assign({}, CONTOH.asumsi, {gajiPokok: 0, jht: 0, takafulAda: 0, bungaMengendap: 0}),
+  pendapatan: [{nama: "Gaji", nilai: 0, riba: false}],
+  pengeluaran: [{nama: "Kebutuhan rumah tangga", nilai: 0, jenis: "rutin"}],
+  aset: [{nama: "Tabungan", kelompok: "likuid", nilai: 0, riba: false, zakat: true}],
+  utang: [], hibah: [], wasiat: {persen: 0, untuk: ""}, tujuan: []
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+let D = clone(CONTOH), cur = 0;
+try { const s = localStorage.getItem(KEY); if (s) { const o = JSON.parse(s); if (o && o.profil && o.asumsi) D = o; } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+
+/* ---------- rumus ---------- */
+const fv = (pv, r, n) => pv * Math.pow(1 + r, n);
+const angsuran = (pokok, rTahun, bulan) => { const i = rTahun / 12; if (!bulan) return 0; return i ? pokok * i / (1 - Math.pow(1 + i, -bulan)) : pokok / bulan; };
+const setoran = (target, rTahun, tahun) => { const i = rTahun / 12, n = Math.max(1, Math.round(tahun * 12)); if (target <= 0) return 0; return i ? target * i / (Math.pow(1 + i, n) - 1) : target / n; };
+const pvAnuitasDue = (pmt, r, n) => r ? pmt * (1 - Math.pow(1 + r, -n)) / r * (1 + r) : pmt * n;
+const tarifTakaful = usia => 0.6 * Math.exp(0.08 * Math.max(0, usia - 25)) / 1000;
+
+function faraid(p, harta) {
+  const L = p.gender === "L", nikah = p.status === "menikah" && (+p.pasangan > 0);
+  const s = +p.anakL || 0, d = +p.anakP || 0, anak = s + d > 0;
+  const rows = [], add = (ahli, jml, frac, ket) => rows.push({ahli, jml, frac, ket});
+  let pas = 0;
+  if (nikah) { pas = L ? (anak ? 1 / 8 : 1 / 4) : (anak ? 1 / 4 : 1 / 2); add(L ? (p.pasangan > 1 ? "Istri (" + p.pasangan + " orang, dibagi rata)" : "Istri") : "Suami", L ? +p.pasangan : 1, pas, L ? (anak ? "1/8" : "1/4") : (anak ? "1/4" : "1/2")); }
+  let ibu = 0, ayahFard = 0, ayahAsabah = false;
+  if (p.ibu) {
+    if (anak) { ibu = 1 / 6; add("Ibu", 1, ibu, "1/6"); }
+    else if (nikah && p.ayah) { ibu = (1 - pas) / 3; add("Ibu", 1, ibu, "1/3 sisa (gharrawain)"); }
+    else { ibu = 1 / 3; add("Ibu", 1, ibu, "1/3"); }
+  }
+  if (p.ayah) {
+    if (s > 0) { ayahFard = 1 / 6; add("Ayah", 1, ayahFard, "1/6"); }
+    else if (d > 0) { ayahFard = 1 / 6; ayahAsabah = true; add("Ayah", 1, ayahFard, "1/6 + ashabah"); }
+    else { ayahAsabah = true; add("Ayah", 1, 0, "ashabah"); }
+  }
+  if (d > 0 && s === 0) add(d === 1 ? "Anak perempuan" : "Anak perempuan (" + d + ")", d, d === 1 ? 1 / 2 : 2 / 3, d === 1 ? "1/2" : "2/3 bersama");
+  let fard = sum(rows, r => r.frac), aul = false, radd = false;
+  if (fard > 1 + 1e-9) { aul = true; rows.forEach(r => { r.frac /= fard; r.ket += " ('aul)"; }); fard = 1; }
+  let sisa = 1 - fard;
+  if (sisa > 1e-9) {
+    if (s > 0) { const unit = sisa / (2 * s + d); add(s === 1 ? "Anak laki-laki" : "Anak laki-laki (" + s + ")", s, unit * 2 * s, "ashabah 2:1"); if (d > 0) add(d === 1 ? "Anak perempuan" : "Anak perempuan (" + d + ")", d, unit * d, "ashabah 2:1"); sisa = 0; }
+    else if (ayahAsabah) { const r = rows.find(x => x.ahli === "Ayah"); r.frac += sisa; sisa = 0; }
+    else {
+      const pen = rows.filter(r => !/^Istri|^Suami/.test(r.ahli)), tot = sum(pen, r => r.frac);
+      if (tot > 0) { radd = true; pen.forEach(r => { r.frac += sisa * r.frac / tot; r.ket += " + radd"; }); sisa = 0; }
+    }
+  }
+  if (sisa > 1e-9) add("Kerabat lain (saudara, dsb.) — perlu dikaji", 0, sisa, "sisa");
+  rows.forEach(r => { r.nilai = harta * r.frac; r.per = r.jml > 0 ? r.nilai / r.jml : r.nilai; });
+  return {rows, aul, radd, catatanSaudara: !anak && !p.ayah};
+}
+
+function hitung(d) {
+  const p = d.profil, a = d.asumsi, R = {};
+  const inf = a.inflasi / 100, ret = a.returnInv / 100, rs_ = a.retSyariah / 100;
+  const nikah = p.status === "menikah" && (+p.pasangan > 0);
+  const anak = (+p.anakL || 0) + (+p.anakP || 0);
+  R.jiwa = 1 + (nikah ? +p.pasangan : 0) + anak;
+
+  /* 1. check-up awal */
+  const c = R.cek = {};
+  c.inc = sum(d.pendapatan, x => x.nilai); c.incRiba = sum(d.pendapatan.filter(x => x.riba), x => x.nilai);
+  c.rutin = sum(d.pengeluaran.filter(x => x.jenis !== "sosial"), x => x.nilai); c.sosial = sum(d.pengeluaran.filter(x => x.jenis === "sosial"), x => x.nilai);
+  c.exp = c.rutin + c.sosial; c.cic = sum(d.utang, x => x.cicilan);
+  const g = (arr, k) => sum(arr.filter(x => x.kelompok === k), x => x.nilai);
+  c.lik = g(d.aset, "likuid"); c.inv = g(d.aset, "investasi"); c.guna = g(d.aset, "guna"); c.ta = c.lik + c.inv + c.guna;
+  c.stl = sum(d.utang.filter(x => x.jenis === "pendek"), x => x.pokok); c.ltl = sum(d.utang.filter(x => x.jenis !== "pendek"), x => x.pokok); c.tl = c.stl + c.ltl;
+  c.nw = c.ta - c.tl; c.cf = c.inc - c.exp - c.cic;
+  c.rLik = (c.exp + c.cic) ? c.lik / (c.exp + c.cic) : 0;
+  c.dsr = c.inc ? c.cic / c.inc : 0; c.sav = c.inc ? c.cf / c.inc : 0; c.solv = c.ta ? c.nw / c.ta : 0; c.der = c.ta ? c.tl / c.ta : 0;
+  c.ribaAset = sum(d.aset.filter(x => x.riba), x => x.nilai); c.ribaUtang = sum(d.utang.filter(x => x.riba), x => x.pokok);
+  c.ribaShare = (c.ta + c.tl) ? (c.ribaAset + c.ribaUtang) / (c.ta + c.tl) : 0;
+
+  /* 2. riba */
+  const rb = R.riba = {};
+  const mult = p.kerja === "wirausaha" ? 12 : (nikah || anak ? 6 : 3);
+  rb.purge = +a.bungaMengendap || 0;
+  const likHalal = g(d.aset.filter(x => !x.riba), "likuid") - rb.purge;
+  const efPool = mult * (c.exp + c.cic);
+  let poolRiba = c.ribaAset, poolLik = Math.max(0, likHalal - efPool);
+  rb.poolRiba = poolRiba; rb.poolLik = poolLik;
+  rb.debts = [];
+  const ribaDebts = d.utang.map((u, i) => Object.assign({i}, u)).filter(u => u.riba).sort((x, y) => (x.jenis === "pendek" ? 0 : 1) - (y.jenis === "pendek" ? 0 : 1) || y.margin - x.margin);
+  let pakaiRiba = 0, pakaiLik = 0;
+  ribaDebts.forEach(u => {
+    const tersedia = poolRiba + poolLik;
+    let aksi = u.aksi || "auto", catatan = "";
+    if (aksi === "auto") aksi = tersedia >= u.pokok ? "lunasi" : "takeover";
+    else if (aksi === "lunasi" && tersedia < u.pokok) { aksi = "takeover"; catatan = "Dana belum cukup untuk melunasi, dialihkan ke take-over."; }
+    const o = {i: u.i, nama: u.nama, pokok: u.pokok, cicLama: u.cicilan, bulan: u.bulan, aksi, catatan, pilihan: u.aksi || "auto"};
+    if (aksi === "lunasi") { const dR = Math.min(poolRiba, u.pokok); poolRiba -= dR; pakaiRiba += dR; const dL = u.pokok - dR; poolLik -= dL; pakaiLik += dL; o.dariRiba = dR; o.dariLik = dL; o.cicBaru = 0; }
+    else { o.cicBaru = angsuran(u.pokok, a.marginTO / 100, u.bulan); }
+    rb.debts.push(o);
+  });
+  rb.pakaiRiba = pakaiRiba; rb.pakaiLik = pakaiLik;
+  // aset sesudah
+  const aset1 = [];
+  d.aset.forEach(x => {
+    if (!x.riba) { aset1.push(Object.assign({}, x)); return; }
+    const porsi = c.ribaAset ? x.nilai / c.ribaAset : 0, sisa = x.nilai - pakaiRiba * porsi;
+    if (sisa > 0.5) aset1.push({nama: x.nama.replace(/konvensional/i, "syariah").replace(/bunga/i, "bagi hasil") + (/konvensional/i.test(x.nama) ? "" : " (dialihkan ke syariah)"), kelompok: x.kelompok, nilai: sisa, riba: false, zakat: true, baru: true});
+  });
+  if (rb.purge) aset1.push({nama: "Bunga mengendap disalurkan ke fasilitas umum", kelompok: "likuid", nilai: -rb.purge, riba: false, zakat: true, baru: true});
+  if (pakaiLik) aset1.push({nama: "Tabungan dipakai melunasi utang ribawi", kelompok: "likuid", nilai: -pakaiLik, riba: false, zakat: true, baru: true});
+  rb.sisaRiba = c.ribaAset - pakaiRiba;
+  const utang1 = [];
+  d.utang.forEach((u, i) => {
+    if (!u.riba) { utang1.push(Object.assign({}, u)); return; }
+    const o = rb.debts.find(x => x.i === i);
+    if (o.aksi === "takeover") utang1.push({nama: u.nama.replace(/\s*\(bank konvensional\)|konvensional/i, "") + " → take-over syariah", jenis: u.jenis, pokok: u.pokok, cicilan: o.cicBaru, bulan: u.bulan, riba: false, margin: a.marginTO, baru: true});
+  });
+  const pend1 = d.pendapatan.filter(x => !x.riba).map(x => Object.assign({}, x));
+  rb.retBaru = rb.sisaRiba * rs_ / 12;
+  if (rb.retBaru > 0) pend1.push({nama: "Bagi hasil instrumen syariah hasil pengalihan", nilai: rb.retBaru, riba: false, baru: true});
+  rb.aset1 = aset1; rb.utang1 = utang1; rb.pend1 = pend1;
+  rb.inc1 = sum(pend1, x => x.nilai); rb.cic1 = sum(utang1, x => x.cicilan);
+  rb.dIncome = rb.inc1 - c.inc; rb.dCic = rb.cic1 - c.cic;
+
+  /* 4. zakat (dihitung dulu karena memengaruhi likuiditas dana darurat) */
+  const z = R.zakat = {};
+  z.nisab = 85 * a.hargaEmas; z.nisabBulan = z.nisab / 12;
+  z.incBase = sum(pend1, x => x.nilai);
+  z.wajibProfesi = z.incBase * 12 >= z.nisab;
+  z.profesi = z.wajibProfesi ? 0.025 * z.incBase : 0;
+  z.harta = sum(aset1.filter(x => x.zakat && x.kelompok !== "guna"), x => x.nilai);
+  z.stl = sum(utang1.filter(x => x.jenis === "pendek"), x => x.pokok);
+  z.base = Math.max(0, z.harta - z.stl);
+  z.wajibMaal = z.base >= z.nisab; z.maal = z.wajibMaal ? 0.025 * z.base : 0;
+  z.fitrah = R.jiwa * a.fitrah;
+  z.bulanan = z.profesi + z.maal / 12 + z.fitrah / 12;
+  z.sosial = c.sosial;
+
+  /* 3. dana darurat */
+  const ef = R.darurat = {};
+  ef.mult = mult; ef.basis = c.exp + rb.cic1; ef.target = mult * ef.basis;
+  ef.lik = sum(aset1.filter(x => x.kelompok === "likuid"), x => x.nilai);
+  ef.tersedia = ef.lik - z.maal;
+  ef.gap = Math.max(0, ef.target - ef.tersedia); ef.lebih = Math.max(0, ef.tersedia - ef.target);
+  ef.bulan = Math.max(1, +a.bulanIsi || 12); ef.setoran = ef.gap / ef.bulan;
+
+  /* 5. takaful */
+  const t = R.takaful = {};
+  t.tanggungan = nikah || anak > 0 || p.ibu || p.ayah;
+  t.tahun = anak > 0 ? Math.max(5, 22 - (+p.usiaBungsu || 0)) : (nikah ? 10 : (t.tanggungan ? 5 : 0));
+  t.rReal = (1 + ret) / (1 + inf) - 1;
+  t.biayaKel = c.rutin * 12 * 0.8;
+  t.pvHidup = t.tanggungan ? pvAnuitasDue(t.biayaKel, t.rReal, t.tahun) : 0;
+  t.utang = sum(utang1, x => x.pokok);
+  t.jenazah = +a.biayaJenazah || 0;
+  t.butuh = t.pvHidup + t.utang + t.jenazah;
+  t.lik = ef.tersedia; t.inv = sum(aset1.filter(x => x.kelompok === "investasi"), x => x.nilai); t.ada = +a.takafulAda || 0;
+  t.gap = Math.max(0, t.butuh - t.lik - t.inv - t.ada);
+  t.up = Math.ceil(t.gap / 50e6) * 50e6;
+  t.tarif = tarifTakaful(+p.usia);
+  t.kontribusi = t.up * t.tarif / 12;
+  t.bpjsIuran = p.bpjs ? 0 : R.jiwa * 150000;
+  t.bulanan = t.kontribusi + t.bpjsIuran;
+
+  /* 6. pensiun */
+  const ps = R.pensiun = {};
+  ps.n = Math.max(0, a.usiaPensiun - p.usia); ps.m = Math.max(1, a.harapanHidup - a.usiaPensiun);
+  ps.rReal = t.rReal;
+  ps.gajiAkhir = fv(+a.gajiPokok || 0, a.kenaikanGaji / 100, ps.n);
+  ps.butuhRR = ps.gajiAkhir * a.rasioPensiun / 100;
+  ps.biayaKini = c.rutin * a.rasioPensiun / 100;
+  ps.butuhBiaya = fv(ps.biayaKini, inf, ps.n);
+  ps.metode = a.metodePensiun === "rr" ? "rr" : "biaya";
+  ps.butuhBulan = ps.metode === "rr" ? ps.butuhRR : ps.butuhBiaya;
+  ps.dana = pvAnuitasDue(ps.butuhBulan * 12, ps.rReal, ps.m);
+  ps.jhtFv = fv(+a.jht || 0, a.retJht / 100, ps.n);
+  ps.invKini = Math.max(0, t.inv - z.maal * 0) + ef.lebih;
+  ps.invFv = fv(ps.invKini, ret, ps.n);
+  ps.sumber = ps.jhtFv + ps.invFv;
+  ps.gap = Math.max(0, ps.dana - ps.sumber);
+  ps.setoran = ps.n > 0 ? setoran(ps.gap, ret, ps.n) : 0;
+
+  /* 10a. networth akhir (dipakai waris) */
+  const nw = R.nw1 = {};
+  const hibahKini = sum(d.hibah.filter(h => h.sekarang), h => h.nilai);
+  nw.lik = ef.lik - z.maal - Math.min(hibahKini, Math.max(0, ef.lik - z.maal));
+  const hibahDariInv = hibahKini - (ef.lik - z.maal - nw.lik);
+  nw.inv = t.inv - hibahDariInv; nw.guna = sum(aset1.filter(x => x.kelompok === "guna"), x => x.nilai);
+  if (ef.lebih > 0) { nw.pindah = Math.max(0, Math.min(ef.lebih - hibahKini, nw.lik - ef.target)); nw.lik -= nw.pindah; nw.inv += nw.pindah; } else nw.pindah = 0;
+  nw.ta = nw.lik + nw.inv + nw.guna;
+  nw.stl = sum(utang1.filter(x => x.jenis === "pendek"), x => x.pokok); nw.ltl = sum(utang1.filter(x => x.jenis !== "pendek"), x => x.pokok); nw.tl = nw.stl + nw.ltl;
+  nw.nw = nw.ta - nw.tl; nw.hibahKini = hibahKini; nw.zakatMaal = z.maal;
+
+  /* 7-8. waris, hibah, wasiat */
+  const w = R.waris = {};
+  w.nw = nw.nw;
+  w.gg = a.gonogini && nikah ? nw.nw * 0.5 : 0;
+  w.bagianPewaris = nw.nw - w.gg;
+  w.jenazah = +a.biayaJenazah || 0;
+  w.tirkah = Math.max(0, w.bagianPewaris - w.jenazah);
+  w.wasiatMinta = (+d.wasiat.persen || 0) / 100;
+  w.wasiatPct = Math.min(w.wasiatMinta, 1 / 3);
+  w.wasiat = w.tirkah * w.wasiatPct;
+  w.warisan = w.tirkah - w.wasiat;
+  w.f = faraid(p, w.warisan);
+  const h = R.hibah = {};
+  h.total = sum(d.hibah, x => x.nilai); h.kini = hibahKini; h.nanti = h.total - hibahKini;
+  h.lebihSepertiga = w.wasiatMinta > 1 / 3 + 1e-9;
+  h.keAnak = d.hibah.filter(x => /anak/i.test(x.penerima));
+
+  /* 9. tujuan */
+  R.tujuan = d.tujuan.map(x => { const f = fv(+x.biaya || 0, (+x.inflasi || 0) / 100, +x.tahun || 0); return {nama: x.nama, biaya: +x.biaya || 0, tahun: +x.tahun || 0, inflasi: +x.inflasi || 0, fv: f, setoran: setoran(f, ret, +x.tahun || 1)}; });
+
+  /* 10b. cashflow akhir dengan urutan prioritas */
+  const cf = R.cf1 = {};
+  cf.inc = rb.inc1;
+  cf.zis = z.bulanan + c.sosial;
+  cf.cic = rb.cic1;
+  cf.rutin = c.rutin;
+  cf.takaful = t.bulanan;
+  let sisa = cf.inc - cf.zis - cf.cic - cf.rutin - cf.takaful;
+  cf.sebelumMasaDepan = sisa;
+  const alok = [{k: "Isi dana darurat (" + ef.bulan + " bulan)", butuh: ef.setoran}, {k: "Setoran dana pensiun", butuh: ps.setoran}].concat(R.tujuan.map(x => ({k: "Tujuan: " + x.nama, butuh: x.setoran})));
+  alok.forEach(x => { x.dapat = Math.max(0, Math.min(x.butuh, sisa)); sisa -= x.dapat; x.pct = x.butuh ? x.dapat / x.butuh : 1; });
+  cf.alok = alok; cf.masaDepan = sum(alok, x => x.dapat); cf.butuhMasaDepan = sum(alok, x => x.butuh);
+  cf.surplus = sisa; cf.kurang = Math.max(0, cf.butuhMasaDepan - cf.masaDepan);
+  cf.dsr = cf.inc ? cf.cic / cf.inc : 0;
+  cf.sav = cf.inc ? cf.masaDepan / cf.inc : 0;
+  cf.rLik = nw.lik / (c.exp + rb.cic1 || 1);
+  return R;
+}
+
+/* ---------- status di sidebar ---------- */
+function status(R, k) {
+  const c = R.cek;
+  switch (k) {
+    case "data": return ["ok", "terisi"];
+    case "cek": return c.cf >= 0 ? (c.ribaShare > 0 ? ["warn", "ada riba"] : ["ok", "sehat"]) : ["bad", "defisit"];
+    case "riba": return R.riba.debts.length || c.ribaAset ? ["warn", rs(c.ribaAset + c.ribaUtang)] : ["ok", "bersih"];
+    case "darurat": return R.darurat.gap ? ["warn", "kurang " + rs(R.darurat.gap)] : ["ok", "cukup"];
+    case "zakat": return ["ok", rs(R.zakat.bulanan) + "/bln"];
+    case "takaful": return R.takaful.up ? ["warn", "UP " + rs(R.takaful.up)] : ["ok", "cukup"];
+    case "pensiun": return R.pensiun.gap ? ["warn", rs(R.pensiun.setoran) + "/bln"] : ["ok", "cukup"];
+    case "waris": return ["ok", R.waris.f.rows.length + " ahli waris"];
+    case "hibah": return R.hibah.lebihSepertiga ? ["bad", "wasiat > 1/3"] : ["ok", "sesuai"];
+    case "tujuan": return ["ok", R.tujuan.length + " tujuan"];
+    case "akhir": return R.cf1.kurang > 1 ? ["bad", "kurang " + rs(R.cf1.kurang)] : ["ok", "terdanai"];
+  }
+  return ["ok", ""];
+}
+
+let R = hitung(D);
+function renderSide() {
+  $("#steps").innerHTML = STEPS.map((s, i) => { const st = status(R, s.k); return `<li><button type="button" data-go="${i}" class="${i === cur ? "on" : ""}" aria-current="${i === cur ? "step" : "false"}"><span class="no"><i>${i}</i></span><span>${s.t}</span><span class="st ${st[0]}">${esc(st[1])}</span></button></li>`; }).join("");
+}
+$("#rute").innerHTML = STEPS.slice(1).map((s, i) => `<span><b>${i + 1}</b>${s.t}</span>`).join("");
+
+/* ---------- komponen ---------- */
+const kpi = (label, val, em, cls) => `<div class="kpi ${cls || ""}"><span>${label}</span><b>${val}</b>${em ? `<em>${em}</em>` : ""}</div>`;
+const saran = (items, judul) => `<div class="saran"><b class="t">${judul || "REKOMENDASI"}</b><ul>${items.filter(Boolean).map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+const dalil = (ar, id) => `<div class="dalil"><span class="ar">${ar}</span>${id}</div>`;
+const tbl = (head, rows, cls) => `<div class="scroll"><table class="tb ${cls || ""}"><thead><tr>${head.map(h => `<th class="${/^\s*(Rp|Nilai|Jumlah|Bulanan|Tahunan|Sebelum|Sesudah|Per orang|Porsi|Butuh|Dapat|FV|Setoran|%)/.test(h) ? "n" : ""}">${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+const tr = (cells, cls) => `<tr class="${cls || ""}">${cells.map(c => typeof c === "number" ? `<td class="n">${rp(c)}</td>` : `<td>${c}</td>`).join("")}</tr>`;
+const head = i => { const s = STEPS[i]; return `<div class="pn-h"><div><small>LANGKAH ${i} DARI ${STEPS.length - 1}</small><h2>${s.t}</h2><p>${s.s}</p></div><div class="ar">${s.ar}</div></div>`; };
+const nav = i => `<div class="nextbar">${i > 0 ? `<button class="btn ghost sm" type="button" data-go="${i - 1}">← ${STEPS[i - 1].t}</button>` : "<span></span>"}${i < STEPS.length - 1 ? `<button class="btn ink sm" type="button" data-go="${i + 1}">${i === 0 ? "Hitung dan mulai check-up" : STEPS[i + 1].t} →</button>` : `<button class="btn gold sm" type="button" data-pdf>Unduh bookplan PDF</button>`}</div>`;
+
+/* ---------- form data ---------- */
+const nf = v => (v === 0 || v) ? Math.round(+v).toLocaleString("id-ID") : "";
+const fNum = (path, v, label) => `<div class="fld"><label>${label}</label><input class="num" inputmode="numeric" data-k="${path}" data-t="rp" value="${nf(v)}"></div>`;
+const fInt = (path, v, label, step) => `<div class="fld"><label>${label}</label><input type="number" step="${step || 1}" data-k="${path}" data-t="n" value="${v}"></div>`;
+const fSel = (path, v, label, opts) => `<div class="fld"><label>${label}</label><select data-k="${path}" data-t="s">${opts.map(o => `<option value="${o[0]}" ${String(o[0]) === String(v) ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>`;
+const fBool = (path, v, label) => fSel(path, v ? "1" : "0", label, [["1", "Ya"], ["0", "Tidak"]]).replace('data-t="s"', 'data-t="b"');
+const rIn = (path, v, t, ph) => t === "rp" ? `<input class="num" inputmode="numeric" data-k="${path}" data-t="rp" value="${nf(v)}" placeholder="${ph || "0"}" aria-label="${ph || path}">` : t === "n" ? `<input type="number" step="any" data-k="${path}" data-t="n" value="${v}" aria-label="${ph || path}">` : `<input data-k="${path}" data-t="x" value="${esc(v)}" placeholder="${ph || ""}" aria-label="${ph || path}">`;
+const rCk = (path, v, label) => `<label class="ck"><input type="checkbox" data-k="${path}" data-t="c" ${v ? "checked" : ""}>${label}</label>`;
+const rSel = (path, v, opts) => `<select data-k="${path}" data-t="s">${opts.map(o => `<option value="${o[0]}" ${o[0] === v ? "selected" : ""}>${o[1]}</option>`).join("")}</select>`;
+const del = (list, i) => `<button class="x" type="button" data-del="${list}" data-i="${i}" aria-label="Hapus baris" title="Hapus">×</button>`;
+
+function viewData() {
+  const p = D.profil, a = D.asumsi, c = R.cek;
+  return head(0) + `
+  <div class="fbar"><button class="btn sm ghost" type="button" data-contoh>Muat contoh: Keluarga Iskandar</button><button class="btn sm ghost" type="button" data-kosong>Kosongkan</button></div>
+  <div class="kpis">${kpi("Pendapatan / bulan", rs(c.inc))}${kpi("Pengeluaran + cicilan", rs(c.exp + c.cic))}${kpi("Total aset", rs(c.ta))}${kpi("Total utang", rs(c.tl))}</div>
+
+  <details class="fs" open><summary>1 · Profil keluarga <span>${esc(p.nama || "–")}, ${p.usia} th, ${R.jiwa} jiwa</span></summary><div class="in"><div class="grid">
+    <div class="fld"><label>Nama kepala keluarga</label><input data-k="profil.nama" data-t="x" value="${esc(p.nama)}"></div>
+    ${fSel("profil.gender", p.gender, "Jenis kelamin", [["L", "Laki-laki"], ["P", "Perempuan"]])}
+    ${fInt("profil.usia", p.usia, "Usia (tahun)")}
+    ${fSel("profil.status", p.status, "Status", [["lajang", "Lajang"], ["menikah", "Menikah"], ["cerai", "Cerai / janda / duda"]])}
+    ${fInt("profil.pasangan", p.pasangan, p.gender === "L" ? "Jumlah istri" : "Suami (0/1)")}
+    ${fInt("profil.anakL", p.anakL, "Anak laki-laki")}
+    ${fInt("profil.anakP", p.anakP, "Anak perempuan")}
+    ${fInt("profil.usiaBungsu", p.usiaBungsu, "Usia anak bungsu")}
+    ${fBool("profil.ayah", p.ayah, "Ayah masih hidup")}
+    ${fBool("profil.ibu", p.ibu, "Ibu masih hidup")}
+    ${fSel("profil.kerja", p.kerja, "Pekerjaan", [["karyawan", "Karyawan / ASN"], ["wirausaha", "Wirausaha / pekerja lepas"]])}
+    ${fBool("profil.bpjs", p.bpjs, "Sudah ikut BPJS Kesehatan")}
+    ${fSel("profil.risiko", p.risiko || "moderat", "Profil risiko", [["konservatif", "Konservatif"], ["moderat", "Moderat"], ["agresif", "Agresif"]])}
+    <div class="fld"><label>Disusun oleh (perencana)</label><input data-k="profil.perencana" data-t="x" value="${esc(p.perencana || "")}"></div>
+  </div></div></details>
+
+  <details class="fs" open><summary>2 · Pendapatan bulanan <span>${rp(c.inc)}</span></summary><div class="in"><div class="rows">
+    <div class="rw r-inc h"><span>Sumber</span><span>Rp / bulan</span><span>Ribawi?</span><span></span></div>
+    ${D.pendapatan.map((x, i) => `<div class="rw r-inc">${rIn("pendapatan." + i + ".nama", x.nama, "x", "Sumber pendapatan")}${rIn("pendapatan." + i + ".nilai", x.nilai, "rp")}${rCk("pendapatan." + i + ".riba", x.riba, "bunga")}${del("pendapatan", i)}</div>`).join("")}
+  </div><button class="add" type="button" data-add="pendapatan">+ Tambah pendapatan</button></div></details>
+
+  <details class="fs" open><summary>3 · Pengeluaran bulanan (di luar cicilan) <span>${rp(c.exp)}</span></summary><div class="in"><div class="rows">
+    <div class="rw r-exp h"><span>Pos</span><span>Rp / bulan</span><span>Jenis</span><span></span></div>
+    ${D.pengeluaran.map((x, i) => `<div class="rw r-exp">${rIn("pengeluaran." + i + ".nama", x.nama, "x", "Pos pengeluaran")}${rIn("pengeluaran." + i + ".nilai", x.nilai, "rp")}${rSel("pengeluaran." + i + ".jenis", x.jenis, [["rutin", "Kebutuhan rutin"], ["sosial", "Infak / sedekah"]])}${del("pengeluaran", i)}</div>`).join("")}
+  </div><button class="add" type="button" data-add="pengeluaran">+ Tambah pengeluaran</button><p class="note">Cicilan tidak ditulis di sini; isi di bagian utang. Biaya tahunan (STNK, PBB) dibagi 12.</p></div></details>
+
+  <details class="fs" open><summary>4 · Aset <span>${rp(c.ta)}</span></summary><div class="in"><div class="rows">
+    <div class="rw r-ast h"><span>Aset</span><span>Kelompok</span><span>Nilai (Rp)</span><span>Ribawi?</span><span>Kena zakat?</span><span></span></div>
+    ${D.aset.map((x, i) => `<div class="rw r-ast">${rIn("aset." + i + ".nama", x.nama, "x", "Nama aset")}${rSel("aset." + i + ".kelompok", x.kelompok, [["likuid", "Likuid"], ["investasi", "Investasi"], ["guna", "Dipakai sendiri"]])}${rIn("aset." + i + ".nilai", x.nilai, "rp")}${rCk("aset." + i + ".riba", x.riba, "riba")}${rCk("aset." + i + ".zakat", x.zakat, "zakat")}${del("aset", i)}</div>`).join("")}
+  </div><button class="add" type="button" data-add="aset">+ Tambah aset</button><p class="note">Likuid: kas, tabungan, emas siap jual. Investasi: deposito, saham, sukuk, reksa dana, properti sewaan. Dipakai sendiri: rumah tinggal, kendaraan.</p></div></details>
+
+  <details class="fs" open><summary>5 · Utang dan pembiayaan <span>${rp(c.tl)}</span></summary><div class="in"><div class="rows">
+    <div class="rw r-dbt h"><span>Utang</span><span>Jangka</span><span>Sisa pokok</span><span>Cicilan / bln</span><span>Sisa bln</span><span>Margin %</span><span>Ribawi?</span><span></span></div>
+    ${D.utang.map((x, i) => `<div class="rw r-dbt">${rIn("utang." + i + ".nama", x.nama, "x", "Nama utang")}${rSel("utang." + i + ".jenis", x.jenis, [["pendek", "< 1 tahun"], ["panjang", "> 1 tahun"]])}${rIn("utang." + i + ".pokok", x.pokok, "rp")}${rIn("utang." + i + ".cicilan", x.cicilan, "rp")}${rIn("utang." + i + ".bulan", x.bulan, "n", "Sisa bulan")}${rIn("utang." + i + ".margin", x.margin, "n", "Margin atau bunga %")}${rCk("utang." + i + ".riba", x.riba, "riba")}${del("utang", i)}</div>`).join("")}
+  </div><button class="add" type="button" data-add="utang">+ Tambah utang</button></div></details>
+
+  <details class="fs"><summary>6 · Rencana hibah, wasiat, dan tujuan <span>${D.tujuan.length} tujuan</span></summary><div class="in">
+    <h3 style="margin-top:4px">Hibah</h3><div class="rows">
+    <div class="rw r-hib h"><span>Penerima</span><span>Nilai</span><span>Waktu</span><span></span></div>
+    ${D.hibah.map((x, i) => `<div class="rw r-hib">${rIn("hibah." + i + ".penerima", x.penerima, "x", "Penerima")}${rIn("hibah." + i + ".nilai", x.nilai, "rp")}${rCk("hibah." + i + ".sekarang", x.sekarang, "diberikan sekarang")}${del("hibah", i)}</div>`).join("")}
+    </div><button class="add" type="button" data-add="hibah">+ Tambah hibah</button>
+    <h3>Wasiat</h3><div class="grid">${fInt("wasiat.persen", D.wasiat.persen, "Wasiat (% harta, maks. 33,3)", "0.1")}<div class="fld"><label>Untuk</label><input data-k="wasiat.untuk" data-t="x" value="${esc(D.wasiat.untuk)}"></div></div>
+    <h3>Tujuan keuangan</h3><div class="rows">
+    <p class="note" style="margin-top:0">Urutkan dari yang paling wajib (kaidah muwazanah): yang di atas didanai lebih dulu.</p><div class="rw r-goal h"><span>Tujuan</span><span>Biaya hari ini</span><span>Tahun lagi</span><span>Inflasi %</span><span></span></div>
+    ${D.tujuan.map((x, i) => `<div class="rw r-goal">${rIn("tujuan." + i + ".nama", x.nama, "x", "Nama tujuan")}${rIn("tujuan." + i + ".biaya", x.biaya, "rp")}${rIn("tujuan." + i + ".tahun", x.tahun, "n", "Tahun lagi")}${rIn("tujuan." + i + ".inflasi", x.inflasi, "n", "Inflasi %")}${del("tujuan", i)}</div>`).join("")}
+    </div><button class="add" type="button" data-add="tujuan">+ Tambah tujuan</button>
+  </div></details>
+
+  <details class="fs"><summary>7 · Asumsi perhitungan <span>inflasi ${a.inflasi}% · imbal hasil ${a.returnInv}%</span></summary><div class="in"><div class="grid">
+    ${fInt("asumsi.inflasi", a.inflasi, "Inflasi umum (% / th)", "0.1")}
+    ${fInt("asumsi.returnInv", a.returnInv, "Imbal hasil investasi syariah (% / th)", "0.1")}
+    ${fInt("asumsi.kenaikanGaji", a.kenaikanGaji, "Kenaikan gaji (% / th)", "0.1")}
+    ${fInt("asumsi.retSyariah", a.retSyariah, "Bagi hasil deposito syariah (% / th)", "0.1")}
+    ${fInt("asumsi.marginTO", a.marginTO, "Margin take-over syariah (% / th)", "0.1")}
+    ${fNum("asumsi.bungaMengendap", a.bungaMengendap, "Bunga/dividen non-syariah yang sudah diterima")}
+    ${fNum("asumsi.hargaEmas", a.hargaEmas, "Harga emas per gram (nisab)")}
+    ${fNum("asumsi.fitrah", a.fitrah, "Zakat fitrah per jiwa")}
+    ${fInt("asumsi.bulanIsi", a.bulanIsi, "Target isi dana darurat (bulan)")}
+    ${fNum("asumsi.takafulAda", a.takafulAda, "Santunan takaful/asuransi jiwa yang sudah ada")}
+    ${fInt("asumsi.usiaPensiun", a.usiaPensiun, "Usia pensiun")}
+    ${fInt("asumsi.harapanHidup", a.harapanHidup, "Perkiraan usia harapan hidup")}
+    ${fSel("asumsi.metodePensiun", a.metodePensiun, "Metode kebutuhan pensiun", [["biaya", "Metode pengeluaran"], ["rr", "Replacement ratio gaji"]])}
+    ${fInt("asumsi.rasioPensiun", a.rasioPensiun, "Porsi kebutuhan saat pensiun (%)")}
+    ${fNum("asumsi.gajiPokok", a.gajiPokok, "Gaji pokok saat ini")}
+    ${fNum("asumsi.jht", a.jht, "Saldo JHT / dana pensiun")}
+    ${fInt("asumsi.retJht", a.retJht, "Imbal hasil JHT (% / th)", "0.1")}
+    ${fNum("asumsi.biayaJenazah", a.biayaJenazah, "Biaya pengurusan jenazah")}
+    ${fBool("asumsi.gonogini", a.gonogini, "Pisahkan harta bersama 50% (KHI)")}
+  </div></div></details>
+  ` + nav(0);
+}
+
+/* ---------- tampilan tiap langkah ---------- */
+function viewCek() {
+  const c = R.cek;
+  const cek = (ok, t) => ok ? `<span class="tag s">${t || "sehat"}</span>` : `<span class="tag r">${t || "perlu perbaikan"}</span>`;
+  return head(1) + `<div class="kpis">${kpi("Networth", rs(c.nw), "aset − utang", "dark")}${kpi("Arus kas bersih", rs(c.cf), "per bulan", c.cf >= 0 ? "good" : "bad")}${kpi("Paparan riba", pc(c.ribaShare), rs(c.ribaAset + c.ribaUtang), c.ribaShare ? "bad" : "good")}${kpi("Likuiditas", c.rLik.toLocaleString("id-ID", {maximumFractionDigits: 1}) + " bln", "aset likuid ÷ pengeluaran")}</div>
+  <div class="two"><div><h3>Networth statement</h3>${tbl(["Pos", "Nilai"], [
+    tr(["<b>Aset likuid</b>", c.lik], "sub"), ...D.aset.filter(x => x.kelompok === "likuid").map(x => tr([esc(x.nama) + (x.riba ? '<span class="tag r">riba</span>' : ""), x.nilai])),
+    tr(["<b>Aset investasi</b>", c.inv], "sub"), ...D.aset.filter(x => x.kelompok === "investasi").map(x => tr([esc(x.nama) + (x.riba ? '<span class="tag r">riba</span>' : ""), x.nilai])),
+    tr(["<b>Aset dipakai sendiri</b>", c.guna], "sub"), ...D.aset.filter(x => x.kelompok === "guna").map(x => tr([esc(x.nama), x.nilai])),
+    tr(["Total aset", c.ta], "tot"),
+    tr(["<b>Utang jangka pendek</b>", c.stl], "sub"), ...D.utang.filter(x => x.jenis === "pendek").map(x => tr([esc(x.nama) + (x.riba ? '<span class="tag r">riba</span>' : ""), x.pokok])),
+    tr(["<b>Utang jangka panjang</b>", c.ltl], "sub"), ...D.utang.filter(x => x.jenis !== "pendek").map(x => tr([esc(x.nama) + (x.riba ? '<span class="tag r">riba</span>' : ""), x.pokok])),
+    tr(["Total utang", c.tl], "tot"), tr(["Networth", c.nw], "tot")])}</div>
+  <div><h3>Cashflow bulanan</h3>${tbl(["Pos", "Bulanan"], [
+    tr(["<b>Pendapatan</b>", c.inc], "sub"), ...D.pendapatan.map(x => tr([esc(x.nama) + (x.riba ? '<span class="tag r">riba</span>' : ""), x.nilai])),
+    tr(["<b>Pengeluaran</b>", c.exp], "sub"), ...D.pengeluaran.map(x => tr([esc(x.nama), x.nilai])),
+    tr(["<b>Cicilan</b>", c.cic], "sub"), ...D.utang.map(x => tr([esc(x.nama), x.cicilan])),
+    tr(["Arus kas bersih", c.cf], "tot")])}
+  <h3>Rasio kesehatan</h3>${tbl(["Rasio", "Nilai", "Batas", "Status"], [
+    tr(["Likuiditas (bulan)", c.rLik.toLocaleString("id-ID", {maximumFractionDigits: 1}), "≥ " + R.darurat.mult, cek(c.rLik >= R.darurat.mult)]),
+    tr(["Cicilan ÷ pendapatan", pc(c.dsr), "≤ 30%", cek(c.dsr <= .3)]),
+    tr(["Tabungan ÷ pendapatan", pc(c.sav), "≥ 10%", cek(c.sav >= .1)]),
+    tr(["Utang ÷ aset", pc(c.der), "≤ 50%", cek(c.der <= .5)]),
+    tr(["Paparan riba", pc(c.ribaShare), "0%", cek(!c.ribaShare, c.ribaShare ? "ada riba" : "bersih")])])}</div></div>
+  ${saran([
+    c.ribaShare ? `Ada ${rs(c.ribaAset)} aset dan ${rs(c.ribaUtang)} utang yang masih ribawi. Ini dibereskan lebih dulu sebelum menyusun investasi.` : "Tidak ada aset atau utang ribawi yang tercatat.",
+    c.dsr > .3 ? `Cicilan memakan ${pc(c.dsr)} pendapatan, di atas batas aman 30%.` : `Cicilan ${pc(c.dsr)} dari pendapatan masih dalam batas aman.`,
+    c.cf < 0 ? "Arus kas negatif: pengeluaran lebih besar dari pendapatan. Langkah berikutnya mencari ruang perbaikan." : `Ada sisa ${rs(c.cf)} per bulan yang bisa diarahkan ke dana darurat, pensiun, dan tujuan.`
+  ], "TEMUAN CHECK-UP")}` + nav(1);
+}
+
+function viewRiba() {
+  const c = R.cek, rb = R.riba, a = D.asumsi;
+  const aksiTxt = {lunasi: '<span class="tag s">dilunasi</span>', takeover: '<span class="tag g">take-over syariah</span>'};
+  return head(2) + `<div class="kpis">${kpi("Aset ribawi", rs(c.ribaAset), "dipindahkan ke syariah", c.ribaAset ? "bad" : "good")}${kpi("Utang ribawi", rs(c.ribaUtang), "dilunasi atau di-take-over", c.ribaUtang ? "bad" : "good")}${kpi("Bunga disalurkan", rs(rb.purge + c.incRiba * 0), "bukan sedekah, tanpa niat pahala")}${kpi("Paparan riba sesudah", "0%", "", "good")}</div>
+  <h3>Utang ribawi</h3>${rb.debts.length ? tbl(["Utang", "Sisa pokok", "Cicilan lama", "Pilihan", "Hasil", "Cicilan baru"], rb.debts.map(o => tr([esc(o.nama), o.pokok, o.cicLama,
+    `<div class="choice">${[["auto", "Otomatis"], ["lunasi", "Lunasi"], ["takeover", "Take-over"]].map(x => `<button type="button" class="${o.pilihan === x[0] ? "on" : ""}" data-aksi="${o.i}" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>`,
+    aksiTxt[o.aksi] + (o.catatan ? `<div class="note" style="margin:4px 0 0">${o.catatan}</div>` : "") + (o.aksi === "lunasi" ? `<div class="note" style="margin:4px 0 0">dari aset ribawi ${rs(o.dariRiba)}${o.dariLik ? ", tabungan " + rs(o.dariLik) : ""}</div>` : ""), o.cicBaru]))) : '<p class="note">Tidak ada utang ribawi.</p>'}
+  <p class="note">Urutan pelunasan: utang jangka pendek lebih dulu, lalu bunga tertinggi. Dana pelunasan diambil dari aset ribawi yang dicairkan (${rs(rb.poolRiba)}), lalu dari tabungan yang melebihi kebutuhan dana darurat (${rs(rb.poolLik)}). Take-over memakai margin ${a.marginTO}% per tahun dengan sisa tenor yang sama.</p>
+  <div class="two"><div><h3>Aset sesudah dibersihkan</h3>${tbl(["Aset", "Nilai"], rb.aset1.filter(x => x.kelompok !== "guna").map(x => tr([esc(x.nama) + (x.baru ? '<span class="tag s">baru</span>' : ""), x.nilai])))}</div>
+  <div><h3>Dampak ke cashflow</h3>${tbl(["Pos", "Sebelum", "Sesudah"], [
+    tr(["Pendapatan", c.inc, rb.inc1]), tr(["  ↳ bunga dibuang", -c.incRiba, 0]), tr(["  ↳ bagi hasil baru", 0, rb.retBaru]),
+    tr(["Cicilan", c.cic, rb.cic1]), tr(["Selisih bersih", 0, rb.dIncome - rb.dCic], "tot")])}</div></div>
+  ${saran([
+    c.ribaAset ? `Cairkan ${D.aset.filter(x => x.riba).map(x => esc(x.nama)).join(", ")}. ${rb.pakaiRiba ? rs(rb.pakaiRiba) + " dipakai melunasi utang ribawi, " : ""}sisanya ${rs(rb.sisaRiba)} ditempatkan di deposito mudharabah bank syariah (perkiraan bagi hasil ${a.retSyariah}% per tahun).` : "",
+    rb.purge ? `Bunga yang sudah mengendap ${rs(rb.purge)} disalurkan untuk kepentingan umum (jalan, MCK, fasilitas publik) melalui lembaga resmi, dengan niat membersihkan harta, bukan bersedekah.` : "",
+    rb.debts.some(o => o.aksi === "takeover") ? "Ajukan take-over ke bank syariah dengan akad MMQ (musyarakah mutanaqishah) atau murabahah. Minta simulasi tertulis dan pastikan tidak ada denda yang menjadi pendapatan bank." : "",
+    rb.debts.some(o => o.aksi === "lunasi") ? "Untuk utang yang dilunasi, minta surat lunas dan tutup fasilitasnya (terutama kartu kredit) agar tidak dipakai lagi." : "",
+    !c.ribaAset && !c.ribaUtang ? "Harta sudah bersih dari riba. Pertahankan dengan hanya memakai produk yang berfatwa DSN-MUI." : ""
+  ])}${dalil("يَمْحَقُ اللّٰهُ الرِّبٰوا وَيُرْبِى الصَّدَقٰتِ", "“Allah memusnahkan riba dan menyuburkan sedekah.” (QS Al-Baqarah 276)")}` + nav(2);
+}
+
+function viewDarurat() {
+  const ef = R.darurat, c = R.cek, z = R.zakat;
+  const fill = Math.min(1, ef.tersedia / (ef.target || 1));
+  return head(3) + `<div class="kpis">${kpi("Target dana darurat", rs(ef.target), ef.mult + " × pengeluaran + cicilan", "dark")}${kpi("Tersedia", rs(ef.tersedia), "likuid sesudah riba & zakat maal")}${kpi(ef.gap ? "Kekurangan" : "Kelebihan", rs(ef.gap || ef.lebih), ef.gap ? "diisi " + rs(ef.setoran) + "/bln" : "bisa dialihkan ke investasi", ef.gap ? "bad" : "good")}${kpi("Durasi aman", (ef.tersedia / (ef.basis || 1)).toLocaleString("id-ID", {maximumFractionDigits: 1}) + " bln", "")}</div>
+  <div class="bar" aria-label="Pengisian dana darurat"><div style="width:${fill * 100}%;background:#145c47">${pc(fill, 0)} terisi</div><div style="flex:1;background:#e9dcc0;color:#7a5a14">${ef.gap ? "kurang " + rs(ef.gap) : ""}</div></div>
+  <h3>Hitungan</h3>${tbl(["Pos", "Nilai"], [
+    tr(["Pengeluaran bulanan (rutin + sosial)", c.exp]), tr(["Cicilan sesudah pembersihan riba", R.riba.cic1]), tr(["Basis bulanan", ef.basis], "sub"),
+    tr(["Pengali (" + (D.profil.kerja === "wirausaha" ? "wirausaha / penghasilan tidak tetap" : (ef.mult === 3 ? "lajang" : "berkeluarga")) + ")", ef.mult + " bulan"]), tr(["Target dana darurat", ef.target], "tot"),
+    tr(["Aset likuid sesudah langkah riba", ef.lik]), tr(["Dicadangkan untuk zakat maal", -z.maal]), tr(["Tersedia untuk dana darurat", ef.tersedia], "tot")])}
+  ${saran([
+    ef.gap ? `Sisihkan ${rs(ef.setoran)} per bulan selama ${ef.bulan} bulan sampai dana darurat penuh. Pos ini didahulukan sebelum pensiun dan tujuan lain.` : `Dana darurat sudah cukup. Kelebihan ${rs(ef.lebih)} dialihkan ke investasi syariah jangka panjang dan ikut dihitung untuk dana pensiun.`,
+    "Simpan dana darurat di tempat yang mudah dicairkan: tabungan wadiah, reksa dana pasar uang syariah, atau sebagian kecil emas.",
+    "Pisahkan rekening dana darurat dari rekening belanja agar tidak terpakai untuk kebutuhan rutin."
+  ])}${dalil("وَلْتَنْظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ", "“Hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok.” (QS Al-Hasyr 18)")}` + nav(3);
+}
+
+function viewZakat() {
+  const z = R.zakat, a = D.asumsi;
+  return head(4) + `<div class="kpis">${kpi("Nisab (85 g emas)", rs(z.nisab), rp(a.hargaEmas) + "/g", "dark")}${kpi("Zakat penghasilan", rs(z.profesi), "per bulan")}${kpi("Zakat maal", rs(z.maal), "per tahun (haul)")}${kpi("Zakat fitrah", rs(z.fitrah), R.jiwa + " jiwa")}</div>
+  <div class="two"><div><h3>Zakat penghasilan</h3>${tbl(["Pos", "Nilai"], [
+    tr(["Penghasilan halal per bulan", z.incBase]), tr(["Setahun", z.incBase * 12]), tr(["Nisab per tahun", z.nisab]),
+    tr(["Status", z.wajibProfesi ? '<span class="tag s">mencapai nisab</span>' : '<span class="tag g">belum wajib</span>']), tr(["Zakat 2,5% per bulan", z.profesi], "tot")])}
+  <p class="note">Mengikuti pola BAZNAS: dihitung dari penghasilan bruto dan dibayar tiap bulan. Bunga yang sudah dibuang tidak ikut dizakati.</p></div>
+  <div><h3>Zakat maal</h3>${tbl(["Pos", "Nilai"], [
+    ...R.riba.aset1.filter(x => x.zakat && x.kelompok !== "guna").map(x => tr([esc(x.nama), x.nilai])),
+    tr(["Dikurangi utang jatuh tempo (< 1 th)", -z.stl]), tr(["Harta kena zakat", z.base], "sub"),
+    tr(["Status", z.wajibMaal ? '<span class="tag s">mencapai nisab</span>' : '<span class="tag g">di bawah nisab</span>']), tr(["Zakat 2,5% per haul", z.maal], "tot")])}</div></div>
+  <h3>Total hak Allah per bulan</h3>${tbl(["Pos", "Bulanan"], [tr(["Zakat penghasilan", z.profesi]), tr(["Cadangan zakat maal (÷ 12)", z.maal / 12]), tr(["Cadangan zakat fitrah (÷ 12)", z.fitrah / 12]), tr(["Infak dan sedekah rutin", z.sosial]), tr(["Jumlah", z.bulanan + z.sosial], "tot")])}
+  ${saran([
+    z.maal ? `Tunaikan zakat maal ${rp(z.maal)} sekarang dari tabungan. Angka ini sudah dikurangkan dari dana darurat dan networth akhir.` : "Harta simpanan belum mencapai nisab, belum ada zakat maal.",
+    z.profesi ? `Potong zakat penghasilan ${rp(z.profesi)} setiap gajian, sebelum dipakai untuk kebutuhan lain.` : "",
+    "Rumah tinggal dan kendaraan pribadi tidak dizakati. Properti sewaan dizakati dari hasil sewanya, yang sudah masuk zakat penghasilan.",
+    "Salurkan melalui BAZNAS atau LAZ resmi agar mendapat bukti setor yang bisa mengurangi penghasilan kena pajak."
+  ])}${dalil("خُذْ مِنْ اَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيْهِمْ بِهَا", "“Ambillah zakat dari harta mereka, guna membersihkan dan menyucikan mereka.” (QS At-Taubah 103)")}` + nav(4);
+}
+
+function viewTakaful() {
+  const t = R.takaful, p = D.profil;
+  return head(5) + `<div class="kpis">${kpi("Kebutuhan santunan", rs(t.butuh), "", "dark")}${kpi("Sudah tertutup", rs(t.lik + t.inv + t.ada), "aset + takaful lama")}${kpi("Tambahan takaful jiwa", rs(t.up), "uang pertanggungan", t.up ? "bad" : "good")}${kpi("Perkiraan kontribusi", rs(t.kontribusi), "per bulan, takaful berjangka")}</div>
+  <h3>Metode kebutuhan keluarga</h3>${tbl(["Pos", "Nilai"], [
+    tr(["Biaya hidup keluarga per tahun (80% pengeluaran rutin)", t.biayaKel]),
+    tr(["Lama tanggungan", t.tahun + " tahun" + ((+p.anakL + +p.anakP) ? " (sampai bungsu 22 th)" : "")]),
+    tr(["Nilai kini biaya hidup (imbal hasil riil " + pc(t.rReal) + ")", t.pvHidup]), tr(["Sisa utang yang harus dilunasi", t.utang]), tr(["Biaya pengurusan jenazah", t.jenazah]),
+    tr(["Total kebutuhan", t.butuh], "sub"), tr(["Dikurangi dana darurat", -t.lik]), tr(["Dikurangi aset investasi", -t.inv]), tr(["Dikurangi takaful/asuransi yang ada", -t.ada]),
+    tr(["Kekurangan perlindungan", t.gap], "tot")])}
+  ${saran([
+    t.up ? `Tambah takaful jiwa berjangka (term) dengan santunan sekitar ${rs(t.up)} atas nama ${esc(p.nama || "pencari nafkah")}, kontribusi kira-kira ${rp(t.kontribusi)} per bulan pada usia ${p.usia} tahun.` : "Perlindungan jiwa sudah memadai dibanding tanggungan keluarga.",
+    "Pilih produk takaful dengan akad tabarru' (hibah ke dana peserta) dan wakalah bil ujrah, terdaftar di OJK. Takaful murni tanpa unsur investasi lebih murah dan lebih jelas.",
+    p.bpjs ? "BPJS Kesehatan sudah ada. Takaful kesehatan rawat inap bisa ditambah bila ingin kamar dan layanan di atas kelas standar." : `Daftarkan ${R.jiwa} jiwa ke BPJS Kesehatan lebih dulu (perkiraan ${rp(t.bpjsIuran)} per bulan), baru pertimbangkan takaful kesehatan tambahan.`,
+    "Cek apakah pembiayaan rumah/ruko sudah dilindungi takaful pembiayaan; jika ya, angka sisa utang di atas dapat dikurangi."
+  ])}<p class="note">Kontribusi adalah ilustrasi kasar berdasarkan usia; angka pasti mengikuti tabel perusahaan takaful.</p>${dalil("وَتَعَاوَنُوْا عَلَى الْبِرِّ وَالتَّقْوٰى", "“Tolong-menolonglah kamu dalam kebaikan dan takwa.” (QS Al-Ma'idah 2)")}` + nav(5);
+}
+
+function viewPensiun() {
+  const ps = R.pensiun, a = D.asumsi, p = D.profil;
+  return head(6) + `<div class="choice" style="margin-bottom:14px">${[["biaya", "Metode pengeluaran"], ["rr", "Metode replacement ratio"]].map(x => `<button type="button" class="${ps.metode === x[0] ? "on" : ""}" data-pmet="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <div class="kpis">${kpi("Dana pensiun dibutuhkan", rs(ps.dana), "pada usia " + a.usiaPensiun, "dark")}${kpi("Sudah tersedia (nanti)", rs(ps.sumber), "JHT + investasi berkembang")}${kpi("Kekurangan", rs(ps.gap), "", ps.gap ? "bad" : "good")}${kpi("Setoran bulanan", rs(ps.setoran), ps.n + " tahun, imbal " + a.returnInv + "%")}</div>
+  <div class="two"><div><h3>Kebutuhan</h3>${tbl(["Pos", "Nilai"], [
+    tr(["Masa menabung", ps.n + " tahun (usia " + p.usia + " → " + a.usiaPensiun + ")"]), tr(["Masa pensiun", ps.m + " tahun (sampai " + a.harapanHidup + ")"]),
+    ...(ps.metode === "rr" ? [tr(["Gaji pokok kini", +a.gajiPokok]), tr(["Gaji terakhir (naik " + a.kenaikanGaji + "%/th)", ps.gajiAkhir]), tr(["× " + a.rasioPensiun + "% replacement ratio", ps.butuhRR], "sub")]
+      : [tr([a.rasioPensiun + "% pengeluaran rutin hari ini", ps.biayaKini]), tr(["Nilai saat pensiun (inflasi " + a.inflasi + "%)", ps.butuhBiaya], "sub")]),
+    tr(["Kebutuhan per tahun saat pensiun", ps.butuhBulan * 12]), tr(["Dana yang harus ada di usia " + a.usiaPensiun, ps.dana], "tot")])}</div>
+  <div><h3>Sumber dana</h3>${tbl(["Pos", "Nilai"], [
+    tr(["Saldo JHT kini", +a.jht]), tr(["JHT di usia pensiun (" + a.retJht + "%/th)", ps.jhtFv]),
+    tr(["Aset investasi kini (+ kelebihan dana darurat)", ps.invKini]), tr(["Nilai saat pensiun (" + a.returnInv + "%/th)", ps.invFv]),
+    tr(["Total sumber", ps.sumber], "sub"), tr(["Kekurangan", ps.gap], "tot")])}
+  <p class="note">Perbandingan metode: pengeluaran ${rs(fvSafe(ps.biayaKini, a.inflasi / 100, ps.n))}/bln, replacement ratio ${rs(ps.butuhRR)}/bln saat pensiun.</p></div></div>
+  ${saran([
+    ps.gap ? `Mulai setor ${rp(ps.setoran)} per bulan ke instrumen pensiun syariah: DPLK syariah, reksa dana saham/campuran syariah, atau sukuk ritel yang diperpanjang.` : "Sumber dana yang ada diperkirakan cukup untuk masa pensiun.",
+    "Aset properti dihitung dengan imbal hasil yang sama; jika ruko akan tetap dipakai usaha, kekurangan sebenarnya lebih besar.",
+    "Lunasi seluruh pembiayaan sebelum usia pensiun agar kebutuhan bulanan tidak bertambah cicilan.",
+    "Siapkan juga biaya kesehatan masa tua dan rencana wakaf produktif sebagai amal jariyah."
+  ])}` + nav(6);
+}
+const fvSafe = (a, r, n) => fv(a, r, n);
+
+function viewWaris() {
+  const w = R.waris, p = D.profil;
+  const bar = w.f.rows.map((r, i) => `<div style="width:${r.frac * 100}%;background:${["#0b3d2f", "#145c47", "#c9a24a", "#a8452c", "#1f3f73", "#8a6a22", "#5d6a63"][i % 7]}" title="${esc(r.ahli)}">${r.frac > .07 ? esc(r.ahli.split(" (")[0]) : ""}</div>`).join("");
+  return head(7) + `<div class="kpis">${kpi("Networth akhir", rs(w.nw), "", "dark")}${kpi("Harta bersama pasangan", rs(w.gg), w.gg ? "50% sesuai KHI" : "tidak dipisahkan")}${kpi("Wasiat", rs(w.wasiat), pc(w.wasiatPct) + " dari tirkah")}${kpi("Harta dibagi waris", rs(w.warisan), "", "good")}</div>
+  <h3>Urutan penyelesaian harta</h3>${tbl(["Pos", "Nilai"], [tr(["Networth (aset − utang sudah dilunasi)", w.nw]), tr(["Harta bersama untuk pasangan", -w.gg]), tr(["Bagian pewaris", w.bagianPewaris], "sub"), tr(["Biaya pengurusan jenazah (tajhiz)", -w.jenazah]), tr(["Harta peninggalan (tirkah)", w.tirkah], "sub"), tr(["Wasiat: " + esc(D.wasiat.untuk || "-"), -w.wasiat]), tr(["Harta dibagi kepada ahli waris", w.warisan], "tot")])}
+  <h3>Pembagian faraid</h3><div class="bar">${bar}</div>
+  ${tbl(["Ahli waris", "Bagian", "Porsi", "Jumlah", "Per orang"], w.f.rows.map(r => tr([esc(r.ahli), r.ket, `<span style="float:right">${pc(r.frac, 2)}</span>`, r.nilai, r.per])))}
+  ${saran([
+    `Simulasi ini menganggap ${esc(p.nama || "pewaris")} wafat hari ini dengan ahli waris: ${w.f.rows.map(r => esc(r.ahli)).join(", ") || "-"}.`,
+    w.f.aul ? "Terjadi 'aul: jumlah bagian pasti melebihi harta sehingga semua bagian dikurangi secara proporsional." : "",
+    w.f.radd ? "Terjadi radd: sisa harta dikembalikan kepada ahli waris bagian pasti selain suami/istri." : "",
+    w.f.catatanSaudara ? "Tanpa anak dan ayah, saudara kandung dapat menjadi ahli waris. Data saudara belum dimasukkan; konsultasikan ke ahli faraid." : "",
+    "Tulis daftar aset, utang, dan ahli waris dalam satu dokumen keluarga, lalu simpan bersama surat wasiat.",
+    "Perhitungan mengikuti KHI dan fikih jumhur untuk ahli waris inti. Kasus khusus (anak angkat, beda agama, cucu pengganti) perlu fatwa atau penetapan Pengadilan Agama."
+  ])}${dalil("يُوْصِيْكُمُ اللّٰهُ فِيْٓ اَوْلَادِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ الْاُنْثَيَيْنِ", "“Allah mensyariatkan bagimu tentang (pembagian warisan untuk) anak-anakmu, bagian seorang anak laki-laki sama dengan bagian dua anak perempuan.” (QS An-Nisa' 11)")}` + nav(7);
+}
+
+function viewHibah() {
+  const h = R.hibah, w = R.waris;
+  return head(8) + `<div class="kpis">${kpi("Rencana hibah", rs(h.total), d2(D.hibah.length) + " penerima", "dark")}${kpi("Diberikan sekarang", rs(h.kini), "mengurangi networth")}${kpi("Wasiat", pc(w.wasiatMinta), w.wasiatMinta > 1 / 3 ? "dipotong jadi 33,3%" : "batas 1/3 terpenuhi", h.lebihSepertiga ? "bad" : "good")}${kpi("Nilai wasiat", rs(w.wasiat), esc(D.wasiat.untuk || ""))}</div>
+  <h3>Rencana hibah</h3>${D.hibah.length ? tbl(["Penerima", "Nilai", "Waktu"], D.hibah.map(x => tr([esc(x.penerima), +x.nilai, x.sekarang ? '<span class="tag s">sekarang</span>' : '<span class="tag g">direncanakan</span>']))) : '<p class="note">Belum ada rencana hibah.</p>'}
+  <h3>Hibah, wasiat, dan waris</h3>${tbl(["", "Hibah", "Wasiat", "Waris"], [
+    tr(["Kapan berlaku", "Semasa hidup, saat diserahkan", "Setelah wafat", "Setelah wafat"]), tr(["Penerima", "Siapa saja", "Bukan ahli waris (kecuali disetujui ahli waris)", "Ahli waris sesuai faraid"]),
+    tr(["Batas", "Tidak dibatasi, dianjurkan adil antar anak", "Paling banyak 1/3 tirkah", "Bagian tetap"]), tr(["Dokumen", "Akta hibah notaris/PPAT", "Surat wasiat, akta wasiat wakaf (AIW)", "Penetapan ahli waris"])])}
+  ${saran([
+    h.lebihSepertiga ? `Wasiat ${pc(w.wasiatMinta)} melebihi sepertiga. Kelebihannya hanya sah jika seluruh ahli waris menyetujui setelah pewaris wafat; dalam hitungan ini dipotong menjadi 33,3%.` : `Wasiat ${pc(w.wasiatMinta)} masih dalam batas sepertiga.`,
+    h.keAnak.length && h.keAnak.length < (+D.profil.anakL + +D.profil.anakP) ? "Hibah hanya ke sebagian anak. Agar adil, beri anak lain hibah yang setara atau minta kerelaan mereka secara tertulis (KHI pasal 211 memungkinkan hibah orang tua diperhitungkan sebagai warisan)." : "",
+    D.wasiat.persen ? "Wasiat wakaf bisa dicatat sejak sekarang melalui nazhir terdaftar BWI dan Akta Ikrar Wakaf di KUA, agar tidak menimbulkan sengketa." : "Pertimbangkan wasiat wakaf produktif sebagai amal jariyah, maksimal sepertiga harta.",
+    "Hibah kepada ahli waris yang diberikan semasa hidup sebaiknya dicatat dan diketahui semua anggota keluarga.",
+    "Hibah yang sudah diserahkan tidak boleh ditarik kembali, kecuali hibah orang tua kepada anak."
+  ])}` + nav(8);
+}
+const d2 = n => String(n);
+
+function viewTujuan() {
+  const T = R.tujuan, a = D.asumsi;
+  return head(9) + `<div class="kpis">${kpi("Jumlah tujuan", T.length, "", "dark")}${kpi("Biaya hari ini", rs(sum(T, x => x.biaya)))}${kpi("Nilai saat jatuh tempo", rs(sum(T, x => x.fv)))}${kpi("Total setoran", rs(sum(T, x => x.setoran)), "per bulan, imbal " + a.returnInv + "%")}</div>
+  ${T.length ? tbl(["Tujuan", "Biaya hari ini", "Tahun", "Inflasi", "FV (nilai nanti)", "Setoran / bulan"], T.map(x => tr([esc(x.nama), x.biaya, x.tahun + " th", x.inflasi + "%", x.fv, x.setoran]))) : '<p class="note">Belum ada tujuan. Tambahkan di langkah Isi data.</p>'}
+  ${saran([
+    "Tujuan jangka pendek (di bawah 3 tahun) lebih aman di tabungan atau reksa dana pasar uang syariah; tujuan jangka panjang bisa di reksa dana saham syariah atau sukuk.",
+    T.some(x => /haji/i.test(x.nama)) ? "Untuk haji reguler, buka tabungan haji di bank syariah sekarang agar mendapat nomor porsi; antrean bisa belasan tahun." : "",
+    T.some(x => /kuliah|sekolah|pendidikan/i.test(x.nama)) ? "Biaya pendidikan naik lebih cepat dari inflasi umum, karena itu inflasinya dibuat lebih tinggi." : "",
+    "Setoran tujuan didanai setelah zakat, cicilan, kebutuhan rutin, takaful, dana darurat, dan pensiun. Lihat langkah terakhir untuk tujuan yang belum terdanai penuh."
+  ])}` + nav(9);
+}
+
+function viewAkhir() {
+  const c = R.cek, nw = R.nw1, cf = R.cf1, z = R.zakat, t = R.takaful;
+  const parts = [["Hak Allah (ZIS)", cf.zis, "#c9a24a"], ["Hak orang lain (cicilan)", cf.cic, "#a8452c"], ["Kebutuhan kini + takaful", cf.rutin + cf.takaful, "#145c47"], ["Masa depan", cf.masaDepan, "#1f3f73"], ["Sisa", Math.max(0, cf.surplus), "#b9c6bd"]];
+  const tot = sum(parts, x => x[1]) || 1;
+  return head(10) + `<div class="kpis">${kpi("Networth akhir", rs(nw.nw), "awal " + rs(c.nw), "dark")}${kpi("Paparan riba", "0%", "awal " + pc(c.ribaShare), "good")}${kpi("Cicilan ÷ pendapatan", pc(cf.dsr), "awal " + pc(c.dsr), cf.dsr <= .3 ? "good" : "bad")}${kpi("Sisa kas / bulan", rs(cf.surplus), cf.kurang > 1 ? "kurang " + rs(cf.kurang) : "semua pos terdanai", cf.kurang > 1 ? "bad" : "good")}</div>
+  <h3>Ke mana pendapatan mengalir</h3><div class="bar">${parts.map(x => `<div style="width:${x[1] / tot * 100}%;background:${x[2]}">${x[1] / tot > .09 ? pc(x[1] / tot, 0) : ""}</div>`).join("")}</div>
+  <div class="legend">${parts.map(x => `<span><i style="background:${x[2]}"></i>${x[0]} ${rs(x[1])}</span>`).join("")}</div>
+  <div class="two"><div><h3>Networth: awal vs akhir</h3>${tbl(["Pos", "Sebelum", "Sesudah"], [
+    tr(["Aset likuid", c.lik, nw.lik]), tr(["Aset investasi", c.inv, nw.inv]), tr(["Aset dipakai sendiri", c.guna, nw.guna]), tr(["Total aset", c.ta, nw.ta], "sub"),
+    tr(["Utang jangka pendek", c.stl, nw.stl]), tr(["Utang jangka panjang", c.ltl, nw.ltl]), tr(["Total utang", c.tl, nw.tl], "sub"),
+    tr(["  ↳ di antaranya ribawi", c.ribaUtang, 0]), tr(["Networth", c.nw, nw.nw], "tot")])}
+  <p class="note">Networth turun karena bunga disalurkan (${rs(R.riba.purge)}), zakat maal ditunaikan (${rs(z.maal)})${nw.hibahKini ? ", dan hibah diserahkan (" + rs(nw.hibahKini) + ")" : ""}. Harta yang tersisa kini bersih.</p></div>
+  <div><h3>Cashflow: awal vs akhir</h3>${tbl(["Pos", "Sebelum", "Sesudah"], [
+    tr(["Pendapatan", c.inc, cf.inc]), tr(["Zakat, infak, sedekah", -c.sosial, -cf.zis]), tr(["Cicilan", -c.cic, -cf.cic]), tr(["Kebutuhan rutin", -c.rutin, -cf.rutin]), tr(["Takaful / BPJS", 0, -cf.takaful]),
+    tr(["Tersedia untuk masa depan", c.cf, cf.sebelumMasaDepan], "sub"),
+    ...cf.alok.map(x => tr([esc(x.k) + (x.pct < .999 ? ` <span class="tag r">${pc(x.pct, 0)} terdanai</span>` : ""), 0, -x.dapat])),
+    tr(["Sisa", c.cf, cf.surplus], "tot")])}</div></div>
+  <h3>Rasio sesudah perbaikan</h3>${tbl(["Rasio", "Sebelum", "Sesudah", "Batas"], [
+    tr(["Likuiditas (bulan)", c.rLik.toFixed(1), cf.rLik.toFixed(1), "≥ " + R.darurat.mult]), tr(["Cicilan ÷ pendapatan", pc(c.dsr), pc(cf.dsr), "≤ 30%"]),
+    tr(["Tabungan & investasi ÷ pendapatan", pc(c.sav), pc(cf.sav), "≥ 10%"]), tr(["Utang ÷ aset", pc(c.der), pc(nw.ta ? nw.tl / nw.ta : 0), "≤ 50%"]), tr(["Paparan riba", pc(c.ribaShare), "0%", "0%"])])}
+  ${saran([
+    cf.kurang > 1 ? `Masih kurang ${rp(cf.kurang)} per bulan. Pos didanai menurut prioritas, sehingga tujuan paling akhir yang terpotong. Pilihan: perpanjang jangka waktu tujuan, kurangi target, atau tambah penghasilan halal.` : `Seluruh pos terdanai dan masih tersisa ${rp(cf.surplus)} per bulan untuk sedekah tambahan atau mempercepat pelunasan pembiayaan.`,
+    cf.dsr > .3 ? "Cicilan masih di atas 30% pendapatan. Prioritaskan pelunasan dipercepat pada pembiayaan dengan margin tertinggi." : "",
+    "Lakukan check-up ulang setiap tahun, atau setiap ada perubahan besar: menikah, anak lahir, pindah kerja, atau menerima warisan."
+  ], "KESIMPULAN")}
+  <div class="big-cta"><div><b>Bookplan Harta Berkah siap dicetak</b><span>${STEPS.length - 1} bab, dari check-up awal sampai rencana akhir, dalam satu PDF.</span></div><button class="btn gold" type="button" data-pdf>Unduh bookplan PDF</button></div>` + nav(10);
+}
+
+const VIEWS = [viewData, viewCek, viewRiba, viewDarurat, viewZakat, viewTakaful, viewPensiun, viewWaris, viewHibah, viewTujuan, viewAkhir];
+function render(scroll) {
+  R = hitung(D);
+  const open = $$("#panel details.fs").map(x => x.open);
+  $("#panel").innerHTML = VIEWS[cur]();
+  if (cur === 0 && open.length) $$("#panel details.fs").forEach((x, i) => { if (open[i] != null) x.open = open[i]; });
+  renderSide();
+  if (scroll) { const top = $(".app").getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top, behavior: "smooth"}); }
+}
+function go(i) { cur = Math.max(0, Math.min(STEPS.length - 1, i)); render(true); try { history.replaceState(null, "", "#" + STEPS[cur].k); } catch (e) {} }
+
+/* ---------- event ---------- */
+function setPath(path, v) { const ks = path.split("."); let o = D; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = v; }
+function readVal(el) {
+  const t = el.dataset.t;
+  if (t === "rp") return +(el.value.replace(/[^\d]/g, "")) || 0;
+  if (t === "n") return el.value === "" ? 0 : +el.value;
+  if (t === "c") return el.checked;
+  if (t === "b") return el.value === "1";
+  return el.value;
+}
+let tm = null;
+function liveUpdate() {
+  clearTimeout(tm);
+  tm = setTimeout(() => {
+    R = hitung(D); save(); renderSide();
+    const k = $$("#panel .kpis .kpi b"); const c = R.cek;
+    if (k.length >= 4) { k[0].textContent = rs(c.inc); k[1].textContent = rs(c.exp + c.cic); k[2].textContent = rs(c.ta); k[3].textContent = rs(c.tl); }
+  }, 250);
+}
+document.addEventListener("input", e => {
+  const el = e.target.closest("[data-k]"); if (!el) return;
+  setPath(el.dataset.k, readVal(el)); liveUpdate();
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest("[data-k]"); if (!el) return;
+  setPath(el.dataset.k, readVal(el));
+  if (el.dataset.t === "rp") el.value = nf(readVal(el));
+  save();
+  if (el.dataset.t === "s" || el.dataset.t === "b" || el.dataset.t === "c") render(false); else liveUpdate();
+});
+const BARU = {
+  pendapatan: () => ({nama: "", nilai: 0, riba: false}), pengeluaran: () => ({nama: "", nilai: 0, jenis: "rutin"}),
+  aset: () => ({nama: "", kelompok: "likuid", nilai: 0, riba: false, zakat: true}), utang: () => ({nama: "", jenis: "panjang", pokok: 0, cicilan: 0, bulan: 12, riba: false, margin: 10, aksi: "auto"}),
+  hibah: () => ({penerima: "", nilai: 0, sekarang: false}), tujuan: () => ({nama: "", biaya: 0, tahun: 5, inflasi: 5})
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go != null) return go(+b.dataset.go);
+  if (b.dataset.add) { D[b.dataset.add].push(BARU[b.dataset.add]()); save(); render(false); return; }
+  if (b.dataset.del) { D[b.dataset.del].splice(+b.dataset.i, 1); save(); render(false); return; }
+  if (b.dataset.aksi != null) { D.utang[+b.dataset.aksi].aksi = b.dataset.v; save(); render(false); return; }
+  if (b.dataset.pmet) { D.asumsi.metodePensiun = b.dataset.pmet; save(); render(false); return; }
+  if (b.hasAttribute("data-contoh")) { D = clone(CONTOH); save(); render(false); toast("Contoh Keluarga Iskandar dimuat."); return; }
+  if (b.hasAttribute("data-kosong")) { D = clone(KOSONG); save(); render(false); toast("Formulir dikosongkan."); return; }
+  if (b.hasAttribute("data-pdf")) return bookplan();
+});
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("in"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("in"), 2600); }
+
+/* ---------- bookplan PDF ---------- */
+function bookplan() {
+  if (!window.jspdf) { toast("Pustaka PDF belum termuat."); return; }
+  R = hitung(D);
+  const {jsPDF} = window.jspdf, doc = new jsPDF({unit: "mm", format: "a4"});
+  const W = 210, M = 18, CW = W - 2 * M, EM = [11, 61, 47], GO = [201, 162, 74], TX = [29, 42, 36], MU = [93, 106, 99];
+  const p = D.profil, c = R.cek, nm = p.nama || "Keluarga";
+  const P = s => String(s).replace(/−/g, "-").replace(/[→↳]/g, ">").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/×/g, "x").replace(/÷/g, "/").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+  const R$ = n => P(rp(n));
+  let y = 0;
+  const newPage = () => { doc.addPage(); y = 24; };
+  const need = h => { if (y + h > 280) newPage(); };
+  const h1 = (no, t, sub) => {
+    newPage();
+    doc.setFillColor(...EM); doc.rect(0, 0, W, 46, "F"); doc.setFillColor(...GO); doc.rect(0, 46, W, 1.2, "F");
+    doc.setTextColor(...GO); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text(P(no), M, 18);
+    doc.setTextColor(255, 255, 255); doc.setFont("times", "bold"); doc.setFontSize(24); doc.text(P(t), M, 30);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(220, 228, 222); doc.text(doc.splitTextToSize(P(sub), CW), M, 38);
+    y = 58;
+  };
+  const h3 = t => { need(30); doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...EM); doc.text(P(t).toUpperCase(), M, y); doc.setDrawColor(...GO); doc.setLineWidth(.4); doc.line(M, y + 1.8, M + CW, y + 1.8); y += 7; };
+  const para = (t, sz, col) => { doc.setFont("helvetica", "normal"); doc.setFontSize(sz || 9.5); doc.setTextColor(...(col || TX)); const ls = doc.splitTextToSize(P(t), CW); ls.forEach(l => { need(5); doc.text(l, M, y); y += (sz || 9.5) * .45; }); y += 2; };
+  const kpis = arr => { need(20); const w = (CW - (arr.length - 1) * 3) / arr.length; arr.forEach((k, i) => { const x = M + i * (w + 3); doc.setFillColor(i === 0 ? 11 : 250, i === 0 ? 61 : 244, i === 0 ? 47 : 228); doc.setDrawColor(227, 214, 180); doc.rect(x, y, w, 17, i === 0 ? "F" : "FD"); doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(...(i === 0 ? GO : MU)); doc.text(P(k[0]).toUpperCase(), x + 3, y + 5); doc.setFont("times", "bold"); doc.setFontSize(13); doc.setTextColor(...(i === 0 ? [255, 255, 255] : EM)); doc.text(P(k[1]), x + 3, y + 12.5); }); y += 22; };
+  const table = (cols, rows, widths, opt) => {
+    opt = opt || {}; const ws = widths || cols.map(() => CW / cols.length);
+    const drawHead = () => { doc.setFillColor(...EM); doc.rect(M, y, CW, 7, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(...GO); let x = M; cols.forEach((h, i) => { const r = i > 0 && (opt.right || []).includes(i); doc.text(P(h).toUpperCase(), r ? x + ws[i] - 2 : x + 2, y + 4.8, {align: r ? "right" : "left"}); x += ws[i]; }); y += 7; };
+    need(16); drawHead();
+    rows.forEach(row => {
+      const cells = row.c || row, sty = row.s || "";
+      doc.setFont("helvetica", sty ? "bold" : "normal"); doc.setFontSize(8.3);
+      const lines = cells.map((v, i) => doc.splitTextToSize(P(typeof v === "number" ? rp(v) : v), ws[i] - 4));
+      const h = Math.max(6.2, Math.max(...lines.map(l => l.length)) * 3.7 + 2.5);
+      if (y + h > 282) { newPage(); drawHead(); doc.setFont("helvetica", sty ? "bold" : "normal"); doc.setFontSize(8.3); }
+      if (sty === "tot") { doc.setFillColor(...EM); doc.rect(M, y, CW, h, "F"); doc.setTextColor(255, 255, 255); }
+      else if (sty === "sub") { doc.setFillColor(246, 238, 219); doc.rect(M, y, CW, h, "F"); doc.setTextColor(...EM); }
+      else doc.setTextColor(...TX);
+      let x = M; lines.forEach((l, i) => { const r = typeof cells[i] === "number" || (opt.right || []).includes(i); doc.text(l, r ? x + ws[i] - 2 : x + 2, y + 4.3, {align: r ? "right" : "left"}); x += ws[i]; });
+      doc.setDrawColor(239, 230, 207); doc.setLineWidth(.2); doc.line(M, y + h, M + CW, y + h); y += h;
+    });
+    y += 5;
+  };
+  const rek = items => { const its = items.filter(Boolean).map(P); if (!its.length) return; need(14); doc.setFont("helvetica", "normal"); doc.setFontSize(9); const blocks = its.map(t => doc.splitTextToSize(t, CW - 12)); const h = sum(blocks, b => b.length * 4.1 + 1.5) + 10; if (y + h > 282) newPage(); doc.setFillColor(251, 245, 230); doc.rect(M, y, CW, h, "F"); doc.setFillColor(...GO); doc.rect(M, y, 1.2, h, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(138, 106, 34); doc.text("REKOMENDASI", M + 5, y + 6); let yy = y + 11; doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...TX); blocks.forEach(b => { doc.setFillColor(...GO); doc.rect(M + 5, yy - 2.3, 1.6, 1.6, "F"); b.forEach(l => { doc.text(l, M + 9, yy); yy += 4.1; }); yy += 1.5; }); y += h + 5; };
+  const tglStr = new Date().toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric"});
+
+  // sampul
+  doc.setFillColor(6, 26, 20); doc.rect(0, 0, W, 297, "F");
+  doc.setDrawColor(...GO); doc.setLineWidth(.6); doc.rect(10, 10, W - 20, 277); doc.setLineWidth(.2); doc.rect(13, 13, W - 26, 271);
+  for (let i = 0; i < 9; i++) { const cx = W / 2, cy = 92, r = 26; doc.setDrawColor(201, 162, 74); doc.setLineWidth(.25); doc.circle(cx + Math.cos(i * Math.PI / 4.5) * 8, cy + Math.sin(i * Math.PI / 4.5) * 8, r - 8, "S"); }
+  doc.setTextColor(...GO); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text("MBSHUB  ·  KLINIK ISLAMIC WEALTH MANAGEMENT", W / 2, 40, {align: "center"});
+  doc.setTextColor(255, 255, 255); doc.setFont("times", "bold"); doc.setFontSize(34); doc.text("Bookplan", W / 2, 150, {align: "center"}); doc.text("Harta Berkah", W / 2, 164, {align: "center"});
+  doc.setFont("times", "italic"); doc.setFontSize(15); doc.setTextColor(230, 207, 148); doc.text(P("Rencana keuangan keluarga " + nm), W / 2, 178, {align: "center"});
+  doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(185, 198, 189);
+  doc.text(P(`${p.usia} tahun  ·  ${R.jiwa} jiwa  ·  ${tglStr}`), W / 2, 188, {align: "center"});
+  const ky = 214, kw = 52; [["Networth awal", rs(c.nw)], ["Networth akhir", rs(R.nw1.nw)], ["Sisa kas / bulan", rs(R.cf1.surplus)]].forEach((k, i) => { const x = W / 2 - 1.5 * kw - 4 + i * (kw + 4); doc.setDrawColor(...GO); doc.rect(x, ky, kw, 20); doc.setFontSize(7); doc.setTextColor(...GO); doc.text(P(k[0]).toUpperCase(), x + kw / 2, ky + 7, {align: "center"}); doc.setFont("times", "bold"); doc.setFontSize(14); doc.setTextColor(255, 255, 255); doc.text(P(k[1]), x + kw / 2, ky + 15, {align: "center"}); doc.setFont("helvetica", "normal"); });
+  doc.setFontSize(8); doc.setTextColor(147, 160, 151); doc.text("Learn Islamic Fintech with Tazkia  ·  Prodi Manajemen Bisnis Syariah Universitas Tazkia", W / 2, 268, {align: "center"});
+
+  // dasar hukum
+  const dasar = t => { doc.setFont("times", "italic"); doc.setFontSize(10); const ls = doc.splitTextToSize(P(t), CW - 10); const h = ls.length * 4.4 + 5; need(h + 3); doc.setFont("times", "italic"); doc.setFontSize(10); doc.setDrawColor(...GO); doc.setLineWidth(.3); doc.setLineDashPattern([1, 1], 0); doc.rect(M, y, CW, h); doc.setLineDashPattern([], 0); doc.setTextColor(...EM); ls.forEach((l, i) => doc.text(l, M + 5, y + 5.5 + i * 4.4)); y += h + 5; };
+  const resiko = {konservatif: "Konservatif", moderat: "Moderat", agresif: "Agresif"}[p.risiko] || "Moderat";
+  const instr = {konservatif: "deposito mudharabah, sukuk ritel, dan reksa dana pasar uang syariah", moderat: "sukuk ritel, reksa dana campuran syariah, dan sebagian saham syariah ISSI", agresif: "saham syariah ISSI/JII dan reksa dana saham syariah, dengan sebagian sukuk sebagai penyeimbang"}[p.risiko || "moderat"];
+  const A = D.asumsi;
+
+  // kata pengantar + daftar isi
+  newPage();
+  doc.setFont("times", "bold"); doc.setFontSize(22); doc.setTextColor(...EM); doc.text("Kata Pengantar", M, y); y += 9;
+  para(`Alhamdulillah, bookplan ini disusun untuk ${nm} sebagai peta jalan mengelola harta sesuai tuntunan syariah. Urutannya mengikuti kaidah Islamic Wealth Management: memeriksa kondisi awal, membersihkan harta dari riba, menyiapkan dana darurat, menunaikan zakat, melindungi keluarga dengan takaful, menyiapkan pensiun, mengatur waris, hibah, dan wasiat, lalu menghitung tujuan keuangan. Setiap rekomendasi disertai dasar hukumnya, baik ayat Al-Qur'an, hadis, fatwa DSN-MUI, maupun Kompilasi Hukum Islam.`, 10);
+  para(`Data diisi pada ${tglStr} dan seluruh angka dihitung dengan asumsi yang tercantum di Lampiran. Semoga Allah menjadikan harta keluarga ini berkah, cukup, dan menjadi jalan kebaikan dunia dan akhirat.`, 10);
+  y += 2; para(p.perencana ? "Penyusun: " + p.perencana : "Klinik IWM MbsHub", 9.5, MU);
+  h3("Daftar isi");
+  table(["Bagian", "Judul"], [["", "Kata Pengantar"], ["A", "Informasi Awal Klien"], ["B.1", "Aset dan Utang sesuai Syariah (purifikasi riba)"], ["B.2", "Cashflow sesuai Syariah dan ZIS bulanan/tahunan"], ["B.3", "Dana Darurat"], ["B.4", "Takaful Kesehatan dan Jiwa"], ["B.5", "Tujuan Keuangan dan Pensiun"], ["B.6", "Waris, Hibah, dan Wasiat"], ["C", "Keuangan Setelah Financial Planning"], ["D", "Action Plan"], ["E", "Lampiran: asumsi dan informasi produk"]], [20, CW - 20]);
+
+  // A. informasi awal
+  h1("BAGIAN A", "Informasi Awal Klien", "Profil, profil risiko, networth, cashflow, dana darurat, perlindungan, kondisi umum, dan tujuan keuangan sebelum perencanaan.");
+  h3("1-2. Profil singkat dan profil risiko");
+  table(["Data", "Keterangan"], [["Nama", nm], ["Usia", p.usia + " tahun"], ["Status", (p.status === "menikah" ? "Menikah" : p.status === "cerai" ? "Cerai / janda / duda" : "Lajang") + (+p.anakL + +p.anakP ? `, ${+p.anakL + +p.anakP} anak (bungsu ${p.usiaBungsu} th)` : "")], ["Jumlah jiwa", R.jiwa + " orang"], ["Pekerjaan", p.kerja === "wirausaha" ? "Wirausaha / pekerja lepas" : "Karyawan / ASN"], ["Profil risiko", resiko], ["Dana darurat", c.rLik >= R.darurat.mult ? "Sudah terbentuk" : "Belum memadai"], ["Asuransi/takaful", (+A.takafulAda ? "Santunan jiwa " + rs(+A.takafulAda) : "Belum ada takaful jiwa") + (p.bpjs ? "; BPJS Kesehatan ada" : "; belum BPJS")]], [45, CW - 45]);
+  h3("3. Daftar aset dan networth");
+  para(`Kekayaan bersih ${nm} sebesar ${rs(c.nw)}. Aset dipakai sendiri ${pc(c.ta ? c.guna / c.ta : 0, 0)} dari total aset, aset investasi ${pc(c.ta ? c.inv / c.ta : 0, 0)}, dan aset likuid ${pc(c.ta ? c.lik / c.ta : 0, 0)}. Utang setara ${pc(c.der, 0)} dari aset${c.ribaShare ? `, dan masih ada ${rs(c.ribaAset)} aset serta ${rs(c.ribaUtang)} utang ribawi yang perlu dibersihkan` : ""}.`);
+  table(["Pos", "Nilai"], [
+    {c: ["Aset likuid", c.lik], s: "sub"}, ...D.aset.filter(x => x.kelompok === "likuid").map(x => [x.nama + (x.riba ? " [riba]" : ""), x.nilai]),
+    {c: ["Aset investasi", c.inv], s: "sub"}, ...D.aset.filter(x => x.kelompok === "investasi").map(x => [x.nama + (x.riba ? " [riba]" : ""), x.nilai]),
+    {c: ["Aset dipakai sendiri", c.guna], s: "sub"}, ...D.aset.filter(x => x.kelompok === "guna").map(x => [x.nama, x.nilai]),
+    {c: ["Total aset", c.ta], s: "tot"}, {c: ["Utang", c.tl], s: "sub"}, ...D.utang.map(x => [x.nama + (x.riba ? " [riba]" : ""), x.pokok]), {c: ["Networth", c.nw], s: "tot"}], [CW - 50, 50]);
+  h3("4. Cashflow bulanan dan tahunan");
+  table(["Pos", "Bulanan", "Tahunan"], [{c: ["Pendapatan", c.inc, c.inc * 12], s: "sub"}, ...D.pendapatan.map(x => [x.nama + (x.riba ? " [riba]" : ""), x.nilai, x.nilai * 12]), {c: ["Pengeluaran", c.exp, c.exp * 12], s: "sub"}, ...D.pengeluaran.map(x => [x.nama, x.nilai, x.nilai * 12]), {c: ["Cicilan", c.cic, c.cic * 12], s: "sub"}, ...D.utang.map(x => [x.nama, x.cicilan, x.cicilan * 12]), {c: ["Arus kas bersih", c.cf, c.cf * 12], s: "tot"}], [CW - 84, 42, 42]);
+  h3("5-7. Dana darurat, perlindungan, dan kondisi umum");
+  table(["Rasio", "Nilai", "Batas"], [["Likuiditas (bulan)", c.rLik.toFixed(1), ">= " + R.darurat.mult], ["Cicilan / pendapatan", pc(c.dsr), "<= 30%"], ["Tabungan / pendapatan", pc(c.sav), ">= 10%"], ["Utang / aset", pc(c.der), "<= 50%"], ["Paparan riba", pc(c.ribaShare), "0%"]], [CW - 70, 35, 35], {right: [1, 2]});
+  para(`Pembagian pendapatan saat ini: sosial/ZIS ${pc(c.inc ? c.sosial / c.inc : 0, 0)}, cicilan ${pc(c.dsr, 0)}, konsumsi ${pc(c.inc ? c.rutin / c.inc : 0, 0)}, dan sisa untuk masa depan ${pc(c.sav, 0)}. Hadis riwayat Muslim tentang petani yang membagi hasil kebunnya menjadi sepertiga untuk sedekah, sepertiga untuk keluarga, dan sepertiga untuk ditanam kembali menjadi patokan keseimbangan ini.`);
+  h3("8. Daftar tujuan keuangan sesuai tuntunan syariah");
+  table(["Prioritas", "Tujuan", "Biaya kini", "Tahun lagi"], [["Wajib", "Zakat, nafkah keluarga, pelunasan utang", "rutin", "rutin"], ["Wajib", "Dana darurat dan perlindungan keluarga", rs(R.darurat.target), "1"], ["Wajib", "Pensiun mandiri tanpa meminta-minta", rs(R.pensiun.dana), String(R.pensiun.n)], ...R.tujuan.map((x, i) => [String(i + 1), x.nama, x.biaya, String(x.tahun)])], [22, CW - 92, 40, 30], {right: [3]});
+
+  // B.1 aset & utang
+  const rb = R.riba, z = R.zakat;
+  h1("BAGIAN B.1", "Aset dan Utang sesuai Syariah", "Menentukan kehalalan instrumen, menghitung riba yang sudah diterima, menyalurkannya, lalu memindahkan aset dan utang ke akad syariah.");
+  kpis([["Aset ribawi", rs(c.ribaAset)], ["Utang ribawi", rs(c.ribaUtang)], ["Dana disalurkan", rs(rb.purge)], ["Riba sesudah", "0%"]]);
+  h3("Langkah 1. Kehalalan instrumen");
+  table(["Instrumen", "Nilai", "Status", "Tindakan"], [...D.aset.filter(x => x.kelompok !== "guna").map(x => [x.nama, x.nilai, x.riba ? "Tidak syariah" : "Syariah / halal", x.riba ? "Dicairkan" : "Dipertahankan"]), ...D.utang.map((x, i) => { const o = rb.debts.find(q => q.i === i); return [x.nama, x.pokok, x.riba ? "Ribawi" : "Syariah", x.riba ? (o && o.aksi === "lunasi" ? "Dilunasi" : "Take-over") : "Dilanjutkan"]; })], [62, 38, 34, 40], {right: [1]});
+  h3("Langkah 2-3. Purifikasi dan penyaluran");
+  para(`Bunga dan pendapatan non-halal yang sudah diterima sebesar ${rs(rb.purge)} tidak boleh dikonsumsi, begitu pula bunga berjalan ${rs(c.incRiba)} per bulan yang kini dihentikan. Dana ini disalurkan untuk maslahat umum dan fakir miskin, selain untuk masjid, dengan niat membersihkan harta, bukan bersedekah.`);
+  dasar("\"Allah memusnahkan riba dan menyuburkan sedekah.\" (QS Al-Baqarah 276). \"Sesungguhnya Allah itu thayyib dan tidak menerima kecuali yang thayyib.\" (HR Muslim 1015). Fatwa MUI No. 1 Tahun 2004 tentang Bunga (Interest/Fa'idah).");
+  h3("Langkah 4-5. Posisi harta dan instrumen baru");
+  if (rb.debts.length) table(["Utang ribawi", "Sisa pokok", "Cicilan lama", "Tindakan", "Cicilan baru"], rb.debts.map(o => [o.nama, o.pokok, o.cicLama, o.aksi === "lunasi" ? "Dilunasi" : "Take-over syariah " + A.marginTO + "%", o.cicBaru]), [52, 30, 28, 34, 30], {right: [1, 2, 4]});
+  table(["Aset sesudah purifikasi", "Nilai"], rb.aset1.filter(x => x.kelompok !== "guna").map(x => [x.nama, x.nilai]), [CW - 50, 50]);
+  rek([c.ribaAset ? `Cairkan aset ribawi; ${rs(rb.pakaiRiba)} untuk melunasi utang ribawi dan ${rs(rb.sisaRiba)} ditempatkan di deposito mudharabah bank syariah, sesuai profil risiko ${resiko.toLowerCase()}.` : "", rb.debts.some(o => o.aksi === "takeover") ? "Ajukan pengalihan utang (take-over) ke bank syariah dengan akad MMQ atau murabahah dan minta simulasi tertulis." : "", rb.debts.some(o => o.aksi === "lunasi") ? "Untuk utang yang dilunasi, minta surat lunas dan tutup fasilitasnya." : "", `Untuk investasi berikutnya, gunakan ${instr}.`]);
+  dasar("Fatwa DSN-MUI No. 03/DSN-MUI/IV/2000 tentang Deposito; No. 31/DSN-MUI/VI/2002 tentang Pengalihan Utang; No. 73/DSN-MUI/XI/2008 tentang Musyarakah Mutanaqisah; No. 04/DSN-MUI/IV/2000 tentang Murabahah.");
+
+  // B.2 cashflow & ZIS
+  h1("BAGIAN B.2", "Cashflow sesuai Syariah dan ZIS", "Pendapatan halal dihitung ulang, lalu zakat penghasilan, zakat maal, zakat fitrah, serta infak dan sedekah dikeluarkan lebih dulu.");
+  kpis([["Nisab (85 g emas)", rs(z.nisab)], ["Zakat penghasilan/bln", rs(z.profesi)], ["Zakat maal/th", rs(z.maal)], ["Zakat fitrah/th", rs(z.fitrah)]]);
+  h3("Zakat penghasilan"); table(["Pos", "Bulanan", "Tahunan"], [["Penghasilan halal", z.incBase, z.incBase * 12], ["Nisab", z.nisabBulan, z.nisab], {c: ["Zakat 2,5%", z.profesi, z.profesi * 12], s: "tot"}], [CW - 84, 42, 42]);
+  h3("Zakat maal"); table(["Pos", "Nilai"], [...rb.aset1.filter(x => x.zakat && x.kelompok !== "guna").map(x => [x.nama, x.nilai]), ["Utang jatuh tempo", -z.stl], {c: ["Harta kena zakat", z.base], s: "sub"}, {c: ["Zakat 2,5% per haul", z.maal], s: "tot"}], [CW - 50, 50]);
+  h3("ZIS bulanan dan tahunan"); table(["Pos", "Bulanan", "Tahunan"], [["Zakat penghasilan", z.profesi, z.profesi * 12], ["Zakat maal", z.maal / 12, z.maal], ["Zakat fitrah (" + R.jiwa + " jiwa)", z.fitrah / 12, z.fitrah], ["Infak dan sedekah", z.sosial, z.sosial * 12], {c: ["Jumlah ZIS", z.bulanan + z.sosial, (z.bulanan + z.sosial) * 12], s: "tot"}], [CW - 84, 42, 42]);
+  h3("Cashflow halal"); table(["Pos", "Sebelum", "Sesudah"], [["Pendapatan", c.inc, rb.inc1], ["Cicilan", c.cic, rb.cic1], {c: ["Selisih bersih per bulan", 0, rb.dIncome - rb.dCic], s: "tot"}], [CW - 90, 45, 45]);
+  rek([z.maal ? `Tunaikan zakat maal ${rs(z.maal)} sekarang.` : "", z.profesi ? `Potong zakat penghasilan ${rs(z.profesi)} setiap gajian sebelum dipakai untuk kebutuhan lain.` : "", "Salurkan melalui BAZNAS atau LAZ resmi dan simpan bukti setor sebagai pengurang penghasilan kena pajak."]);
+  dasar("\"Ambillah zakat dari harta mereka, guna membersihkan dan menyucikan mereka.\" (QS At-Taubah 103). Fatwa MUI No. 3 Tahun 2003 tentang Zakat Penghasilan; UU No. 23 Tahun 2011 tentang Pengelolaan Zakat.");
+
+  // B.3 dana darurat
+  const ef = R.darurat;
+  h1("BAGIAN B.3", "Dana Darurat", STEPS[3].s);
+  kpis([["Target", rs(ef.target)], ["Tersedia", rs(ef.tersedia)], [ef.gap ? "Kekurangan" : "Kelebihan", rs(ef.gap || ef.lebih)], ["Setoran/bulan", rs(ef.setoran)]]);
+  table(["Pos", "Nilai"], [["Pengeluaran bulanan", c.exp], ["Cicilan sesudah purifikasi", rb.cic1], {c: ["Basis bulanan", ef.basis], s: "sub"}, ["Pengali", ef.mult + " bulan"], {c: ["Target dana darurat", ef.target], s: "tot"}, ["Aset likuid", ef.lik], ["Cadangan zakat maal", -z.maal], {c: ["Tersedia", ef.tersedia], s: "tot"}], [CW - 50, 50], {right: [1]});
+  para(ef.gap ? `Ada dua pilihan. Pertama, mencicil ${rs(ef.setoran)} per bulan selama ${ef.bulan} bulan; investasi syariah tetap utuh, tetapi tujuan lain baru berjalan penuh setelahnya. Kedua, mencairkan sebagian investasi sebesar ${rs(ef.gap)} sehingga dana darurat langsung penuh. Bookplan ini memakai pilihan pertama.` : `Dana darurat sudah terpenuhi. Kelebihan ${rs(ef.lebih)} dialihkan ke investasi syariah jangka panjang.`);
+  rek(["Simpan di tabungan wadiah atau mudharabah, reksa dana pasar uang syariah, atau sebagian emas; pisahkan dari rekening belanja."]);
+  dasar("\"Rasulullah menyimpan makanan untuk kebutuhan keluarga selama setahun.\" (HR Bukhari 2904, Muslim 1757). \"Tidak ada seorang pun yang dapat mengetahui dengan pasti apa yang akan dikerjakannya besok.\" (QS Luqman 34). Fatwa DSN-MUI No. 02/DSN-MUI/IV/2000 tentang Tabungan.");
+
+  // B.4 takaful
+  const t = R.takaful;
+  h1("BAGIAN B.4", "Takaful Kesehatan dan Jiwa", STEPS[5].s);
+  kpis([["Kebutuhan", rs(t.butuh)], ["Sudah tertutup", rs(t.lik + t.inv + t.ada)], ["Tambahan santunan", rs(t.up)], ["Kontribusi/bln", rs(t.kontribusi)]]);
+  table(["Pos", "Nilai"], [["Biaya hidup keluarga per tahun", t.biayaKel], ["Lama tanggungan", t.tahun + " tahun"], ["Nilai kini biaya hidup", t.pvHidup], ["Sisa utang", t.utang], ["Biaya jenazah", t.jenazah], {c: ["Total kebutuhan", t.butuh], s: "sub"}, ["Dana darurat", -t.lik], ["Aset investasi", -t.inv], ["Takaful yang ada", -t.ada], {c: ["Kekurangan perlindungan", t.gap], s: "tot"}], [CW - 50, 50], {right: [1]});
+  rek([t.up ? `Tambah takaful jiwa berjangka dengan santunan ${rs(t.up)}, kontribusi kira-kira ${rs(t.kontribusi)} per bulan (ilustrasi, angka pasti mengikuti tabel perusahaan).` : "Perlindungan jiwa memadai.", p.bpjs ? "BPJS Kesehatan sudah ada; takaful kesehatan rawat inap bersifat tambahan." : `Daftarkan ${R.jiwa} jiwa ke BPJS Kesehatan lebih dulu.`, "Pilih perusahaan asuransi syariah berizin OJK dengan akad tabarru' dan wakalah bil ujrah."]);
+  dasar("\"Tolong-menolonglah kamu dalam kebaikan dan takwa.\" (QS Al-Ma'idah 2). Fatwa DSN-MUI No. 21/DSN-MUI/X/2001 tentang Pedoman Umum Asuransi Syariah; No. 52/DSN-MUI/III/2006 tentang Wakalah bil Ujrah pada Asuransi Syariah.");
+
+  // B.5 tujuan & pensiun
+  const ps = R.pensiun, cf = R.cf1;
+  h1("BAGIAN B.5", "Tujuan Keuangan dan Pensiun", "Tujuan diurutkan dengan kaidah muwazanah, dihitung nilai masa depannya, lalu diuji kecukupannya terhadap surplus bulanan.");
+  h3("Pensiun");
+  kpis([["Dana dibutuhkan", rs(ps.dana)], ["Sumber nanti", rs(ps.sumber)], ["Kekurangan", rs(ps.gap)], ["Setoran/bulan", rs(ps.setoran)]]);
+  table(["Pos", "Nilai"], [["Metode", ps.metode === "rr" ? "Replacement ratio gaji" : "Pengeluaran"], ["Masa menabung", ps.n + " tahun"], ["Masa pensiun", ps.m + " tahun"], ["Kebutuhan per bulan saat pensiun", ps.butuhBulan], {c: ["Dana di usia " + A.usiaPensiun, ps.dana], s: "sub"}, ["JHT saat pensiun", ps.jhtFv], ["Investasi saat pensiun", ps.invFv], {c: ["Kekurangan", ps.gap], s: "tot"}], [CW - 50, 50], {right: [1]});
+  h3("Tujuan keuangan (nilai masa depan dan setoran)");
+  if (R.tujuan.length) table(["No", "Tujuan", "Biaya kini", "Th", "Nilai nanti", "Setoran/bln"], R.tujuan.map((x, i) => [String(i + 1), x.nama, x.biaya, String(x.tahun), x.fv, x.setoran]), [10, 50, 30, 10, 37, 37], {right: [3]});
+  para(`Surplus setelah ZIS, cicilan, kebutuhan rutin, dan takaful adalah ${rs(cf.sebelumMasaDepan)} per bulan, sedangkan kebutuhan setoran masa depan ${rs(cf.butuhMasaDepan)}. ${cf.kurang > 1 ? "Tidak semua tujuan memenuhi prinsip SMART (achievable), sehingga tujuan di urutan bawah perlu diperpanjang waktunya, dikurangi nilainya, atau dibiayai dengan akad syariah setelah tujuan utama tercapai." : "Seluruh tujuan dapat dicapai dengan surplus yang ada."}`);
+  rek([ps.gap ? `Setor ${rs(ps.setoran)} per bulan ke DPLK syariah atau reksa dana syariah untuk pensiun.` : "", `Instrumen yang sesuai profil risiko ${resiko.toLowerCase()}: ${instr}.`, R.tujuan.some(x => /haji/i.test(x.nama)) ? "Buka tabungan haji di bank syariah sekarang untuk mendapat nomor porsi." : "", "Lunasi seluruh pembiayaan sebelum usia pensiun."]);
+  dasar("\"Hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok.\" (QS Al-Hasyr 18). Fatwa DSN-MUI No. 88/DSN-MUI/XI/2013 tentang Program Pensiun Syariah; No. 20/DSN-MUI/IV/2001 tentang Reksa Dana Syariah.");
+
+  // B.6 waris hibah wasiat
+  const w = R.waris, hb = R.hibah;
+  h1("BAGIAN B.6", "Waris, Hibah, dan Wasiat", "Simulasi jika pewaris wafat hari ini: harta bersama, biaya jenazah, wasiat paling banyak sepertiga, lalu faraid.");
+  kpis([["Networth", rs(w.nw)], ["Harta bersama", rs(w.gg)], ["Wasiat", rs(w.wasiat)], ["Dibagi waris", rs(w.warisan)]]);
+  table(["Urutan penyelesaian", "Nilai"], [["Networth", w.nw], ["Harta bersama pasangan (KHI pasal 96)", -w.gg], ["Biaya pengurusan jenazah", -w.jenazah], ["Wasiat: " + (D.wasiat.untuk || "-"), -w.wasiat], {c: ["Harta dibagi waris", w.warisan], s: "tot"}], [CW - 50, 50]);
+  table(["Ahli waris", "Bagian", "Porsi", "Jumlah", "Per orang"], w.f.rows.map(r => [r.ahli, r.ket, pc(r.frac, 2), r.nilai, r.per]), [50, 34, 20, 35, 35], {right: [2, 3, 4]});
+  if (D.hibah.length) { h3("Rencana hibah"); table(["Penerima", "Nilai", "Waktu"], D.hibah.map(x => [x.penerima, +x.nilai, x.sekarang ? "Sekarang" : "Direncanakan"]), [CW - 80, 45, 35]); }
+  rek([w.f.aul ? "Terjadi 'aul; semua bagian dikurangi proporsional." : "", w.f.radd ? "Terjadi radd; sisa dikembalikan ke ahli waris selain pasangan." : "", w.f.catatanSaudara ? "Data saudara belum dimasukkan; konsultasikan ke ahli faraid." : "", hb.lebihSepertiga ? "Wasiat melebihi sepertiga; kelebihannya butuh persetujuan ahli waris." : "Wasiat dalam batas sepertiga.", "Catat hibah dengan akta notaris/PPAT dan wasiat wakaf dengan Akta Ikrar Wakaf melalui nazhir terdaftar BWI.", "Usahakan adil antar anak dalam hibah; hibah orang tua kepada anak dapat diperhitungkan sebagai warisan (KHI pasal 211)."]);
+  dasar("\"Allah mensyariatkan bagimu tentang pembagian warisan untuk anak-anakmu...\" (QS An-Nisa' 11-12). \"Sepertiga, dan sepertiga itu banyak.\" (HR Bukhari dan Muslim, hadis Sa'ad bin Abi Waqqash). \"Bertakwalah kepada Allah dan berlaku adillah terhadap anak-anakmu.\" (HR Bukhari dan Muslim). KHI pasal 171-214; UU No. 41 Tahun 2004 tentang Wakaf.");
+
+  // C. keuangan setelah FP
+  const nw = R.nw1;
+  h1("BAGIAN C", "Keuangan Setelah Financial Planning", STEPS[10].s);
+  kpis([["Networth akhir", rs(nw.nw)], ["Riba", "0%"], ["Cicilan/pendapatan", pc(cf.dsr)], ["Sisa/bulan", rs(cf.surplus)]]);
+  h3("Networth awal vs akhir");
+  table(["Pos", "Sebelum", "Sesudah"], [["Aset likuid", c.lik, nw.lik], ["Aset investasi", c.inv, nw.inv], ["Aset dipakai sendiri", c.guna, nw.guna], {c: ["Total aset", c.ta, nw.ta], s: "sub"}, ["Utang jangka pendek", c.stl, nw.stl], ["Utang jangka panjang", c.ltl, nw.ltl], {c: ["Total utang", c.tl, nw.tl], s: "sub"}, {c: ["Networth", c.nw, nw.nw], s: "tot"}], [CW - 90, 45, 45]);
+  para(`Networth turun ${rs(c.nw - nw.nw)} karena purifikasi${z.maal ? ", zakat maal" : ""}${nw.hibahKini ? ", dan hibah" : ""}. Harta yang tersisa sudah bersih dari riba.`);
+  h3("Cashflow awal vs akhir (bulanan)");
+  table(["Pos", "Sebelum", "Sesudah"], [["Pendapatan", c.inc, cf.inc], ["Zakat, infak, sedekah", -c.sosial, -cf.zis], ["Cicilan", -c.cic, -cf.cic], ["Kebutuhan rutin", -c.rutin, -cf.rutin], ["Takaful / BPJS", 0, -cf.takaful], {c: ["Tersedia untuk masa depan", c.cf, cf.sebelumMasaDepan], s: "sub"}, ...cf.alok.map(x => [x.k + (x.pct < .999 ? " (" + pc(x.pct, 0) + " terdanai)" : ""), 0, -x.dapat]), {c: ["Sisa", c.cf, cf.surplus], s: "tot"}], [CW - 90, 45, 45]);
+  h3("Rasio sesudah perbaikan");
+  table(["Rasio", "Sebelum", "Sesudah", "Batas"], [["Likuiditas (bulan)", c.rLik.toFixed(1), cf.rLik.toFixed(1), ">= " + R.darurat.mult], ["Cicilan / pendapatan", pc(c.dsr), pc(cf.dsr), "<= 30%"], ["Tabungan & investasi / pendapatan", pc(c.sav), pc(cf.sav), ">= 10%"], ["Paparan riba", pc(c.ribaShare), "0%", "0%"]], [CW - 90, 30, 30, 30], {right: [1, 2, 3]});
+
+  // D. action plan
+  h1("BAGIAN D", "Action Plan", "Langkah yang dikerjakan berurutan, kapan, dengan produk atau lembaga apa, dan dasar hukumnya.");
+  const ap = [];
+  if (rb.purge || c.incRiba) ap.push(["Salurkan bunga/dividen non-halal " + rs(rb.purge) + " ke maslahat umum", "Minggu 1", "LAZ / fasilitas umum", "QS 2:276; Fatwa MUI 1/2004"]);
+  if (c.ribaAset) ap.push(["Cairkan aset ribawi " + rs(c.ribaAset) + ", sisa ke deposito mudharabah", "Bulan 1", "Bank syariah", "Fatwa DSN 03/2000"]);
+  rb.debts.forEach(o => ap.push([(o.aksi === "lunasi" ? "Lunasi " : "Take-over ") + o.nama, o.aksi === "lunasi" ? "Bulan 1" : "Bulan 1-3", o.aksi === "lunasi" ? "Bank asal" : "Bank syariah (MMQ/murabahah)", o.aksi === "lunasi" ? "QS 2:278-279" : "Fatwa DSN 31/2002, 73/2008"]));
+  if (z.maal) ap.push(["Tunaikan zakat maal " + rs(z.maal), "Bulan 1", "BAZNAS / LAZ", "QS 9:103"]);
+  if (z.profesi) ap.push(["Zakat penghasilan " + rs(z.profesi) + " tiap gajian", "Setiap bulan", "BAZNAS / LAZ", "Fatwa MUI 3/2003"]);
+  ap.push([ef.gap ? "Isi dana darurat " + rs(ef.setoran) + "/bln" : "Pisahkan rekening dana darurat", ef.gap ? "Bulan 1-" + ef.bulan : "Bulan 1", "Tabungan wadiah / RDPU syariah", "HR Bukhari 2904"]);
+  if (t.up) ap.push(["Ambil takaful jiwa berjangka " + rs(t.up), "Bulan 1-2", "Asuransi syariah berizin OJK", "Fatwa DSN 21/2001, 52/2006"]);
+  if (!p.bpjs) ap.push(["Daftar BPJS Kesehatan " + R.jiwa + " jiwa", "Bulan 1", "BPJS Kesehatan", "QS 5:2"]);
+  if (ps.setoran) ap.push(["Setoran pensiun " + rs(cf.alok[1].dapat) + "/bln" + (cf.alok[1].pct < .999 ? " (" + pc(cf.alok[1].pct, 0) + " dari kebutuhan)" : ""), "Mulai bulan 1", "DPLK syariah / reksa dana syariah", "Fatwa DSN 88/2013"]);
+  cf.alok.slice(2).forEach(x => ap.push([x.k.replace("Tujuan: ", "Tabung ") + " " + rs(x.dapat) + "/bln" + (x.pct < .999 ? " (" + pc(x.pct, 0) + ")" : ""), "Mulai bulan " + (ef.gap ? ef.bulan + 1 : 1), "Reksa dana / tabungan syariah", "QS 59:18"]));
+  if (D.hibah.length) ap.push(["Buat akta hibah", "Tahun 1", "Notaris / PPAT", "KHI 210-214"]);
+  if (+D.wasiat.persen) ap.push(["Tulis wasiat " + pc(w.wasiatPct, 0) + ": " + (D.wasiat.untuk || "-"), "Tahun 1", "Nazhir BWI / KUA (AIW)", "HR Bukhari-Muslim; UU 41/2004"]);
+  ap.push(["Simpan dokumen harta, utang, dan ahli waris", "Tahun 1", "Keluarga", "QS 2:282"]);
+  ap.push(["Check-up ulang bookplan", "Setiap tahun", "Klinik IWM MbsHub", "QS 59:18"]);
+  table(["No", "Langkah", "Kapan", "Produk / lembaga", "Dasar hukum"], ap.map((r, i) => [String(i + 1)].concat(r)), [9, 66, 24, 40, CW - 139]);
+
+  // E. lampiran
+  h1("BAGIAN E", "Lampiran", "Asumsi perhitungan dan informasi produk syariah yang dirujuk.");
+  h3("1. Asumsi perhitungan");
+  table(["Asumsi", "Nilai"], [["Inflasi umum", A.inflasi + "% / th"], ["Imbal hasil investasi syariah", A.returnInv + "% / th"], ["Kenaikan gaji", A.kenaikanGaji + "% / th"], ["Bagi hasil deposito syariah", A.retSyariah + "% / th"], ["Margin take-over syariah", A.marginTO + "% / th"], ["Harga emas (nisab)", rp(A.hargaEmas) + " / g"], ["Zakat fitrah per jiwa", rp(A.fitrah)], ["Usia pensiun / harapan hidup", A.usiaPensiun + " / " + A.harapanHidup + " th"], ["Porsi kebutuhan pensiun", A.rasioPensiun + "%"], ["Saldo JHT", rp(A.jht)], ["Biaya pengurusan jenazah", rp(A.biayaJenazah)], ["Harta bersama 50% (KHI)", A.gonogini ? "Ya" : "Tidak"]], [CW - 60, 60], {right: [1]});
+  h3("2. Informasi produk syariah yang dirujuk");
+  table(["Kebutuhan", "Produk", "Akad"], [["Dana darurat", "Tabungan, RDPU syariah", "Wadiah / mudharabah"], ["Investasi", "Deposito, sukuk ritel, reksa dana, saham ISSI", "Mudharabah, ijarah, musyarakah"], ["Pembiayaan rumah/ruko", "KPR syariah, take-over", "MMQ, murabahah"], ["Perlindungan", "Takaful jiwa berjangka", "Tabarru', wakalah bil ujrah"], ["Pensiun", "DPLK syariah", "Wakalah, mudharabah"], ["Haji", "Tabungan haji", "Wadiah / mudharabah"], ["Wakaf", "Wakaf uang / produktif via nazhir", "Wakaf"]], [40, 70, CW - 110]);
+  need(30); para("Catatan: bookplan ini adalah alat bantu edukasi dari mata kuliah Islamic Wealth Management. Angka bergantung pada data dan asumsi yang diisi. Untuk keputusan fikih tertentu dan pembagian waris yang mengikat, rujuk ke ulama, ahli faraid, atau Pengadilan Agama; untuk produk keuangan, pilih lembaga berizin OJK.", 8, MU);
+
+
+  const n = doc.getNumberOfPages();
+  for (let i = 2; i <= n; i++) { doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...MU); doc.text(P("Bookplan Harta Berkah · " + nm), M, 289); doc.text(i + " / " + n, W - M, 289, {align: "right"}); }
+  doc.save("Bookplan-Harta-Berkah-" + (nm.replace(/[^\w]+/g, "-") || "Keluarga") + ".pdf");
+  toast("Bookplan PDF diunduh.");
+}
+
+const hk = location.hash.slice(1), hi = STEPS.findIndex(s => s.k === hk);
+if (hi >= 0) cur = hi;
+render(false);
+window.__iwm = {get D() { return D; }, get R() { return R; }, hitung, faraid, bookplan, go};
+})();
+</script>
+</body>
+</html>
