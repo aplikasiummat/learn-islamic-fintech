@@ -124,3 +124,44 @@ textarea{width:100%;min-height:110px;background:var(--ink);border:1px solid var(
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 .help{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:700;padding:8px 16px;border-radius:99px;z-index:60}
+
+/* ===== Tema Tazkia futuristik (Des 2026): putih, biru dongker, aksen oranye Tazkia ===== */
+:root{
+  --ink:#F2F5FB; --panel:#FFFFFF; --panel2:#EEF2FA; --line:#DCE3F0;
+  --gold:#F47C20; --gold-soft:#18367A; --green:#1B8457; --red:#C43D2B; --blue:#18367A;
+  --fg:#0E1A3A; --muted:#46557A; --dim:#6A7795; --navy:#0B1B45; --navy2:#18367A;
+  --display:"Archivo", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+body{background:#F5F7FC;background-image:linear-gradient(rgba(24,54,122,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(24,54,122,.045) 1px,transparent 1px);background-size:44px 44px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+.hero h1{text-transform:uppercase;font-weight:900;line-height:.98;color:var(--navy)}
+.hero .sub{font-weight:600;color:var(--navy2)}
+.eyebrow{font-family:var(--mono);letter-spacing:.14em;color:var(--gold);display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(244,124,32,.15)}
+.panel{box-shadow:0 1px 0 rgba(11,27,69,.04),0 14px 30px -22px rgba(11,27,69,.35)}
+.btn{border-radius:999px}
+.btn.gold,.chip,.toast{color:#fff}
+.btn.gold:hover{background:#D9650F;color:#fff}
+.btn.ghost{background:#fff}
+.step.on{background:var(--navy);color:#fff}
+.step.on .n{background:var(--gold);color:#fff}
+.opt.pick{background:#FFF3EA}
+.opt .k{background:var(--navy);color:#fff}
+.event{background:#FDEEEB}
+.event.good{background:#E7F5EE}
+.pop{background:rgba(11,27,69,.55)}
+.big{border-color:var(--gold);color:var(--navy)}
+.ind{background:linear-gradient(180deg,#0B1B45,#13306B);color:#EEF2FA;border-color:#0B1B45}
+.ind .dim,.ind .log{color:#B9C6E2}
+.ind .bar{background:rgba(255,255,255,.12)}
+.ind .eyebrow{color:#FFB27A}
+.ind .months i{background:rgba(255,255,255,.18)}
+.ind .log div{border-left-color:rgba(255,255,255,.2)}
+/* status kelas */
+.kls{font:700 12px var(--mono);padding:5px 12px;border-radius:999px;background:#EEF2FA;color:var(--navy2);border:1px solid var(--line)}
+.kls.on{background:#E7F5EE;color:var(--green);border-color:#BFE3CF}
+.kls.notfound,.kls.gagal{background:#FDEEEB;color:var(--red);border-color:#F3C6BE}
+.kls-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);max-width:min(560px,92vw);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 18px 40px -16px rgba(11,27,69,.6);transition:transform .35s ease;z-index:70}
+.kls-toast.on{transform:translate(-50%,0)}

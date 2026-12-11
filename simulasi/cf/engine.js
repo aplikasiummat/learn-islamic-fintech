@@ -15,6 +15,43 @@
   const nowStr = () => { const d = new Date(); return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) };
   let S = get('-state', null);
 
+  // ---------- mode kelas (hanya bila halaman memuat cf/kelas.js): kemajuan pemain terkirim ke dashboard dosen
+  const KLS = { ch: null, code: '', st: 'off', msg: '' };
+  const qsKelas = (new URLSearchParams(location.search).get('kelas') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  function pid() { let p = get('-pid', null); if (!p) { p = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); put('-pid', p) } return p }
+  function badge() {
+    const b = $('klsBadge'); if (!b) return;
+    const L = { off: '', menyambung: '◌ Menyambung ke kelas ' + KLS.code + '…', on: '● Kelas ' + KLS.code + ' tersambung', putus: '◌ Kelas ' + KLS.code + ': menyambung ulang…', notfound: '✕ Kode kelas ' + KLS.code + ' tidak ditemukan', gagal: '✕ Gagal tersambung ke kelas ' + KLS.code };
+    b.textContent = L[KLS.st] || ''; b.className = 'kls ' + KLS.st; b.hidden = !L[KLS.st];
+  }
+  function toast(msg) {
+    let t = $('klsToast'); if (!t) { t = document.createElement('div'); t.id = 'klsToast'; t.className = 'kls-toast'; document.body.appendChild(t) }
+    t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 9000);
+  }
+  async function kelasJoin(code) {
+    if (!code || !window.CfKelas || (KLS.code === code && (KLS.ch || KLS.st === 'menyambung'))) return;
+    if (KLS.ch) { try { KLS.ch.close() } catch (e) { } KLS.ch = null }
+    KLS.code = code; KLS.st = 'menyambung'; badge();
+    try {
+      KLS.ch = await window.CfKelas.join(code, {
+        role: 'player', game: D.key,
+        onCtl: o => { if (!o) return; if (o.msg && o.msg !== KLS.msg) { KLS.msg = o.msg; toast('📣 Pesan dosen: ' + o.msg) } },
+        onConn: u => { KLS.st = u ? 'on' : 'putus'; badge() },
+      });
+      KLS.st = 'on'; badge(); pubNow();
+    } catch (e) { KLS.ch = null; KLS.st = e && e.message === 'notfound' ? 'notfound' : 'gagal'; badge() }
+  }
+  let pubT = null;
+  function pubNow() {
+    if (!KLS.ch || !S || S.phase === 'intro') return;
+    const id = S.id && S.id.nama ? S.id : get('-id', {}), sc = score(), v = {};
+    D.ind.forEach(i => v[i.k] = Math.round(S.v[i.k]));
+    KLS.ch.setStatus(pid(), { n: id.nama || '', nim: id.nim || '', k: id.kelas || '', att: S.att, m: S.m, ph: S.phase, v,
+      p: D.months.map((_, i) => S.picks[i] ? S.picks[i].pick : null), q: S.quiz.filter(x => x && x.ok).length,
+      sc: sc.total, best: sc.bestN, done: S.phase === 'end', t: Date.now() }).catch(() => { });
+  }
+  function pubSoon() { clearTimeout(pubT); pubT = setTimeout(pubNow, 350) }
+
   function fresh() {
     const v = {}; D.ind.forEach(i => v[i.k] = i.start);
     const atts = get('-att', []);
@@ -22,7 +59,7 @@
     atts.push({ n, start: nowStr(), end: null, status: 'berjalan', sc: null }); put('-att', atts);
     return { v, m: 0, phase: 'ev', pick: null, qa: null, flags: {}, seenEv: {}, log: [], picks: [], quiz: [], att: n, id: get('-id', {}), t0: Date.now() };
   }
-  const save = () => put('-state', S);
+  const save = () => { put('-state', S); pubSoon() };
   function attUpd(patch) { const a = get('-att', []); const r = a.find(x => x.n === S.att); if (r) Object.assign(r, patch); put('-att', a) }
 
   // ---------- pop up panduan
@@ -46,12 +83,13 @@
 
   // ---------- tampilan
   function topbar(extra) {
-    return `<div class="topbar"><a class="home" href="../../">← Learn Islamic Fintech</a><div class="acts">${extra || ''}<button class="btn ghost" type="button" id="hlp">❓ Panduan</button></div></div>`;
+    return `<div class="topbar"><a class="home" href="../../">← Learn Islamic Fintech</a><span id="klsBadge" class="kls" hidden></span><div class="acts">${extra || ''}<button class="btn ghost" type="button" id="hlp">❓ Panduan</button></div></div>`;
   }
   function render() {
-    if (!S || S.phase === 'intro') return intro();
-    if (S.phase === 'end') return hasil();
-    return main();
+    if (!S || S.phase === 'intro') intro();
+    else if (S.phase === 'end') hasil();
+    else main();
+    badge();
   }
 
   function intro() {
@@ -65,8 +103,10 @@
         <div class="form"><label>Nama lengkap<input id="iNama" autocomplete="name" value="${esc(id.nama || '')}"></label>
         <label>NIM<input id="iNim" inputmode="numeric" value="${esc(id.nim || '')}"></label>
         <label>Kelas (opsional)<input id="iKelas" value="${esc(id.kelas || '')}"></label>
+        ${window.CfKelas ? `<label>Kode kelas dari dosen (opsional)<input id="iKode" autocapitalize="characters" maxlength="8" placeholder="mis. K7QM2" value="${esc(qsKelas || id.kode || '')}"></label>` : ''}
         <button class="btn gold" type="button" id="mulai">Mulai bulan pertama ▶</button>
-        <p class="dim" id="iErr" style="margin:0"></p></div></div>
+        <p class="dim" id="iErr" style="margin:0"></p>
+        ${window.CfKelas ? `<p class="dim" style="margin:0">Dosen atau fasilitator? <a href="../cf/dosen.html">Buka dashboard kelas live →</a></p>` : ''}</div></div>
     </div>
     <div class="rules">${D.rules.map(r => `<div class="rule"><b>${esc(r[0])}</b><span>${md(r[1])}</span></div>`).join('')}</div>
     ${atts.length ? `<div class="panel" style="margin-top:16px"><b class="h">Riwayat percobaan di perangkat ini</b><div class="scrollx"><table class="hist"><tr><th>Ke</th><th>Mulai</th><th>Selesai</th><th>Status</th><th>Nilai</th></tr>${atts.map(a => `<tr><td>${a.n}</td><td>${esc(a.start || '-')}</td><td>${esc(a.end || '-')}</td><td>${esc(a.status)}</td><td>${a.sc == null ? '-' : a.sc}</td></tr>`).join('')}</table></div></div>` : ''}`;
@@ -74,8 +114,10 @@
     $('mulai').onclick = () => {
       const nama = $('iNama').value.trim(), nim = $('iNim').value.trim();
       if (nama.length < 3 || nim.length < 3) { $('iErr').textContent = 'Nama lengkap dan NIM wajib diisi.'; $('iErr').style.color = 'var(--red)'; return }
-      put('-id', { nama, nim, kelas: $('iKelas').value.trim() });
+      const kode = $('iKode') ? $('iKode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) : '';
+      put('-id', { nama, nim, kelas: $('iKelas').value.trim(), kode });
       S = fresh(); save(); render(); window.scrollTo(0, 0);
+      if (kode) kelasJoin(kode);
       pop('Selamat datang, ' + nama.split(' ')[0], '<ol>' + D.howto.map(x => '<li>' + md(x) + '</li>').join('') + '</ol>', 'Mulai bulan 1');
     };
     popOnce('intro', 'Sebelum mulai', '<ol>' + D.howto.map(x => '<li>' + md(x) + '</li>').join('') + '</ol>');
@@ -272,5 +314,6 @@
 
   window.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = $('pop'); if (p) p.remove() } });
   render();
-  window.CFSIM = { get state() { return S }, score, retake };
+  if (window.CfKelas && S && S.phase !== 'intro') { const k = qsKelas || (get('-id', {}).kode || ''); if (k) kelasJoin(k) }
+  window.CFSIM = { get state() { return S }, score, retake, get kelas() { return { st: KLS.st, code: KLS.code } } };
 })();

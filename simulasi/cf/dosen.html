@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Kelas Crowdfunding</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--navy:#0B1B45;--navy2:#18367A;--or:#F47C20;--bg:#F5F7FC;--card:#fff;--line:#DCE3F0;--fg:#0E1A3A;--mut:#56647F;--gr:#1B8457;--rd:#C43D2B;--yl:#C98A00;
+  --disp:"Archivo","Segoe UI",sans-serif;--body:"Inter","Segoe UI",sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(24,54,122,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(24,54,122,.045) 1px,transparent 1px);background-size:44px 44px;color:var(--fg);font:15px/1.5 var(--body)}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 18px 60px}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.02em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{height:34px}
+.brand b{font:800 15px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.brand small{display:block;font:600 11px var(--mono);color:var(--mut);letter-spacing:.12em}
+.eb{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--or);display:flex;align-items:center;gap:8px}
+.eb:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(244,124,32,.15)}
+.hero{background:linear-gradient(120deg,#0B1B45,#18367A);color:#fff;border-radius:22px;padding:24px 26px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.hero h1{font-size:clamp(28px,4vw,46px);font-weight:900;text-transform:uppercase;line-height:1}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:#C9D4EC;margin:8px 0 0;max-width:80ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 30px -24px rgba(11,27,69,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 14px var(--body);color:var(--navy);cursor:pointer;text-decoration:none}
+.btn.or{background:var(--or);border-color:var(--or);color:#fff}
+.btn.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select{font:inherit;color:inherit;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px}
+.setup{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.code{font:900 clamp(40px,6vw,64px)/1 var(--disp);letter-spacing:.08em;color:var(--navy)}
+.pill{font:700 12px var(--mono);padding:4px 10px;border-radius:999px;background:#EEF2FA;color:var(--navy2)}
+.pill.on{background:#E7F5EE;color:var(--gr)} .pill.off{background:#FDEEEB;color:var(--rd)}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi b{display:block;font:900 34px/1 var(--disp);color:var(--navy)}
+.kpi span{font:600 12px var(--mono);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:700 13.5px var(--body);color:var(--navy);cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow:auto}
+.mbar{height:8px;border-radius:9px;background:#E8EDF7;overflow:hidden;min-width:90px}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--or))}
+.st{font:700 11.5px var(--mono);padding:3px 9px;border-radius:999px}
+.st.main{background:#EEF2FA;color:var(--navy2)} .st.done{background:#E7F5EE;color:var(--gr)} .st.idle{background:#FFF4DD;color:var(--yl)}
+.lb{display:grid;gap:8px}
+.lbr{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.lbr .r{font:900 22px var(--disp);color:var(--navy2);text-align:center}
+.lbr:nth-child(1){background:linear-gradient(90deg,#FFF1E4,#fff)} .lbr:nth-child(1) .r{color:var(--or)}
+.lbr b{display:block}
+.lbr small{color:var(--mut)}
+.lbr .s{font:900 26px var(--disp);color:var(--navy)}
+.dist{display:grid;gap:10px}
+.dm{display:grid;grid-template-columns:minmax(180px,280px) 1fr 70px;gap:12px;align-items:center}
+.dm .t{font-weight:600;font-size:13.5px}
+.dm .t small{display:block;font:600 11px var(--mono);color:var(--mut)}
+.sb{display:flex;height:26px;border-radius:9px;overflow:hidden;background:#EEF2FA}
+.sb span{display:flex;align-items:center;justify-content:center;font:700 11.5px var(--mono);color:#fff;min-width:0}
+.sb .best{background:var(--gr)} .sb .ok{background:#8A97B5} .sb .bad{background:var(--rd)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.muted{color:var(--mut)}
+#proj{position:fixed;inset:0;background:linear-gradient(120deg,#0B1B45,#13306B);color:#fff;z-index:80;padding:28px 36px;overflow:auto}
+#proj h2{font-size:clamp(28px,3.4vw,48px);text-transform:uppercase;font-weight:900}
+#proj .lbr{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+#proj .lbr:nth-child(1){background:linear-gradient(90deg,rgba(244,124,32,.35),rgba(255,255,255,.06))}
+#proj .lbr .r,#proj .lbr .s{color:#fff}
+#proj .lbr small{color:#C9D4EC}
+#proj .pg{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:18px}
+#proj .dm .t small{color:#C9D4EC}
+.qr{display:grid;place-items:center;padding:8px;background:#fff;border-radius:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;z-index:90}
+[hidden]{display:none!important}
+@media (max-width:720px){.dm{grid-template-columns:1fr}#proj .pg{grid-template-columns:1fr}}
+</style>
+<script src="../saham/lib/mqtt-5.10.1.min.js"></script>
+<script src="../saham/lib/qrcode-1.0.0.min.js"></script>
+<script src="kelas.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo-tazkia.png" alt="Tazkia"><div><b>Learn Islamic Fintech</b><small>DASHBOARD KELAS · DOSEN DAN FASILITATOR</small></div></a>
+    <div class="row"><span class="pill" id="conn">belum tersambung</span><button class="btn" id="bProj" hidden>🖥 Mode proyektor</button><button class="btn" id="bCsv" hidden>⬇ CSV</button></div>
+  </div>
+  <section class="hero">
+    <div class="eb" style="color:#FFB27A">Live dashboard · Sub-CPMK 9 dan 11</div>
+    <h1 id="hTitle">Kelas <em>Simulasi</em> Crowdfunding</h1>
+    <p>Buka kelas, tampilkan QR di layar, lalu pantau kemajuan, nilai, dan sebaran keputusan mahasiswa secara langsung. Fasilitator dapat ikut memantau dengan kode yang sama.</p>
+  </section>
+
+  <section id="setup" class="grid setup">
+    <div class="card">
+      <div class="eb">Dosen</div><h3 style="margin:6px 0 10px">Buka kelas baru</h3>
+      <div class="row"><select id="sGame"><option value="p2p">P2P Financing Syariah (Rizqi Bersama)</option><option value="scf">Securities Crowdfunding Syariah (Urun Berkah)</option></select>
+      <button class="btn or" id="bOpen">Buka kelas ▶</button></div>
+      <p class="muted" style="margin:10px 0 0;font-size:13.5px">Kode kelas dibuat otomatis. Mahasiswa memindai QR atau memasukkan kode di layar awal permainan.</p>
+    </div>
+    <div class="card">
+      <div class="eb">Fasilitator</div><h3 style="margin:6px 0 10px">Pantau kelas yang sudah dibuka</h3>
+      <div class="row"><select id="fGame"><option value="p2p">P2P Financing Syariah</option><option value="scf">Securities Crowdfunding Syariah</option></select>
+      <input id="fCode" placeholder="Kode kelas" maxlength="8" style="text-transform:uppercase;width:150px"><button class="btn nv" id="bFas">Pantau ▶</button></div>
+      <p class="muted" style="margin:10px 0 0;font-size:13.5px">Mode pantau hanya membaca data. Pengumuman tetap dikirim dari dashboard dosen.</p>
+      <p id="setErr" style="color:var(--rd);margin:6px 0 0"></p>
+    </div>
+  </section>
+
+  <section id="live" hidden>
+    <div class="grid" style="grid-template-columns:minmax(260px,330px) 1fr;align-items:start">
+      <div class="card" style="text-align:center">
+        <div class="eb" style="justify-content:center" id="roleLbl">Kode kelas</div>
+        <div class="code" id="code">-----</div>
+        <div class="qr" id="qr" style="margin:12px auto;width:max-content"></div>
+        <div class="row" style="justify-content:center"><button class="btn" id="bCopy">📋 Salin link</button><a class="btn" id="bPlay" target="_blank" rel="noopener">▶ Coba sebagai pemain</a></div>
+        <p class="muted" style="font-size:12.5px;word-break:break-all;margin:8px 0 0" id="link"></p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="grid kpis">
+          <div class="card kpi"><b id="kN">0</b><span>Peserta</span></div>
+          <div class="card kpi"><b id="kPlay">0</b><span>Sedang bermain</span></div>
+          <div class="card kpi"><b id="kDone">0</b><span>Selesai</span></div>
+          <div class="card kpi"><b id="kAvg">-</b><span>Rata-rata nilai</span></div>
+          <div class="card kpi"><b id="kTop">-</b><span>Nilai tertinggi</span></div>
+          <div class="card kpi"><b id="kBest">-</b><span>Keputusan terbaik</span></div>
+        </div>
+        <div class="card" id="annCard">
+          <div class="eb">Pengumuman ke semua pemain</div>
+          <div class="row" style="margin-top:8px"><input id="ann" placeholder="mis. 10 menit lagi, selesaikan bulan 12 lalu unduh PDF" style="flex:1;min-width:220px"><button class="btn or" id="bAnn">Kirim 📣</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-t="lb" class="on">🏆 Peringkat</button><button data-t="tb">👥 Peserta</button><button data-t="ds">📊 Sebaran keputusan</button><button data-t="in">📈 Indikator kelas</button><button data-t="at">⚠ Perlu perhatian</button>
+    </div>
+    <div class="card" id="view"></div>
+  </section>
+</div>
+<div id="proj" hidden></div>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const GAMES = { p2p: 'P2P Financing Syariah', scf: 'Securities Crowdfunding Syariah' };
+  const LS = 'ifl-cfdosen';
+  let D = null, ch = null, game = '', code = '', role = '', tab = 'lb', ctl = null;
+  const P = {}; // pid -> status
+  const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3500) };
+  const store = o => { try { localStorage.setItem(LS, JSON.stringify(o)) } catch (e) { } };
+  const load = () => { try { return JSON.parse(localStorage.getItem(LS) || 'null') } catch (e) { return null } };
+
+  async function loadSim(g) {
+    const txt = await (await fetch('../' + g + '/index.html', { cache: 'no-cache' })).text();
+    const a = txt.indexOf('window.SIM = '), b = txt.indexOf('<' + '/script>', a);
+    const w = {}; new Function('window', txt.slice(a, b))(w); return w.SIM;
+  }
+  const playUrl = () => new URL('../' + game + '/?kelas=' + code, location.href).href;
+
+  async function start(g, c, r) {
+    game = g; role = r; code = window.CfKelas.cleanCode(c);
+    $('setErr').textContent = ''; $('conn').textContent = 'menyambung…'; $('conn').className = 'pill';
+    D = await loadSim(g);
+    try {
+      ch = await window.CfKelas.join(code, { role: 'host', game: g, findOnly: r === 'fas',
+        onStatus: (id, o) => { if (!o) delete P[id]; else if (!P[id] || (o.t || 0) >= (P[id].t || 0)) { o.top = Math.max(P[id] && P[id].top || 0, o.done ? o.sc || 0 : 0); P[id] = o } draw() },
+        onCtl: o => { ctl = o },
+        onConn: u => { $('conn').textContent = u ? '● tersambung' : '◌ menyambung ulang'; $('conn').className = 'pill ' + (u ? 'on' : 'off') } });
+    } catch (e) {
+      $('conn').textContent = 'gagal'; $('conn').className = 'pill off';
+      $('setErr').textContent = e.message === 'notfound' ? 'Kode kelas tidak ditemukan untuk permainan ini.' : 'Tidak dapat tersambung ke server kelas. Periksa internet lalu coba lagi.';
+      return false;
+    }
+    if (r === 'host') { ctl = { open: true, game: g, msg: (ctl && ctl.msg) || '', t: Date.now() }; await ch.setCtl(ctl) }
+    store({ game: g, code, role: r });
+    $('conn').textContent = '● tersambung (' + ch.brokers + ' server)'; $('conn').className = 'pill on';
+    $('setup').hidden = true; $('live').hidden = false; $('bProj').hidden = false; $('bCsv').hidden = false;
+    $('annCard').hidden = r !== 'host';
+    $('roleLbl').textContent = r === 'host' ? 'Kode kelas · Dosen' : 'Kode kelas · Fasilitator (pantau)';
+    $('hTitle').innerHTML = 'Kelas <em>' + esc(GAMES[g]) + '</em>';
+    $('code').textContent = code; $('link').textContent = playUrl(); $('bPlay').href = playUrl();
+    $('qr').innerHTML = ''; if (window.QRCode) new QRCode($('qr'), { text: playUrl(), width: 210, height: 210, correctLevel: QRCode.CorrectLevel.M });
+    draw(); return true;
+  }
+
+  // ---------- olah data
+  const rows = () => Object.entries(P).map(([id, o]) => Object.assign({ id }, o)).filter(o => o.n);
+  const idle = o => !o.done && Date.now() - (o.t || 0) > 180000;
+  function stat() {
+    const R = rows(), done = R.filter(o => o.done), sc = R.map(o => o.sc || 0);
+    return { R, n: R.length, done: done.length, play: R.length - done.length, avg: R.length ? Math.round(sc.reduce((a, b) => a + b, 0) / R.length) : null, top: R.length ? Math.max(...sc) : null,
+      best: R.length ? (R.reduce((a, o) => a + (o.best || 0), 0) / R.length).toFixed(1) : null };
+  }
+  const bestIdx = m => D.months[m].opts.findIndex(x => x.best);
+  const cls = (m, p) => p === bestIdx(m) ? 'best' : D.months[m].opts[p].bad ? 'bad' : 'ok';
+  const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 60 ? s + ' dtk' : Math.round(s / 60) + ' mnt' };
+  const status = o => o.done ? '<span class="st done">Selesai</span>' : idle(o) ? '<span class="st idle">Diam ' + ago(o.t) + '</span>' : '<span class="st main">Bulan ' + (o.m + 1) + '</span>';
+
+  function lbHtml(R, n) {
+    const pts = o => Math.max(o.top || 0, o.sc || 0);
+    return '<div class="lb">' + R.slice().sort((a, b) => (pts(b) - pts(a)) || ((b.best || 0) - (a.best || 0)) || (a.t - b.t)).slice(0, n).map((o, i) =>
+      `<div class="lbr"><div class="r">${i + 1}</div><div><b>${esc(o.n)}</b><small>${esc(o.nim)}${o.k ? ' · ' + esc(o.k) : ''} · percobaan ke-${o.att} · ${o.done ? 'selesai' : 'bulan ' + (o.m + 1)}${o.top && o.top > (o.sc || 0) ? ' · nilai terbaik ' + o.top : ''} · keputusan terbaik ${o.best || 0}/12</small></div><div class="s">${pts(o)}</div></div>`).join('') + '</div>';
+  }
+  function distHtml(R) {
+    return `<div class="legend"><span><i style="background:var(--gr)"></i>Keputusan terbaik</span><span><i style="background:#8A97B5"></i>Dapat diterima</span><span><i style="background:var(--rd)"></i>Berisiko</span></div><div class="dist">` +
+      D.months.map((M, m) => {
+        const c = [0, 0, 0]; R.forEach(o => { const p = o.p && o.p[m]; if (p != null) c[p]++ }); const tot = c[0] + c[1] + c[2];
+        const seg = c.map((k, p) => k ? `<span class="${cls(m, p)}" style="width:${k / tot * 100}%" title="${'ABC'[p]}: ${k}">${'ABC'[p]} ${k}</span>` : '').join('');
+        return `<div class="dm"><div class="t">${m + 1}. ${esc(M.title)}<small>terbaik: ${'ABC'[bestIdx(m)]} · ${tot} jawaban</small></div><div class="sb">${seg}</div><b style="font-family:var(--disp)">${tot ? Math.round(c[bestIdx(m)] / tot * 100) : 0}%</b></div>`;
+      }).join('') + '</div>';
+  }
+
+  function draw() {
+    if (!D) return;
+    const s = stat();
+    $('kN').textContent = s.n; $('kPlay').textContent = s.play; $('kDone').textContent = s.done;
+    $('kAvg').textContent = s.avg == null ? '-' : s.avg; $('kTop').textContent = s.top == null ? '-' : s.top; $('kBest').textContent = s.best == null ? '-' : s.best + '/12';
+    const R = s.R, v = $('view');
+    if (!R.length) { v.innerHTML = '<p class="muted" style="margin:6px 0">Belum ada pemain. Minta mahasiswa memindai QR, mengisi nama dan NIM, lalu menekan <b>Mulai bulan pertama</b>.</p>'; drawProj(); return }
+    if (tab === 'lb') v.innerHTML = lbHtml(R, 15);
+    else if (tab === 'tb') v.innerHTML = '<div class="scroll"><table><tr><th>#</th><th>Nama</th><th>NIM</th><th>Kelas</th><th>Perc.</th><th>Kemajuan</th><th>Nilai</th><th>Terbaik</th><th>Kuis</th><th>Status</th><th>Terakhir</th></tr>' +
+      R.slice().sort((a, b) => a.n.localeCompare(b.n)).map((o, i) => `<tr><td>${i + 1}</td><td><b>${esc(o.n)}</b></td><td>${esc(o.nim)}</td><td>${esc(o.k)}</td><td>${o.att}</td><td><div class="mbar"><i style="width:${(o.done ? 12 : o.m) / 12 * 100}%"></i></div></td><td><b>${o.sc || 0}</b></td><td>${o.best || 0}/12</td><td>${o.q || 0}/${D.months.filter(m => m.quiz).length}</td><td>${status(o)}</td><td>${ago(o.t)}</td></tr>`).join('') + '</table></div>';
+    else if (tab === 'ds') v.innerHTML = distHtml(R);
+    else if (tab === 'in') v.innerHTML = '<div class="ind">' + D.ind.map(i => {
+      const vals = R.map(o => o.v && o.v[i.k]).filter(x => x != null), avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+      const pct = (i.money || i.unit) ? avg / i.target * 100 : avg, d = avg - i.start;
+      return `<div class="card" style="box-shadow:none"><div class="eb">${esc(i.label)}</div><b style="font:900 30px var(--disp);color:var(--navy)">${i.money ? 'Rp' + Math.round(avg) + ' jt' : Math.round(avg) + (i.unit ? ' ' + i.unit : '')}</b>
+        <div class="mbar" style="margin:8px 0"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div><small class="muted">awal ${i.money ? 'Rp' + i.start + ' jt' : i.start} · perubahan <b style="color:${d >= 0 ? 'var(--gr)' : 'var(--rd)'}">${d >= 0 ? '+' : ''}${Math.round(d)}</b></small></div>`;
+    }).join('') + '</div>';
+    else if (tab === 'at') {
+      const A = R.map(o => { const bad = (o.p || []).filter((p, m) => p != null && D.months[m].opts[p].bad).length; const why = []; if (idle(o)) why.push('tidak aktif ' + ago(o.t)); if (bad >= 4) why.push(bad + ' keputusan berisiko'); if (o.done && o.sc < 55) why.push('nilai akhir ' + o.sc); if ((o.v && o.v.sya != null && o.v.sya < 35)) why.push('kepatuhan syariah rendah (' + o.v.sya + ')'); return { o, why } }).filter(x => x.why.length);
+      v.innerHTML = A.length ? '<div class="scroll"><table><tr><th>Nama</th><th>NIM</th><th>Status</th><th>Catatan</th></tr>' + A.map(x => `<tr><td><b>${esc(x.o.n)}</b></td><td>${esc(x.o.nim)}</td><td>${status(x.o)}</td><td>${esc(x.why.join(' · '))}</td></tr>`).join('') + '</table></div>' : '<p class="muted">Belum ada pemain yang perlu perhatian khusus.</p>';
+    }
+    drawProj();
+  }
+  function drawProj() {
+    const pj = $('proj'); if (pj.hidden) return; const R = stat().R;
+    pj.innerHTML = `<div class="row" style="justify-content:space-between"><div><div class="eb" style="color:#FFB27A">Kode kelas ${esc(code)} · ${esc(GAMES[game])}</div><h2>Papan Peringkat</h2></div><button class="btn" id="pjX">✕ Tutup</button></div>
+      <div class="pg"><div>${R.length ? lbHtml(R, 10) : '<p>Menunggu pemain…</p>'}</div><div><div class="eb" style="color:#FFB27A;margin-bottom:10px">Sebaran keputusan</div>${R.length ? distHtml(R) : ''}</div></div>`;
+    $('pjX').onclick = () => { pj.hidden = true };
+  }
+  function csv() {
+    const R = stat().R, head = ['nama', 'nim', 'kelas', 'percobaan', 'bulan', 'selesai', 'nilai', 'nilai_terbaik', 'keputusan_terbaik', 'kuis'].concat(D.ind.map(i => i.k)).concat(D.months.map((_, m) => 'b' + (m + 1)));
+    const lines = [head.join(',')].concat(R.map(o => [o.n, o.nim, o.k, o.att, o.m + 1, o.done ? 'ya' : 'tidak', o.sc, Math.max(o.top || 0, o.sc || 0), o.best, o.q].concat(D.ind.map(i => o.v ? o.v[i.k] : '')).concat(D.months.map((_, m) => o.p && o.p[m] != null ? 'ABC'[o.p[m]] : '')).map(x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"').join(',')));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })); a.download = 'kelas-' + game + '-' + code + '.csv'; a.click();
+  }
+
+  // ---------- kendali
+  $('bOpen').onclick = async () => { $('bOpen').disabled = true; await start($('sGame').value, window.CfKelas.newCode(), 'host'); $('bOpen').disabled = false };
+  $('bFas').onclick = async () => { const c = $('fCode').value.trim(); if (c.length < 4) { $('setErr').textContent = 'Isi kode kelas.'; return } $('bFas').disabled = true; await start($('fGame').value, c, 'fas'); $('bFas').disabled = false };
+  $('bAnn').onclick = async () => { const m = $('ann').value.trim(); if (!m || !ch) return; ctl = Object.assign({}, ctl, { msg: m, t: Date.now() }); await ch.setCtl(ctl); $('ann').value = ''; toast('Pengumuman terkirim') };
+  $('bCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(playUrl()).then(() => toast('Link disalin')) };
+  $('bCsv').onclick = csv;
+  $('bProj').onclick = () => { $('proj').hidden = false; drawProj(); try { const r = document.documentElement.requestFullscreen(); r && r.catch && r.catch(() => { }) } catch (e) { } };
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); draw() };
+  setInterval(draw, 5000);
+  const qs = new URLSearchParams(location.search), sv = load();
+  if (qs.get('kode') && qs.get('g')) { $('fGame').value = qs.get('g'); $('fCode').value = qs.get('kode') }
+  else if (sv && sv.code && sv.game) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = '↺ Lanjutkan kelas ' + sv.code + ' (' + GAMES[sv.game] + ')'; b.onclick = () => start(sv.game, sv.code, sv.role === 'fas' ? 'fas' : 'host'); $('setup').firstElementChild.appendChild(b); b.style.marginTop = '10px' }
+  window.__dash = { get n() { return stat().n }, get done() { return stat().done }, get code() { return code }, stat, rows };
+})();
+</script>
+</body>
+</html>

@@ -74,7 +74,7 @@ const T = {
   cntEyebrow:"Capaian", cntTitle:"Belajar tanpa biaya, kapan saja",
   newsEyebrow:"Bahan Ajar Terbaru", newsTitle:"Deck kuliah terbaru", seeAll:"Selengkapnya",
   footRel:"Situs Terkait", footAddr:"Universitas Tazkia · Sentul City, Bogor, Jawa Barat",
-  mSimDbcf:"Simulasi Donasi (DBCF)", mSimSaham:"Simulasi Saham Syariah", mSimMmq:"Simulasi Musyarakah Mutanaqishah", mSimKomite:"Duel Komite Pembiayaan BPRS", mSimRcf:"Simulasi Reward Crowdfunding (RCF)", mSimAgg:"Simulasi Agregator Syariah", mSimLiga:"Liga Crowdfunding Syariah", mSimSukuk:"Simulasi Bursa Sukuk", mSimAmanah:"Simulasi Dana Sosial (Amanah)", mSimSantribos:"Kantor AI SantriBos", mSimAicheck:"AI Check-Up",
+  mSimDbcf:"Simulasi Donasi (DBCF)", mSimSaham:"Simulasi Saham Syariah", mSimMmq:"Simulasi Musyarakah Mutanaqishah", mSimKomite:"Duel Komite Pembiayaan BPRS", mSimRcf:"Simulasi Reward Crowdfunding (RCF)", mSimP2p:"Simulasi P2P Financing Syariah", mSimScf:"Simulasi Securities Crowdfunding (SCF)", mSimAgg:"Simulasi Agregator Syariah", mSimLiga:"Liga Crowdfunding Syariah", mSimSukuk:"Simulasi Bursa Sukuk", mSimAmanah:"Simulasi Dana Sosial (Amanah)", mSimSantribos:"Kantor AI SantriBos", mSimAicheck:"AI Check-Up",
   acCrumb:"AI Check-Up", acTitle:"AI Check-Up", acStart:"Ikut Check-Up", acHost:"Dashboard Pemateri", acHow:"Cara Bermain",
   acLead:"Seberapa bergantung kita pada AI? Lima belas pertanyaan jujur di HP, papan peringkat yang bergerak langsung, lalu duel acak yang memisahkan yang paling bergantung dari yang paling cuek, sampai dua final.",
   acF1:"pertanyaan check-up", acF2:"soal duel, selalu baru", acF3:"jalur duel", acF4:"final bersamaan",
@@ -274,7 +274,7 @@ const T = {
   cntEyebrow:"Milestones", cntTitle:"Learn at no cost, anytime",
   newsEyebrow:"Latest Materials", newsTitle:"Latest lecture decks", seeAll:"See all",
   footRel:"Related Sites", footAddr:"Universitas Tazkia · Sentul City, Bogor, West Java",
-  mSimDbcf:"Donation Simulation (DBCF)", mSimSaham:"Islamic Stock Simulation", mSimMmq:"Diminishing Partnership (MMQ) Simulation", mSimKomite:"BPRS Financing Committee Duel", mSimRcf:"Reward Crowdfunding Simulation (RCF)", mSimAgg:"Islamic Aggregator Simulation", mSimLiga:"Islamic Crowdfunding League", mSimSukuk:"Sukuk Market Simulation", mSimAmanah:"Social Fund Simulation (Amanah)", mSimSantribos:"SantriBos AI Office", mSimAicheck:"AI Check-Up",
+  mSimDbcf:"Donation Simulation (DBCF)", mSimSaham:"Islamic Stock Simulation", mSimMmq:"Diminishing Partnership (MMQ) Simulation", mSimKomite:"BPRS Financing Committee Duel", mSimRcf:"Reward Crowdfunding Simulation (RCF)", mSimP2p:"Islamic P2P Financing Simulation", mSimScf:"Securities Crowdfunding Simulation (SCF)", mSimAgg:"Islamic Aggregator Simulation", mSimLiga:"Islamic Crowdfunding League", mSimSukuk:"Sukuk Market Simulation", mSimAmanah:"Social Fund Simulation (Amanah)", mSimSantribos:"SantriBos AI Office", mSimAicheck:"AI Check-Up",
   acCrumb:"AI Check-Up", acTitle:"AI Check-Up", acStart:"Take the Check-Up", acHost:"Presenter Dashboard", acHow:"How to Play",
   acLead:"How dependent are we on AI? Fifteen honest questions on your phone, a live leaderboard, then random duels that separate the most AI-dependent from the most AI-indifferent, all the way to two finals.",
   acF1:"check-up questions", acF2:"duel questions, always new", acF3:"duel tracks", acF4:"simultaneous finals",
@@ -733,4 +733,12 @@ if (PAGE === "bahan-ajar" && location.hash.startsWith("#m")){ setTimeout(() => {
 const pre = $("#pre");
 if (pre){ if (qs.has("shot")) pre.remove(); else { const done = () => setTimeout(() => pre.classList.add("out"), 900); if (document.readyState === "complete") done(); else addEventListener("load", done); setTimeout(() => pre.classList.add("out"), 3500); } }
 if (qs.has("shot")) $$(".reveal").forEach(e => e.classList.add("in"));
+})();
+
+/* garis progres gulir (tema Tazkia futuristik) */
+(function () {
+  if (window.__sbar) return; window.__sbar = 1;
+  var b = document.createElement('div'); b.id = 'scrollbar'; document.body.appendChild(b);
+  var f = function () { var h = document.documentElement.scrollHeight - innerHeight; b.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%' };
+  addEventListener('scroll', f, { passive: true }); f();
 })();

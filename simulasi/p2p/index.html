@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2P Financing Syariah Simulation</title>
+<meta name="description" content="Simulasi 12 bulan memimpin platform P2P financing syariah: akad, credit scoring, margin, escrow, TWP90, penagihan beretika, dan tata kelola syariah.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../cf/engine.css?v=2">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.SIM = {
+  key: 'p2p',
+  eyebrow: 'Keuangan Digital Syariah · Magister · Sub-CPMK 11',
+  titleHtml: 'P2P Financing <em>Syariah</em> Simulation',
+  sub: 'Rizqi Bersama: menyalurkan amanah lender ke UMKM tanpa riba dan tanpa gagal bayar.',
+  lead: 'Anda memimpin **Rizqi Bersama**, platform fiktif pendanaan bersama berbasis teknologi (LPBBTI) syariah yang mempertemukan lender dengan UMKM. Selama 12 bulan Anda menentukan akad, cara menilai kelayakan, margin, rekening dana lender, penagihan, hingga tata kelola syariah. Beberapa keputusan baru terasa akibatnya beberapa bulan kemudian, persis seperti kasus yang menimpa industri pada 2024–2025.',
+  org: 'Platform Rizqi Bersama',
+  role: 'CEO Rizqi Bersama',
+  stages: ['Onboarding', 'Penilaian', 'Akad', 'Pendanaan', 'Penyaluran', 'Penagihan', 'Pelaporan'],
+  ind: [
+    { k: 'trust', label: 'Kepercayaan lender', start: 60 },
+    { k: 'sya', label: 'Kepatuhan syariah', start: 55 },
+    { k: 'qual', label: 'Kualitas pembiayaan', start: 70 },
+    { k: 'kas', label: 'Kas platform', start: 500, money: true, target: 600 },
+    { k: 'usr', label: 'Lender aktif', start: 2500, unit: 'orang', target: 4000 },
+  ],
+  weights: { trust: 20, sya: 20, qual: 20, kas: 10, usr: 5, quiz: 25 },
+  goals: [
+    'Menganalisis alur P2P financing syariah dari onboarding hingga pelaporan, termasuk peran platform sebagai wakil lender (C4).',
+    "Menentukan akad yang tepat antara lender, platform, dan penerima dana sesuai Fatwa DSN-MUI 117/2018: al-bai', ijarah, mudharabah, musyarakah, wakalah bil ujrah, dan qardh (C4).",
+    'Mengevaluasi risiko gagal bayar (TWP90), penagihan, data pribadi, dan risiko syariah beserta mitigasinya (C5).',
+    'Mensintesis rancangan platform P2P syariah yang sehat dan melindungi lender serta penerima dana (C6).',
+  ],
+  materi: 'Materi pendamping: deck **P2P Financing S2 TKI Tazkia** (Pertemuan 2) dan **Securities Crowdfunding Syariah** (Pertemuan 10), studi kasus Investree (2024), Akseleran dan Dana Syariah Indonesia (2025).',
+  rules: [
+    ['12 bulan, 12 keputusan', 'Setiap bulan ada satu situasi dengan tiga pilihan. Pilihan tidak dapat diubah.'],
+    ['Enam kuis akad', 'Kuis muncul setelah pembahasan dan menyumbang 25 dari 100 poin.'],
+    ['Akibat tertunda', 'Keputusan yang longgar dapat memunculkan gagal bayar atau sanksi beberapa bulan kemudian.'],
+    ['Retake', 'Permainan dapat diulang kapan saja. Semua percobaan tercatat di PDF.'],
+  ],
+  howto: [
+    'Isi **nama lengkap dan NIM**, lalu tekan **Mulai bulan pertama**.',
+    'Setiap bulan, baca kabar dan situasi, lalu **pilih satu dari tiga keputusan**.',
+    'Baca **pembahasan**: alasan, dasar fatwa atau POJK, dan perubahan indikator di panel kiri.',
+    'Pada bulan tertentu, jawab **kuis akad**.',
+    'Setelah bulan 12, pelajari tinjauan, isi refleksi, lalu **unduh PDF** untuk diunggah ke LMS.',
+    'Ingin mencoba strategi lain? Tekan **Ulangi permainan**. Tombol **❓ Panduan** selalu ada di kanan atas.',
+  ],
+  months: [
+    { stage: 2, title: 'Akad pembiayaan stok warung',
+      sit: 'Penerima dana pertama adalah **Bu Ratna, pemilik warung sembako di Bogor**, yang membutuhkan Rp50 juta untuk membeli stok menjelang Ramadhan dan melunasinya dalam 4 bulan. Tim produk menyiapkan tiga rancangan akad.',
+      opts: [
+        { t: 'Pinjaman **qardh** Rp50 juta dengan "biaya administrasi" 2% per bulan dari pokok.', short: 'Qardh berbiaya 2% per bulan', eff: { kas: 40, sya: -14, trust: -4 }, bad: true, set: 'qardhBerbunga', fb: 'Tambahan yang dipersyaratkan atas pokok qardh dan dihitung berdasarkan waktu adalah riba, apa pun namanya. Fatwa 117/2018 hanya membolehkan biaya administrasi qardh yang riil dan tidak dikaitkan dengan besar pinjaman.' },
+        { t: '**Murabahah**: barang dibeli atas nama lender melalui platform sebagai wakil, lalu dijual kepada Bu Ratna dengan margin yang disepakati di muka dan dicicil 4 bulan.', short: 'Murabahah dengan platform sebagai wakil', eff: { sya: 15, trust: 6, kas: -15 }, best: true, fb: "Kebutuhan stok adalah jual beli, sehingga murabahah (al-bai') tepat. Margin tetap selama akad dan diketahui di muka. Platform bertindak sebagai wakil lender dengan ujrah, sesuai Fatwa DSN-MUI 117/2018." },
+        { t: '**Mudharabah** dengan janji bagi hasil pasti 2% per bulan kepada lender.', short: 'Mudharabah dengan bagi hasil pasti', eff: { usr: 600, sya: -12 }, bad: true, set: 'bagiPasti', fb: 'Mudharabah membagi keuntungan nyata dengan nisbah, bukan angka pasti dari pokok. Bagi hasil yang dipatok berubah menjadi utang berimbal tetap.' },
+      ],
+      ref: 'Fatwa DSN-MUI 117/DSN-MUI/II/2018 tentang Layanan Pembiayaan Berbasis Teknologi Informasi; Fatwa 04/2000 tentang Murabahah.',
+      quiz: { q: 'Dalam P2P financing syariah, hubungan antara lender dan platform yang menyalurkan dananya paling tepat menggunakan akad', opts: ['Mudharabah', 'Wakalah bil ujrah', 'Qardh', 'Wadiah'], a: 1, why: 'Platform bertindak atas nama lender untuk menyalurkan dana dan menagih, lalu menerima ujrah yang disepakati. Itulah wakalah bil ujrah (Fatwa DSN-MUI 117/2018 dan 113/2017).' } },
+
+    { stage: 1, title: 'Cara menilai kelayakan',
+      sit: 'Tim data mengusulkan model penilaian (credit scoring) agar keputusan pendanaan cepat. Pengajuan sudah mencapai 400 per minggu.',
+      opts: [
+        { t: 'Minta aplikasi mengakses **daftar kontak dan galeri** ponsel penerima agar mudah ditagih bila menunggak.', short: 'Akses kontak dan galeri', eff: { qual: 6, trust: -10, sya: -8 }, bad: true, set: 'aksesKontak', fb: 'OJK hanya membolehkan penyelenggara mengakses kamera, mikrofon, dan lokasi (CAMILAN). Akses kontak membuka jalan penagihan yang mempermalukan, sebagaimana kasus pinjol ilegal.' },
+        { t: 'Gunakan **data arus kas usaha**: mutasi rekening, transaksi QRIS, dan riwayat marketplace, dengan persetujuan eksplisit penerima.', short: 'Skoring arus kas dengan persetujuan', eff: { qual: 12, trust: 5, kas: -20 }, best: true, set: 'skorBaik', fb: 'Data arus kas mencerminkan kemampuan bayar usaha. Persetujuan eksplisit sejalan dengan UU 27/2022 tentang PDP, sehingga penilaian akurat sekaligus amanah.' },
+        { t: 'Setujui semua pengajuan di bawah Rp20 juta tanpa penilaian agar UMKM cepat terlayani.', short: 'Setujui otomatis di bawah Rp20 juta', eff: { usr: 400, qual: -14 }, bad: true, set: 'tanpaSkor', fb: 'Cepat, tetapi gagal bayar akan menumpuk dan lender yang menanggung akibatnya.' },
+      ],
+      ref: 'Ketentuan OJK tentang akses data ponsel penyelenggara (kamera, mikrofon, lokasi); UU 27/2022 tentang Pelindungan Data Pribadi.' },
+
+    { stage: 2, title: 'Margin dan denda keterlambatan',
+      sit: 'Bagian keuangan menyusun tabel margin dan sanksi keterlambatan. OJK membatasi manfaat ekonomi pendanaan produktif, dan batasnya terus diturunkan.',
+      opts: [
+        { t: 'Margin setinggi batas OJK, ditambah **denda 0,5% per hari** yang menjadi pendapatan platform.', short: 'Margin maksimal dan denda harian', eff: { kas: 90, sya: -12, trust: -6 }, bad: true, set: 'dendaPendapatan', fb: 'Denda keterlambatan yang menjadi pendapatan dan terus berbunga per hari adalah riba nasiah. Dalam syariah, sanksi (ta\'zir) hanya untuk penerima yang mampu tetapi menunda, dan dananya disalurkan sebagai dana sosial.' },
+        { t: 'Margin **flat dan diungkap di muka**, jauh di bawah batas OJK. Sanksi ta\'zir hanya untuk yang mampu tetapi menunda, dan **disalurkan ke dana sosial**.', short: "Margin diungkap, ta'zir ke dana sosial", eff: { sya: 12, trust: 6, kas: 20 }, best: true, set: 'tazir', fb: 'Margin murabahah tetap dan diketahui di muka. Fatwa DSN-MUI 17/2000 membolehkan sanksi bagi nasabah mampu yang menunda pembayaran, dengan dana sanksi diperuntukkan sebagai dana sosial.' },
+        { t: 'Tanpa sanksi apa pun agar terkesan paling ramah.', short: 'Tanpa sanksi', eff: { qual: -8, trust: 2 }, fb: 'Ramah, tetapi penerima yang mampu tidak punya alasan untuk tepat waktu. Kualitas pembiayaan turun dan lender dirugikan.' },
+      ],
+      ref: 'SEOJK 19/SEOJK.06/2023 tentang batas manfaat ekonomi LPBBTI; Fatwa DSN-MUI 17/2000 tentang Sanksi atas Nasabah Mampu yang Menunda Pembayaran.',
+      quiz: { q: 'Dana dari sanksi keterlambatan penerima yang mampu tetapi menunda pembayaran, menurut Fatwa DSN-MUI 17/2000, diperuntukkan sebagai', opts: ['Pendapatan platform', 'Tambahan imbal hasil lender', 'Dana sosial', 'Cadangan kerugian platform'], a: 2, why: 'Fatwa 17/2000 menetapkan dana sanksi sebagai dana sosial, sehingga tidak menjadi keuntungan bagi pihak yang menagih.' } },
+
+    { stage: 3, title: 'Lender meminta jaminan pokok',
+      sit: 'Lender ritel ragu setelah membaca berita gagal bayar di industri. Mereka meminta kepastian bahwa pokok dana kembali utuh.',
+      opts: [
+        { t: 'Umumkan bahwa **platform menjamin 100% pokok** dari kas sendiri.', short: 'Platform menjamin pokok', eff: { usr: 1500, kas: -40, sya: -8, trust: 4 }, bad: true, set: 'jaminPlatform', fb: 'Penyelenggara dilarang memberikan jaminan atas pendanaan. Janji ini juga membuat platform menanggung risiko yang tidak sanggup ia tanggung.' },
+        { t: 'Kerja sama **asuransi pembiayaan syariah atau kafalah** dari penjamin berizin sebagai pihak ketiga, dengan premi dan cakupan yang diungkap kepada lender.', short: 'Penjaminan pihak ketiga berizin', eff: { trust: 8, sya: 6, kas: -15, usr: 600 }, best: true, set: 'kafalah', fb: 'Fatwa DSN-MUI 105/2016 membolehkan penjaminan pengembalian modal oleh pihak ketiga yang independen, bukan oleh pengelola. Lender tetap menerima informasi risiko yang jujur.' },
+        { t: 'Tidak menanggapi. Risiko adalah urusan lender.', short: 'Tidak menanggapi', eff: { usr: -500, trust: -4 }, fb: 'Secara hukum benar bahwa lender menanggung risiko, tetapi platform tetap wajib mengungkap risiko dan menyediakan mitigasi yang sah.' },
+      ],
+      ref: 'Fatwa DSN-MUI 105/2016 tentang Penjaminan Pengembalian Modal Pembiayaan Mudharabah, Musyarakah, dan Wakalah bil Istitsmar; ketentuan OJK tentang larangan penyelenggara memberi jaminan.',
+      quiz: { q: 'Menurut Fatwa DSN-MUI 105/2016, pihak yang boleh menjamin pengembalian modal dalam pembiayaan mudharabah adalah', opts: ['Pengelola (mudharib) itu sendiri', 'Pihak ketiga yang independen', 'Tidak boleh ada penjaminan sama sekali', 'Platform yang menerima ujrah'], a: 1, why: 'Fatwa 105/2016 membolehkan penjaminan oleh pihak ketiga, sedangkan pengelola tidak boleh menjamin modal karena akan mengubah mudharabah menjadi utang.' } },
+
+    { stage: 4, title: 'Proyek properti milik afiliasi',
+      sit: 'Pemegang saham platform membawa **proyek perumahan milik perusahaan afiliasinya** yang membutuhkan Rp40 miliar. Proyek ini akan membuat penyaluran naik tajam dalam satu bulan.',
+      opts: [
+        { t: 'Danai seluruhnya, lalu **pecah menjadi banyak akun penerima** agar tidak terlihat terkonsentrasi.', short: 'Pecah proyek afiliasi ke banyak akun', eff: { kas: 120, usr: 800, qual: -16, sya: -10 }, bad: true, set: 'afiliasi', fb: 'Memecah satu proyek menjadi banyak penerima menyembunyikan konsentrasi risiko dan konflik kepentingan dari lender. Inilah pola yang kerap muncul dalam kasus gagal bayar platform syariah pada 2025.' },
+        { t: 'Tolak pendanaan kepada pihak terafiliasi dan tetapkan **batas konsentrasi per penerima**, diumumkan dalam kebijakan risiko.', short: 'Tolak afiliasi, batas konsentrasi', eff: { qual: 10, trust: 8, kas: -20 }, best: true, set: 'konsentrasi', fb: 'Pendanaan kepada afiliasi menimbulkan konflik kepentingan, sedangkan batas konsentrasi melindungi lender dari satu kegagalan besar.' },
+        { t: 'Danai 50% dengan pengungkapan afiliasi, tanpa analisis tambahan.', short: 'Danai separuh dengan pengungkapan', eff: { kas: 50, qual: -6 }, fb: 'Pengungkapan lebih baik daripada menyembunyikan, tetapi risiko konsentrasi dan konflik kepentingan tetap besar.' },
+      ],
+      ref: 'POJK 40/2024 tentang LPBBTI (manajemen risiko dan konflik kepentingan); pemberitaan kasus gagal bayar P2P syariah 2025.' },
+
+    { stage: 3, title: 'Rekening dana lender',
+      sit: 'Dana lender mengalir setiap hari. Tim keuangan menentukan di mana dana disimpan sebelum disalurkan.',
+      opts: [
+        { t: '**Rekening escrow dan virtual account** di bank syariah, terpisah dari rekening operasional.', short: 'Escrow dan virtual account', eff: { trust: 8, sya: 6, kas: -10 }, best: true, set: 'escrow', fb: 'Dana lender adalah titipan sampai disalurkan. Rekening escrow memisahkan dana dari kas platform sehingga tidak dapat dipakai untuk operasional.' },
+        { t: 'Masuk ke **rekening operasional** agar arus kas platform lebih longgar.', short: 'Dana masuk rekening operasional', eff: { kas: 80, sya: -10, trust: -4 }, bad: true, set: 'campur', fb: 'Dana lender tercampur dengan kas platform. Bila kas terpakai, penyaluran dan pengembalian dana lender terancam.' },
+        { t: 'Ditampung di rekening pribadi direktur sementara rekening escrow diurus.', short: 'Rekening pribadi direktur', eff: { kas: 30, sya: -14, trust: -10 }, bad: true, set: 'pribadi', fb: 'Dana titipan di rekening pribadi adalah pelanggaran berat dan membuka peluang penyalahgunaan.' },
+      ],
+      ref: 'POJK 40/2024 tentang LPBBTI: kewajiban rekening escrow dan virtual account; prinsip wadiah dan amanah.' },
+
+    { stage: 5, title: 'TWP90 mendekati 5%',
+      sit: 'Tingkat wanprestasi di atas 90 hari (TWP90) naik menjadi **4,6%**, mendekati batas pengawasan OJK sebesar 5%. Dewan direksi meminta angka turun sebelum laporan bulanan.',
+      opts: [
+        { t: 'Restrukturisasi semua tunggakan **tanpa analisis** agar statusnya kembali lancar di laporan.', short: 'Restrukturisasi tanpa analisis', eff: { qual: -12, sya: -6, trust: -4 }, bad: true, set: 'windowDressing', fb: 'Angka membaik di atas kertas, tetapi kualitas sesungguhnya disembunyikan dari lender dan regulator. Gagal bayar akan muncul kembali lebih besar.' },
+        { t: '**Penagihan beretika** dan restrukturisasi hanya bagi penerima yang usahanya masih berjalan, **tanpa tambahan margin**.', short: 'Penagihan beretika dan restrukturisasi selektif', eff: { qual: 10, trust: 6, sya: 8, kas: -15 }, best: true, set: 'restruk', fb: 'Fatwa DSN-MUI 48/2005 membolehkan penjadwalan kembali tagihan murabahah tanpa menambah jumlah tagihan. Analisis kemampuan bayar memisahkan yang perlu dibantu dari yang sengaja menunda.' },
+        { t: 'Serahkan semua tunggakan ke **penagih pihak ketiga yang dikenal keras**.', short: 'Penagih keras', eff: { qual: 4, trust: -10, sya: -8 }, bad: true, set: 'penagihKeras', fb: 'OJK melarang penagihan dengan ancaman, intimidasi, atau mempermalukan. Platform tetap bertanggung jawab atas perilaku penagih yang ditunjuknya.' },
+      ],
+      ref: 'Fatwa DSN-MUI 48/2005 tentang Penjadwalan Kembali Tagihan Murabahah; POJK 22/2023 tentang Pelindungan Konsumen dan Masyarakat di Sektor Jasa Keuangan.',
+      quiz: { q: 'Penerima pembiayaan murabahah mengalami kesulitan dan tagihannya dijadwalkan ulang. Menurut Fatwa DSN-MUI 48/2005, jumlah tagihan', opts: ['Boleh ditambah margin baru sesuai lama perpanjangan', 'Tidak boleh bertambah dari sisa kewajiban', 'Wajib dihapus seluruhnya', 'Diubah menjadi akad mudharabah'], a: 1, why: 'Penjadwalan kembali murabahah tidak boleh menambah jumlah tagihan yang tersisa, karena tambahan atas utang yang ditunda adalah riba.' } },
+
+    { stage: 4, title: 'Godaan PayLater konsumtif',
+      sit: 'Investor mendorong peluncuran **PayLater** untuk Gen Z karena pertumbuhannya pesat. Pendanaan produktif UMKM tumbuh lebih lambat.',
+      opts: [
+        { t: 'Luncurkan PayLater tanpa batas plafon dengan **biaya keterlambatan harian**.', short: 'PayLater tanpa plafon', eff: { usr: 1500, kas: 80, qual: -12, sya: -10 }, bad: true, set: 'paylater', fb: 'Biaya keterlambatan harian dan plafon tanpa uji kemampuan bayar mendorong utang konsumtif berlebihan, berbeda dengan misi pembiayaan produktif.' },
+        { t: 'Produk konsumtif terbatas dengan **murabahah, plafon kecil, dan uji kemampuan bayar**, tetap memprioritaskan UMKM produktif.', short: 'Konsumtif terbatas dengan uji kemampuan bayar', eff: { usr: 700, kas: 40, qual: 2, sya: 4 }, best: true, fb: 'Kebutuhan barang konsumtif dapat dilayani dengan murabahah yang jelas. Plafon dan uji kemampuan bayar mencegah utang yang melampaui penghasilan.' },
+        { t: 'Tolak sama sekali tanpa kajian.', short: 'Tolak tanpa kajian', eff: { kas: -20, usr: -200 }, fb: 'Aman, tetapi platform kehilangan peluang melayani kebutuhan yang sah dengan akad syariah.' },
+      ],
+      ref: 'Fatwa DSN-MUI 117/2018; SEOJK 19/2023 tentang batas manfaat ekonomi pendanaan konsumtif.' },
+
+    { stage: 0, title: 'Iklan imbal hasil',
+      sit: 'Tim pemasaran ingin menarik lender baru menjelang akhir tahun. Mereka menyiapkan tiga materi iklan.',
+      opts: [
+        { t: '"**Imbal hasil pasti 18% per tahun, aman, halal**."', short: 'Iklan imbal hasil pasti', eff: { usr: 1800, sya: -10, trust: -6 }, bad: true, set: 'iklanPasti', fb: 'Imbal hasil P2P tidak pasti dan bergantung pada pembayaran penerima. Klaim pasti dan aman menyesatkan (tadlis) dan dilarang dalam pemasaran produk keuangan.' },
+        { t: 'Tampilkan **rentang imbal hasil historis, TWP90 terkini, dan risiko** di beranda dan setiap iklan.', short: 'Iklan dengan TWP90 dan risiko', eff: { usr: 700, trust: 8, sya: 5 }, best: true, fb: 'Lender memutuskan dengan informasi yang benar. Platform yang terbuka tentang TWP90 justru membangun kepercayaan jangka panjang.' },
+        { t: 'Bayar influencer keuangan tanpa disclaimer risiko.', short: 'Influencer tanpa disclaimer', eff: { usr: 1200, trust: -5, sya: -4 }, bad: true, fb: 'Promosi tanpa pengungkapan risiko termasuk pemasaran yang tidak bertanggung jawab menurut aturan pelindungan konsumen OJK.' },
+      ],
+      ref: 'POJK 22/2023 tentang Pelindungan Konsumen; larangan tadlis dalam muamalah.' },
+
+    { stage: 6, title: 'Dewan Pengawas Syariah',
+      sit: 'Platform berkembang pesat dan tim legal mengusulkan penghematan biaya pada fungsi pengawasan syariah.',
+      opts: [
+        { t: 'Cukup **label "syariah"** dan opini satu kali dari ustadz terkenal, tanpa DPS tetap.', short: 'Label syariah tanpa DPS', eff: { kas: 40, sya: -14 }, bad: true, set: 'tanpaDps', fb: 'Penyelenggara yang menjalankan prinsip syariah wajib memiliki DPS. Label tanpa pengawasan hanyalah pemasaran.' },
+        { t: '**DPS dengan rekomendasi DSN-MUI**, opini syariah per produk, dan audit syariah tahunan yang hasilnya dipublikasikan.', short: 'DPS, opini per produk, audit syariah', eff: { sya: 14, trust: 5, kas: -25 }, best: true, fb: 'Pengawasan syariah yang melembaga menjaga akad tetap sesuai fatwa ketika platform bertumbuh dan pendiri tidak lagi memeriksa setiap produk.' },
+        { t: 'DPS ada, tetapi hanya rapat setahun sekali.', short: 'DPS rapat setahun sekali', eff: { sya: 2, kas: -5 }, fb: 'Secara formal ada, tetapi pengawasan setahun sekali tidak mampu mengikuti produk baru yang terus diluncurkan.' },
+      ],
+      ref: 'POJK 40/2024 tentang LPBBTI (penyelenggara berdasarkan prinsip syariah); Fatwa DSN-MUI 117/2018.',
+      quiz: { q: 'Pembiayaan yang menunggak lebih dari 90 hari sejak jatuh tempo diukur dengan indikator', opts: ['NPF bank', 'TKB90', 'TWP90', 'Rasio BOPO'], a: 2, why: 'TWP90 (tingkat wanprestasi 90 hari) adalah ukuran kualitas pendanaan LPBBTI; TKB90 adalah kebalikannya, yaitu tingkat keberhasilan.' } },
+
+    { stage: 6, title: 'Kebocoran data penerima',
+      sit: 'Tim keamanan menemukan **data 12 ribu penerima** tersebar di forum daring akibat celah pada sistem lama.',
+      opts: [
+        { t: 'Diam dan perbaiki celah secara diam-diam agar tidak menimbulkan kepanikan.', short: 'Kebocoran disembunyikan', eff: { trust: -8, sya: -4 }, bad: true, set: 'diam', fb: 'UU 27/2022 mewajibkan pemberitahuan kegagalan pelindungan data pribadi kepada subjek data dan lembaga terkait. Menyembunyikannya adalah khianat atas amanah.' },
+        { t: '**Laporkan kepada OJK dan penerima** dalam batas waktu, tutup celah, dan tawarkan pemantauan akun.', short: 'Lapor dan tutup celah', eff: { trust: 4, sya: 4, kas: -30 }, best: true, fb: 'Keterbukaan dan pemulihan cepat menjaga kepercayaan, sesuai kewajiban pemberitahuan dalam UU PDP.' },
+        { t: 'Salahkan vendor teknologi dalam siaran pers.', short: 'Salahkan vendor', eff: { trust: -4 }, fb: 'Vendor mungkin lalai, tetapi pengendali data tetap platform. Menyalahkan pihak lain tidak memulihkan penerima yang dirugikan.' },
+      ],
+      ref: 'UU 27/2022 tentang Pelindungan Data Pribadi, kewajiban pemberitahuan kegagalan pelindungan data.' },
+
+    { stage: 6, title: 'Arah tahun kedua',
+      sit: 'Ekuitas platform tergerus biaya pemasaran. Investor menawarkan tiga strategi agar platform tetap hidup dan memenuhi ketentuan ekuitas minimum.',
+      opts: [
+        { t: 'Ekspansi agresif ke luar negeri dengan dana investor, menunda pemenuhan **ekuitas minimum**.', short: 'Ekspansi tanpa ekuitas minimum', eff: { usr: 1500, kas: -80, trust: -8 }, bad: true, set: 'ekspansi', fb: 'Pelanggaran ekuitas minimum dan kinerja pendanaan yang memburuk menjadi alasan OJK mencabut izin Investree pada Oktober 2024. Pertumbuhan tanpa fondasi permodalan berakhir pada pencabutan izin.' },
+        { t: 'Penuhi **ekuitas minimum**, fokus pada UMKM berarus kas jelas, dan kemitraan **channeling** dengan bank syariah.', short: 'Ekuitas terpenuhi, fokus UMKM, channeling', eff: { kas: 60, qual: 8, trust: 6, sya: 4 }, best: true, fb: 'Dana institusi melalui bank syariah menurunkan ketergantungan pada lender ritel, sementara ekuitas yang cukup menjadi bantalan ketika gagal bayar meningkat.' },
+        { t: 'Ubah menjadi koperasi closed loop tanpa izin OJK.', short: 'Pindah ke koperasi closed loop', eff: { kas: 20, trust: -4, sya: -2 }, fb: 'Biaya kepatuhan turun, tetapi lender kehilangan perlindungan pengawasan OJK. Pelajaran tata kelola koperasi dibahas pada Pertemuan 13.' },
+      ],
+      ref: 'POJK 40/2024 tentang LPBBTI (ekuitas minimum); pencabutan izin usaha PT Investree Radhika Jaya oleh OJK, Oktober 2024.',
+      quiz: { q: 'Bila penerima dana tidak memerlukan barang tetapi dana tunai untuk membayar gaji karyawan, akad dari Fatwa 117/2018 yang paling sesuai adalah', opts: ['Murabahah', 'Ijarah', 'Qardh atau musyarakah sesuai karakter usahanya', 'Salam'], a: 2, why: 'Murabahah dan ijarah memerlukan objek barang atau jasa. Kebutuhan dana tunai dapat dilayani dengan qardh tanpa tambahan, atau musyarakah bila lender ikut menanggung hasil usaha.' } },
+  ],
+  events: [
+    { id: 'e1', month: 4, if: 'qardhBerbunga', text: 'Seorang ustadz mengulas skema "biaya administrasi 2% per bulan" Rizqi Bersama sebagai riba terselubung. Videonya ditonton 300 ribu kali.', eff: { trust: -8, usr: -600 } },
+    { id: 'e2', month: 5, if: 'aksesKontak', text: 'Keluarga seorang penerima menerima pesan penagihan berantai dari aplikasi. Pengaduan masuk ke OJK.', eff: { trust: -8, sya: -4 } },
+    { id: 'e3', month: 6, if: 'tanpaSkor', text: 'Pengajuan otomatis di bawah Rp20 juta mulai menunggak. Ternyata banyak yang dipakai untuk konsumsi, bukan usaha.', eff: { qual: -8 } },
+    { id: 'e3b', month: 7, if: 'skorBaik', text: 'Skoring arus kas terbukti akurat: penerima dengan transaksi QRIS stabil membayar tepat waktu.', eff: { qual: 5, trust: 3 }, good: true },
+    { id: 'e4', month: 8, if: 'jaminPlatform', text: 'Tiga penerima besar menunggak. Karena platform menjanjikan jaminan pokok, kas platform tersedot untuk menutupinya.', eff: { kas: -90, trust: -6 } },
+    { id: 'e5', month: 9, if: 'afiliasi', text: 'Proyek perumahan afiliasi mangkrak. Ratusan akun penerima ternyata mengarah ke satu proyek. Lender membentuk paguyuban dan melapor ke OJK.', eff: { trust: -18, qual: -12, usr: -1200, kas: -60 } },
+    { id: 'e6', month: 9, if: 'campur', unless: 'escrow', text: 'Kas operasional menipis dan penyaluran dana lender tertunda seminggu karena dana titipan ikut terpakai.', eff: { trust: -10, sya: -4 } },
+    { id: 'e6b', month: 7, if: 'pribadi', text: 'Auditor menemukan dana lender pernah berada di rekening pribadi direktur. OJK meminta penjelasan tertulis.', eff: { trust: -10, sya: -6, kas: -30 } },
+    { id: 'e7', month: 10, if: 'windowDressing', text: 'Tunggakan hasil restrukturisasi tanpa analisis kembali macet. TWP90 melonjak melewati 5% dan OJK menerbitkan surat pembinaan.', eff: { qual: -12, trust: -8 } },
+    { id: 'e7b', month: 10, if: 'restruk', text: 'Restrukturisasi selektif berhasil: 70% penerima yang dibantu kembali membayar lancar tanpa tambahan margin.', eff: { qual: 6, trust: 4 }, good: true },
+    { id: 'e8', month: 11, if: 'paylater', text: 'Tunggakan PayLater Gen Z melonjak setelah liburan akhir tahun. Media menyorot utang konsumtif anak muda.', eff: { qual: -8, trust: -5 } },
+    { id: 'e9', month: 12, if: 'iklanPasti', text: 'Lender yang tertarik iklan "imbal hasil pasti 18%" kecewa ketika imbal hasilnya hanya 9%. Mereka menuntut ganti rugi.', eff: { trust: -8, usr: -800 } },
+    { id: 'e10', month: 12, if: 'tanpaDps', text: 'DSN-MUI menyatakan sejumlah produk Rizqi Bersama tidak memiliki opini DPS. Label syariah dipertanyakan publik.', eff: { sya: -8, trust: -6 } },
+    { id: 'e11', month: 11, if: 'kafalah', text: 'Satu penerima besar wanprestasi, tetapi penjamin pihak ketiga membayar klaim sesuai polis. Lender tetap tenang.', eff: { trust: 5 }, good: true },
+  ],
+  verdicts: [
+    [85, 'Amanah dan sehat', 'Akad sesuai fatwa, TWP90 terkendali, dan lender terlindungi. Inilah rancangan P2P syariah yang dibahas di kelas.'],
+    [70, 'Kokoh dengan beberapa celah', 'Sebagian besar keputusan tepat. Periksa kembali bulan yang ditandai merah pada tinjauan.'],
+    [55, 'Tumbuh tetapi rapuh', 'Platform tumbuh, namun beberapa keputusan menggerus kualitas pembiayaan atau kepatuhan syariah. Akibat tertunda mulai terasa.'],
+    [0, 'Mengulang jejak gagal bayar 2024–2025', 'Pertumbuhan tidak diikuti tata kelola, sehingga lender menanggung akibatnya. Pelajari pembahasan, lalu ulangi permainan.'],
+  ],
+  refl: [
+    'Jelaskan akad yang Anda gunakan antara lender, platform, dan penerima dana, serta alasan pemilihannya menurut Fatwa DSN-MUI 117/2018.',
+    'Keputusan mana yang paling memengaruhi kualitas pembiayaan (TWP90) Anda, dan akibat tertunda apa yang muncul darinya?',
+    'Bandingkan Rizqi Bersama dengan kasus Investree (2024) atau gagal bayar P2P syariah (2025): apa pelajaran tata kelolanya?',
+    'Rancanglah satu kebijakan penagihan yang beretika dan sesuai syariah bagi penerima yang mampu tetapi menunda.',
+  ],
+  pdfKicker: 'P2P FINANCING SYARIAH SIMULATION',
+  pdfTitle: 'Lembar Hasil Belajar: Rizqi Bersama',
+};
+</script>
+<script src="../saham/lib/mqtt-5.10.1.min.js" defer></script>
+<script src="../cf/kelas.js?v=1" defer></script>
+<script src="../saham/lib/jspdf-2.5.1.umd.min.js" defer></script>
+<script src="../cf/engine.js?v=2" defer></script>
+</body>
+</html>

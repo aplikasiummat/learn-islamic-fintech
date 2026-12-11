@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securities Crowdfunding Syariah Simulation</title>
+<meta name="description" content="Simulasi 12 bulan memimpin platform Securities Crowdfunding syariah: izin, kurasi penerbit, saham dan sukuk, fatwa, pasar sekunder, RUPSU, dan biaya bagi UMKM.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../cf/engine.css?v=2">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.SIM = {
+  key: 'scf',
+  eyebrow: 'Keuangan Digital Syariah · Magister · Sub-CPMK 9',
+  titleHtml: 'Securities Crowdfunding <em>Syariah</em> Simulation',
+  sub: 'Urun Berkah: mengantar UMKM ke pasar modal tanpa mengorbankan pemodal.',
+  lead: 'Anda memimpin **Urun Berkah**, platform fiktif Securities Crowdfunding (SCF) syariah. Selama 12 bulan Anda mengurus izin, mengurasi penerbit, memilih saham atau sukuk, menetapkan biaya, menghadapi pemodal yang ingin menjual efeknya, hingga penerbit yang terlambat membagi hasil. Beberapa keputusan baru terasa akibatnya beberapa bulan kemudian.',
+  org: 'Platform Urun Berkah',
+  role: 'CEO Urun Berkah',
+  stages: ['Izin', 'Kurasi', 'Struktur efek', 'Penawaran', 'Penyerahan dana', 'Pemantauan', 'Pasar sekunder'],
+  ind: [
+    { k: 'trust', label: 'Kepercayaan pemodal', start: 60 },
+    { k: 'sya', label: 'Kepatuhan syariah', start: 55 },
+    { k: 'qual', label: 'Kinerja penerbit', start: 65 },
+    { k: 'kas', label: 'Kas platform', start: 450, money: true, target: 550 },
+    { k: 'umkm', label: 'UMKM terdanai', start: 10, unit: 'penerbit', target: 30 },
+  ],
+  weights: { trust: 20, sya: 20, qual: 20, kas: 10, umkm: 5, quiz: 25 },
+  goals: [
+    'Menganalisis alur SCF dari pengajuan penerbit, uji tuntas, penawaran, penyerahan dana, hingga pasar sekunder (C4).',
+    'Menentukan akad saham dan sukuk SCF sesuai Fatwa DSN-MUI 140/2021 dan 137/2020, serta akad imbalan platform (C4).',
+    'Mengevaluasi risiko likuiditas, valuasi, gagal bayar sukuk, dan label syariah, beserta mitigasinya (C5).',
+    'Mensintesis rancangan SCF syariah yang lebih inklusif bagi UMKM tanpa melemahkan perlindungan pemodal (C6).',
+  ],
+  materi: 'Materi pendamping: deck **Securities Crowdfunding Syariah** (Pertemuan 10): sejarah ECF ke SCF, Shafiq, LBS Urun Dana, DanaHub, POJK 17/2025, dan biaya KSEI.',
+  rules: [
+    ['12 bulan, 12 keputusan', 'Setiap bulan ada satu situasi dengan tiga pilihan. Pilihan tidak dapat diubah.'],
+    ['Enam kuis akad', 'Kuis muncul setelah pembahasan dan menyumbang 25 dari 100 poin.'],
+    ['Akibat tertunda', 'Kurasi yang longgar dapat memunculkan penerbit bermasalah beberapa bulan kemudian.'],
+    ['Retake', 'Permainan dapat diulang kapan saja. Semua percobaan tercatat di PDF.'],
+  ],
+  howto: [
+    'Isi **nama lengkap dan NIM**, lalu tekan **Mulai bulan pertama**.',
+    'Setiap bulan, baca kabar dan situasi, lalu **pilih satu dari tiga keputusan**.',
+    'Baca **pembahasan**: alasan, dasar fatwa atau POJK, dan perubahan indikator di panel kiri.',
+    'Pada bulan tertentu, jawab **kuis akad**.',
+    'Setelah bulan 12, pelajari tinjauan, isi refleksi, lalu **unduh PDF** untuk diunggah ke LMS.',
+    'Ingin mencoba strategi lain? Tekan **Ulangi permainan**. Tombol **❓ Panduan** selalu ada di kanan atas.',
+  ],
+  months: [
+    { stage: 0, title: 'Jalan menuju izin',
+      sit: 'Urun Berkah baru berdiri dan antrean UMKM sudah panjang. Tim pendiri berdebat tentang cara paling cepat mulai beroperasi.',
+      opts: [
+        { t: 'Langsung menghimpun dana dari jamaah komunitas **sebelum izin keluar**, toh semua akadnya syariah.', short: 'Menghimpun sebelum izin', eff: { umkm: 6, kas: 60, sya: -10, trust: -6 }, bad: true, set: 'tanpaIzin', fb: 'Penawaran efek kepada publik tanpa izin penyelenggara adalah pelanggaran pasar modal, sekalipun akadnya syariah. Kandang.in yang pernah tercatat di IKD akhirnya tidak melanjutkan ke izin urun dana.' },
+        { t: 'Ajukan **izin OJK sebagai penyelenggara SCF**, minta **rekomendasi DSN-MUI**, dan angkat DPS sejak awal.', short: 'Izin OJK, rekomendasi DSN, DPS', eff: { sya: 14, trust: 8, kas: -40 }, best: true, set: 'izin', fb: 'Shafiq menempuh jalur ini: rekomendasi DSN-MUI U-097/2021 dan izin OJK KEP-37/D.04/2021, sekitar 8 bulan setelah POJK 57/2020 terbit. Izin dan DPS menjadi fondasi kepercayaan pemodal.' },
+        { t: 'Beroperasi sebagai **koperasi closed loop** dengan istilah "sukuk" untuk produk anggota.', short: 'Koperasi closed loop berlabel sukuk', eff: { umkm: 3, kas: 20, sya: -4 }, set: 'closedLoop', fb: 'Biaya kepatuhan lebih ringan, tetapi produk tersebut bukan efek tercatat, tanpa kustodian, dan di luar pengawasan OJK, sehingga perlindungan pemodal lebih tipis.' },
+      ],
+      ref: 'POJK 57/2020 jo. POJK 17/2025 tentang Penawaran Efek melalui Layanan Urun Dana Berbasis Teknologi Informasi; Kontan (2021) tentang izin Shafiq.',
+      quiz: { q: 'Fatwa DSN-MUI yang secara khusus mengatur penawaran efek syariah melalui layanan urun dana berbasis teknologi informasi adalah', opts: ['Fatwa 117/2018', 'Fatwa 140/2021', 'Fatwa 93/2014', 'Fatwa 62/2007'], a: 1, why: 'Fatwa DSN-MUI 140/DSN-MUI/VIII/2021 mengatur penawaran efek syariah melalui layanan urun dana. Fatwa 117/2018 untuk P2P financing.' } },
+
+    { stage: 1, title: 'Kedai kopi viral minta valuasi tinggi',
+      sit: 'Pemilik **kedai kopi viral** dengan 12 cabang ingin menjual 20% saham senilai Rp4 miliar. Artinya valuasi Rp20 miliar, sekitar **30 kali laba** tahun lalu.',
+      opts: [
+        { t: 'Setujui. Antusiasme pengikutnya pasti membuat penawaran laku dalam sehari.', short: 'Valuasi 30 kali laba disetujui', eff: { umkm: 2, kas: 70, qual: -12, trust: -3 }, bad: true, set: 'valuasiTinggi', fb: 'Tanpa pasar harian, valuasi tidak teruji harga. Pemodal ritel membayar mahal dan sulit keluar karena saham baru dapat dijual setelah satu tahun di jendela terbatas.' },
+        { t: '**Uji tuntas laporan keuangan**, bandingkan valuasi dengan usaha sejenis, dan tawarkan valuasi wajar beserta asumsinya.', short: 'Valuasi wajar dengan uji tuntas', eff: { qual: 10, trust: 6, kas: 20, umkm: 1 }, best: true, fb: 'Penyelenggara wajib menelaah penerbit sebelum menawarkan efeknya. Valuasi yang wajar dan terbuka melindungi pemodal sekaligus menjaga reputasi platform.' },
+        { t: 'Tolak semua usaha kuliner karena terlalu banyak pesaing.', short: 'Tolak semua kuliner', eff: { umkm: -2, kas: -20 }, fb: 'Aman, tetapi kuliner adalah salah satu sektor UMKM terbesar. Kurasi menyaring penerbit, bukan menutup sektor.' },
+      ],
+      ref: 'POJK 17/2025 tentang kewajiban penelaahan penerbit oleh penyelenggara; deck SCF Pertemuan 10, slide Alur SCF.' },
+
+    { stage: 2, title: 'Struktur efek proyek katering',
+      sit: 'Sebuah usaha katering memenangkan **kontrak makan siang 40 sekolah** selama 18 bulan dan butuh Rp2 miliar untuk dapur dan bahan baku. Pemiliknya tidak mau melepas kepemilikan.',
+      opts: [
+        { t: '**Sukuk mudharabah** dengan janji imbal hasil tetap 18% per tahun dan pokok dijamin penerbit.', short: 'Sukuk mudharabah imbal tetap, pokok dijamin', eff: { umkm: 1, kas: 40, sya: -12 }, bad: true, set: 'imbalTetap', fb: 'Dalam mudharabah, keuntungan dibagi dengan nisbah dari hasil nyata dan pengelola tidak boleh menjamin modal. Imbal tetap dan jaminan pokok oleh penerbit menggeser akad menjadi utang berbunga.' },
+        { t: '**Sukuk musyarakah atau mudharabah berbasis proyek** dengan nisbah dari laba kontrak, tenor 18 bulan, dan laporan realisasi tiap kuartal.', short: 'Sukuk berbasis proyek dengan nisbah', eff: { sya: 12, trust: 6, umkm: 1, kas: 20 }, best: true, set: 'sukukProyek', fb: 'Kontrak sekolah menjadi dasar proyek yang jelas. Bagi hasil mengikuti realisasi laba, tenor di bawah 2 tahun sesuai batas efek utang dan sukuk SCF, dan laporan kuartal menekan asimetri informasi.' },
+        { t: 'Paksa penerbit menjual **saham 40%** karena lebih mudah diadministrasikan.', short: 'Paksa jual saham 40%', eff: { qual: -4, trust: -2, umkm: -1 }, fb: 'Kebutuhan dana proyek berjangka jelas lebih cocok dengan sukuk. Memaksakan saham membuat pemilik kehilangan kendali tanpa alasan.' },
+      ],
+      ref: 'Fatwa DSN-MUI 137/DSN-MUI/IX/2020 tentang Sukuk; Fatwa 105/2016 tentang Penjaminan Pengembalian Modal; POJK 17/2025 Pasal 78 (tenor paling lama 2 tahun).',
+      quiz: { q: 'Penerbit sukuk mudharabah menjanjikan imbal hasil tetap 18% per tahun dari pokok. Masalah syariah utamanya adalah', opts: ['Tidak ada masalah selama diungkap', 'Keuntungan mudharabah harus berbentuk nisbah dari hasil nyata, bukan persentase tetap dari modal', 'Mudharabah hanya boleh untuk bank', 'Tenornya terlalu pendek'], a: 1, why: 'Keuntungan mudharabah dibagi berdasarkan nisbah atas keuntungan riil. Imbal tetap dari modal menjadikannya utang berimbal (riba).' } },
+
+    { stage: 3, title: 'Biaya platform',
+      sit: 'Bagian keuangan menyusun biaya agar platform menutup kurasi, DPS, sistem, dan biaya KSEI.',
+      opts: [
+        { t: '**Fee penempatan 5%** dari dana terhimpun yang berhasil, diungkap di prospektus, ditambah biaya KSEI apa adanya.', short: 'Fee 5% diungkap', eff: { kas: 70, trust: 4, sya: 5 }, best: true, fb: 'Imbalan atas jasa kurasi dan penawaran sah sebagai ijarah atau wakalah bil ujrah bila besarnya diketahui di muka. OJK pernah menyebut fee SCF umumnya sekitar 5%.' },
+        { t: 'Fee 3% di depan, ditambah **potongan diam-diam** dari setiap pembagian dividen dan bagi hasil.', short: 'Potongan tersembunyi', eff: { kas: 110, trust: -8, sya: -8 }, bad: true, set: 'potongan', fb: 'Potongan yang tidak diungkap adalah tadlis, dan mengambil bagian dari hasil usaha tanpa akad yang jelas merugikan pemodal.' },
+        { t: 'Gratis selama setahun agar penerbit berdatangan.', short: 'Gratis setahun', eff: { kas: -60, umkm: 4 }, fb: 'Penerbit bertambah, tetapi kas platform tergerus padahal biaya KSEI, DPS, dan pemantauan tetap berjalan.' },
+      ],
+      ref: 'Liputan6 (2021), "OJK Minta Ongkos Layanan SCF Jangan Terlalu Mahal"; Fatwa DSN-MUI 112/2017 (Ijarah) dan 113/2017 (Wakalah bil Ujrah).' },
+
+    { stage: 1, title: 'Minimarket dengan pendapatan rokok',
+      sit: 'Jaringan **minimarket** mengajukan penawaran saham. Sekitar **8% pendapatannya** berasal dari rokok dan produk tidak halal lainnya. Tim kurasi menyebut angka ini masih di bawah batas 10% Daftar Efek Syariah.',
+      opts: [
+        { t: 'Loloskan sebagai efek syariah karena masih di bawah batas DES.', short: 'Lolos karena di bawah 10%', eff: { umkm: 2, kas: 40, sya: -10 }, bad: true, set: 'rasioDes', fb: 'Batas rasio 10% adalah kriteria Daftar Efek Syariah untuk emiten bursa. SCF syariah menuntut kegiatan usaha penerbit sesuai syariah melalui opini DPS, sehingga tidak ada toleransi rasio.' },
+        { t: 'Minta penerbit **memisahkan atau menghentikan** lini produk tidak halal sebelum ditawarkan sebagai efek syariah, dengan opini DPS.', short: 'Pisahkan lini tidak halal dulu', eff: { sya: 12, trust: 4, umkm: 1 }, best: true, fb: 'Saringan SCF syariah berbasis substansi usaha. Penerbit dapat masuk setelah kegiatannya sesuai syariah, sehingga label syariah benar-benar bermakna.' },
+        { t: 'Tawarkan sebagai efek konvensional tanpa pemberitahuan kepada komunitas pemodal syariah.', short: 'Konvensional tanpa pemberitahuan', eff: { kas: 30, trust: -6, sya: -6 }, bad: true, fb: 'Pemodal yang memilih platform karena kehalalannya akan merasa tertipu. Pemisahan efek syariah dan konvensional harus jelas.' },
+      ],
+      ref: 'POJK 35/POJK.04/2017 tentang Kriteria dan Penerbitan DES; Fatwa DSN-MUI 140/2021.',
+      quiz: { q: 'Batas pendapatan tidak halal dibanding total pendapatan pada kriteria Daftar Efek Syariah adalah', opts: ['5%', '10%', '25%', '45%'], a: 1, why: 'Kriteria DES: pendapatan bunga dan pendapatan tidak halal lainnya tidak lebih dari 10%, serta utang berbasis bunga tidak lebih dari 45% aset. SCF syariah lebih ketat karena berbasis substansi usaha.' } },
+
+    { stage: 3, title: 'Penerbit butuh Rp15 miliar',
+      sit: 'Pabrik makanan beku yang sudah lolos kurasi ingin menghimpun **Rp15 miliar** sekaligus untuk ekspansi.',
+      opts: [
+        { t: 'Pecah penawaran melalui **dua anak usaha** agar masing-masing di bawah batas.', short: 'Pecah lewat anak usaha', eff: { kas: 80, sya: -6, trust: -8 }, bad: true, set: 'pecah', fb: 'Batas penghimpunan berlaku bagi penerbit beserta afiliasinya. Memecah penawaran untuk mengakali batas adalah pelanggaran.' },
+        { t: 'Batasi **Rp10 miliar dalam 12 bulan**, lalu rancang tahap kedua setelah realisasi tahap pertama dilaporkan.', short: 'Batas Rp10 miliar, bertahap', eff: { trust: 6, qual: 6, kas: 40 }, best: true, fb: 'POJK 17/2025 membatasi penghimpunan setiap penerbit paling banyak Rp10 miliar dalam 12 bulan. Tahapan berbasis realisasi juga menjadi uji kinerja.' },
+        { t: 'Tawarkan sekaligus di **dua platform SCF** pada waktu bersamaan.', short: 'Dua platform bersamaan', eff: { kas: 30, trust: -5, sya: -3 }, bad: true, fb: 'Penerbit dilarang menggunakan lebih dari satu penyelenggara pada waktu yang sama, karena pemodal tidak dapat melihat total kewajiban penerbit.' },
+      ],
+      ref: 'POJK 17/2025 Pasal 79 dan 81: batas Rp10 miliar per 12 bulan dan satu penyelenggara pada satu waktu.' },
+
+    { stage: 4, title: 'Dana proyek terkumpul penuh',
+      sit: 'Penawaran sukuk katering mencapai 100% dalam tiga minggu. Penerbit meminta seluruh dana cair hari ini.',
+      opts: [
+        { t: 'Cairkan **sekaligus** saat itu juga demi kepuasan penerbit.', short: 'Cair sekaligus', eff: { kas: 20, qual: -8 }, bad: true, set: 'cairSekaligus', fb: 'Dana yang cair sekaligus sulit dikendalikan penggunaannya. Penyerahan dana mensyaratkan dokumen dasar pengerjaan atau bukti kepemilikan proyek.' },
+        { t: 'Serahkan dana **setelah dokumen dasar proyek diserahkan**, dan untuk proyek besar secara **bertahap sesuai tonggak**.', short: 'Cair sesuai dokumen dan tonggak', eff: { qual: 10, trust: 6 }, best: true, set: 'tonggak', fb: 'POJK 57/2020 Pasal 41 mengatur penyerahan dana setelah penerbit menyerahkan dokumen dasar pengerjaan atau bukti kepemilikan proyek. Tahapan menekan risiko salah peruntukan.' },
+        { t: 'Tahan dana tiga bulan di rekening platform untuk memperoleh bagi hasil deposito.', short: 'Dana ditahan platform', eff: { kas: 30, sya: -8, trust: -6 }, bad: true, fb: 'Dana pemodal bukan milik platform. Menahannya untuk keuntungan sendiri adalah penyalahgunaan amanah.' },
+      ],
+      ref: 'POJK 57/POJK.04/2020 Pasal 41 tentang penyerahan dana dan distribusi efek.' },
+
+    { stage: 6, title: 'Pemodal ingin menjual efeknya',
+      sit: 'Seorang pemodal membutuhkan dana untuk biaya kuliah anaknya dan ingin menjual **sukuk katering** serta **saham kedai kopi** yang baru dibelinya enam bulan lalu.',
+      opts: [
+        { t: 'Buka **pasar jual beli di grup WhatsApp** komunitas agar cepat laku.', short: 'Jual beli di grup WhatsApp', eff: { trust: -6, sya: -4 }, bad: true, set: 'pasarGelap', fb: 'Perdagangan efek SCF hanya dapat dilakukan melalui sistem penyelenggara. Jual beli di luar sistem tidak tercatat di KSEI dan tanpa perlindungan.' },
+        { t: 'Jelaskan aturan: **sukuk SCF tidak dapat diperdagangkan**, sedangkan saham baru dapat dijual **setelah 1 tahun** di jendela Maret, Juni, September, Desember. Tawarkan **pembelian kembali oleh penerbit** bila diatur dalam akad.', short: 'Jelaskan aturan, buyback sesuai akad', eff: { trust: 5, sya: 4 }, best: true, fb: 'Inilah sisi kurang menguntungkan SCF dibandingkan bursa: tidak ada pasar harian. Edukasi sejak awal dan klausul pembelian kembali yang jelas menjadi mitigasinya.' },
+        { t: 'Platform membeli efeknya dengan dana sendiri di harga penuh.', short: 'Platform membeli efek', eff: { kas: -50, trust: 3 }, fb: 'Pemodal senang, tetapi platform menanggung risiko efek yang bukan urusannya dan menimbulkan konflik kepentingan.' },
+      ],
+      ref: 'POJK 17/2025 Pasal 78 (efek utang dan sukuk tidak dapat diperdagangkan) dan Pasal 96 (perdagangan saham setelah 1 tahun, empat jendela per tahun).',
+      quiz: { q: 'Menurut POJK 17/2025, saham yang diperoleh melalui SCF baru dapat diperdagangkan di pasar sekunder penyelenggara', opts: ['Setiap hari bursa', 'Setelah 6 bulan, kapan saja', 'Setelah didistribusikan paling singkat 1 tahun, pada jendela Maret, Juni, September, dan Desember', 'Tidak pernah dapat diperdagangkan'], a: 2, why: 'Pasal 96 POJK 17/2025 mensyaratkan saham telah didistribusikan paling singkat 1 tahun, diperdagangkan antar pemodal di penyelenggara yang sama pada bulan Maret, Juni, September, dan Desember.' } },
+
+    { stage: 5, title: 'Penerbit terlambat membagi hasil',
+      sit: 'Laba usaha katering turun karena harga bahan baku naik. Pembagian hasil kuartal ketiga **terlambat dan lebih kecil** dari proyeksi.',
+      opts: [
+        { t: 'Platform **menalangi diam-diam** agar pemodal tidak tahu dan reputasi terjaga.', short: 'Talangan diam-diam', eff: { kas: -60, trust: 2, sya: -8 }, bad: true, set: 'talangan', fb: 'Menutupi kinerja penerbit adalah tadlis dan membuat pemodal salah menilai risiko. Bila kejadian berulang, kas platform habis.' },
+        { t: 'Umumkan secara terbuka, gelar **RUPSU**, dan sepakati penyesuaian jadwal tanpa menambah kewajiban di luar nisbah.', short: 'Terbuka, RUPSU, penyesuaian jadwal', eff: { trust: 6, sya: 6, qual: 4 }, best: true, set: 'rupsu', fb: 'Dalam sukuk berbasis bagi hasil, laba yang turun berarti bagi hasil turun. RUPSU memberi pemegang sukuk hak memutuskan. FundEx menggelar RUPSU sukuk Pintu Masuk Pangan pada Agustus 2025.' },
+        { t: 'Kenakan **denda keterlambatan** yang menjadi tambahan imbal hasil pemodal.', short: 'Denda menjadi imbal hasil', eff: { kas: 10, sya: -10, qual: -4 }, bad: true, fb: 'Denda atas keterlambatan yang menjadi keuntungan pemodal adalah riba. Laba yang memang turun tidak boleh dipaksakan menjadi imbal tetap.' },
+      ],
+      ref: 'Media Indonesia (2025), "Wujudkan Transparansi SCF, Fundex Gelar RUPSU"; Fatwa DSN-MUI 137/2020 tentang Sukuk.' },
+
+    { stage: 3, title: 'Ustadz populer sebagai duta',
+      sit: 'Seorang **ustadz populer** bersedia menjadi duta Urun Berkah. Ia diminta menyampaikan bahwa investasi di platform ini **dijamin halal dan untung**.',
+      opts: [
+        { t: 'Gunakan kalimat "**dijamin halal dan pasti untung**" di semua iklan.', short: 'Dijamin halal dan pasti untung', eff: { umkm: 5, kas: 50, sya: -8, trust: -4 }, bad: true, set: 'figurJamin', fb: 'Tidak ada efek yang pasti untung. Kepercayaan yang bertumpu pada figur tanpa pengungkapan risiko rawan mission drift ketika target volume mengalahkan kurasi.' },
+        { t: 'Undang beliau ke **DPS formal yang terdaftar**, dan kampanye edukasi menekankan **risiko dan hak pemodal**.', short: 'Figur di DPS formal, edukasi risiko', eff: { sya: 10, trust: 6, umkm: 2 }, best: true, fb: 'Kontras LBS Urun Dana dan Shafiq menunjukkan bahwa substansi syariah dan bentuk formal harus berjalan bersama: figur memperkuat kepercayaan, DPS yang terdaftar melembagakannya.' },
+        { t: 'Tolak semua kerja sama dengan tokoh agama.', short: 'Tolak semua tokoh agama', eff: { umkm: -1 }, fb: 'Aman, tetapi kehilangan peluang edukasi pasar modal syariah kepada jamaah yang selama ini belum terjangkau.' },
+      ],
+      ref: 'Ebrahim, Battilana, dan Mair (2014) tentang mission drift; Al-Mizan IIQ (2024) tentang kepatuhan LBS terhadap Fatwa 140/2021.',
+      quiz: { q: 'Sebuah platform tidak menonjolkan label syariah, tetapi seluruh penerbitnya terkurasi syariah oleh pakar fikih muamalah. Dalam akuntansi, prinsip yang menggambarkan hal ini adalah', opts: ['Form over substance', 'Substance over form', 'Going concern', 'Konservatisme'], a: 1, why: 'Substance over form: substansi ekonomi dan syariah lebih menentukan daripada bentuk formalnya. Walau demikian, bentuk formal tetap dibutuhkan untuk melindungi publik.' } },
+
+    { stage: 1, title: 'Warung yang butuh Rp150 juta',
+      sit: 'Dua puluh **warung kelontong** di satu kecamatan masing-masing butuh sekitar Rp150 juta. Bila ditawarkan sendiri-sendiri, biaya fee, KSEI, legal, dan pelaporan terlalu berat bagi warung.',
+      opts: [
+        { t: 'Tawarkan 20 warung sebagai 20 penerbit terpisah dengan biaya penuh.', short: '20 penerbit terpisah', eff: { umkm: 3, qual: -8, trust: -2 }, bad: true, set: 'mikroMahal', fb: 'Biaya tetap per penerbit (fee, KSEI Rp3,75 juta di muka dan Rp2,5 juta per tahun, legal, laporan) menjadi beban berat bagi usaha mikro, sehingga risiko gagal bayar meningkat.' },
+        { t: 'Bentuk **klaster melalui koperasi atau BMT mitra sebagai satu penerbit**, lalu koperasi menyalurkan ke 20 warung dengan pendampingan.', short: 'Klaster lewat koperasi sebagai penerbit', eff: { umkm: 6, qual: 6, trust: 5, sya: 3 }, best: true, set: 'klaster', fb: 'Koperasi dapat menjadi penerbit SCF. Biaya tetap ditanggung satu penerbit, sedangkan koperasi yang mengenal anggotanya menurunkan risiko. Inilah jembatan antara SCF dan model closed loop.' },
+        { t: 'Tolak semua usaha mikro karena tidak ekonomis.', short: 'Tolak usaha mikro', eff: { umkm: -2, trust: -2 }, fb: 'Secara biaya masuk akal, tetapi menguatkan kritik bahwa SCF hanya melayani UMKM menengah yang sudah tertata.' },
+      ],
+      ref: 'KSEI, Tata Cara Pendaftaran Efek melalui Layanan Urun Dana (biaya); POJK 17/2025 (penerbit berbentuk koperasi); deck SCF Pertemuan 10, slide Benarkah Membantu UMKM.' },
+
+    { stage: 6, title: 'Arah tahun kedua',
+      sit: 'Investor platform menilai pertumbuhan terlalu lambat dibandingkan pesaing dan menawarkan tiga arah untuk tahun kedua.',
+      opts: [
+        { t: 'Luncurkan produk "**sukuk**" di luar sistem KSEI agar lebih murah dan cepat.', short: 'Sukuk di luar KSEI', eff: { umkm: 5, kas: 60, sya: -10, trust: -8 }, bad: true, set: 'luarKsei', fb: 'Produk yang disebut sukuk tetapi tidak tercatat di KSEI kehilangan perlindungan efek dan berisiko dianggap penghimpunan dana ilegal.' },
+        { t: 'Tetap SCF syariah: **publikasikan kinerja setiap penerbit**, perluas klaster koperasi, dan siapkan penerbit terbaik naik ke bursa.', short: 'Transparansi kinerja dan klaster', eff: { trust: 8, qual: 6, kas: 40, umkm: 3 }, best: true, fb: 'Ukuran keberhasilan bergeser dari dana terhimpun menuju tingkat pemenuhan kewajiban penerbit, sejalan dengan saran strategis di kelas.' },
+        { t: 'Kejar volume dengan menurunkan standar kurasi.', short: 'Turunkan standar kurasi', eff: { umkm: 6, kas: 50, qual: -12, trust: -5 }, bad: true, fb: 'Volume naik, tetapi penerbit bermasalah ikut masuk dan kepercayaan pemodal menjadi taruhannya.' },
+      ],
+      ref: 'OJK, siaran pers RDKB 2026 (SCF Rp2,06 triliun, pangsa syariah 57,68%); deck SCF Pertemuan 10, slide Saran Strategis.',
+      quiz: { q: 'Biaya pendaftaran awal efek SCF di KSEI yang dibayar sekali oleh penerbit adalah', opts: ['Rp500 ribu', 'Rp2,5 juta', 'Rp3,75 juta', 'Rp25 juta'], a: 2, why: 'Menurut tata cara KSEI, biaya pendaftaran awal Rp3.750.000 dan biaya tahunan Rp2.500.000, belum termasuk PPN.' } },
+  ],
+  events: [
+    { id: 'e1', month: 3, if: 'tanpaIzin', text: 'Satgas PASTI memasukkan Urun Berkah ke daftar penawaran investasi tanpa izin. Dana komunitas harus dikembalikan.', eff: { trust: -14, kas: -60, umkm: -4 } },
+    { id: 'e2', month: 5, if: 'closedLoop', text: 'Anggota bertanya mengapa "sukuk" mereka tidak tercatat di KSEI. Sebagian menarik simpanan.', eff: { trust: -6 } },
+    { id: 'e3', month: 9, if: 'valuasiTinggi', text: 'Laba kedai kopi turun 40%. Pemodal yang membeli di valuasi 30 kali laba tidak dapat menjual sahamnya dan mengadu ke media.', eff: { trust: -10, qual: -6 } },
+    { id: 'e4', month: 8, if: 'imbalTetap', text: 'DPS menolak menandatangani opini syariah untuk sukuk berimbal tetap. Penawaran ditarik.', eff: { sya: -6, trust: -6, kas: -20 } },
+    { id: 'e5', month: 7, if: 'potongan', text: 'Pemodal membandingkan laporan penerbit dengan dana yang diterima dan menemukan potongan yang tidak pernah diumumkan.', eff: { trust: -10, sya: -4 } },
+    { id: 'e6', month: 8, if: 'pecah', text: 'OJK menemukan dua penawaran berasal dari kelompok usaha yang sama dan melampaui batas Rp10 miliar.', eff: { trust: -8, kas: -40 } },
+    { id: 'e7', month: 10, if: 'cairSekaligus', unless: 'tonggak', text: 'Sebagian dana katering terpakai untuk membuka cabang restoran baru. Dapur sekolah terlambat dan bagi hasil tertunda.', eff: { qual: -10, trust: -6 } },
+    { id: 'e7b', month: 10, if: 'tonggak', text: 'Pencairan bertahap membuat dapur sekolah selesai tepat waktu. Kontrak katering diperpanjang setahun.', eff: { qual: 6, trust: 4 }, good: true },
+    { id: 'e8', month: 11, if: 'pasarGelap', text: 'Seorang anggota grup WhatsApp tertipu penjual "saham SCF" yang ternyata tidak pernah memiliki efek tersebut.', eff: { trust: -8 } },
+    { id: 'e9', month: 12, if: 'talangan', text: 'Dua penerbit lain juga terlambat dan kas platform habis untuk menalangi. Talangan tidak dapat diteruskan.', eff: { kas: -80, trust: -10 } },
+    { id: 'e9b', month: 12, if: 'rupsu', text: 'Pemegang sukuk menghargai keterbukaan RUPSU. Mayoritas ikut lagi pada penawaran berikutnya.', eff: { trust: 5 }, good: true },
+    { id: 'e10', month: 12, if: 'figurJamin', text: 'Salah satu penerbit merugi dan potongan video "pasti untung" beredar luas. Nama baik sang ustadz ikut terseret.', eff: { trust: -10, sya: -4 } },
+    { id: 'e11', month: 12, if: 'klaster', text: 'Klaster koperasi warung membayar bagi hasil penuh. Pemda mengajak Urun Berkah memperluas model ke kecamatan lain.', eff: { umkm: 4, trust: 4 }, good: true },
+  ],
+  verdicts: [
+    [85, 'Jembatan UMKM ke pasar modal', 'Izin, kurasi, akad, dan pemantauan berjalan seimbang. Inilah rancangan SCF syariah yang dibahas di kelas.'],
+    [70, 'Kokoh dengan beberapa celah', 'Sebagian besar keputusan tepat. Periksa kembali bulan yang ditandai merah pada tinjauan.'],
+    [55, 'Tumbuh tetapi rapuh', 'Volume naik, namun beberapa keputusan menggerus kepercayaan pemodal atau kepatuhan syariah.'],
+    [0, 'Label syariah tanpa substansi', 'Pemodal menanggung risiko yang tidak diungkap. Pelajari pembahasan, lalu ulangi permainan.'],
+  ],
+  refl: [
+    'Jelaskan pilihan antara saham dan sukuk pada penerbit yang Anda kurasi, beserta akadnya menurut Fatwa DSN-MUI 140/2021 dan 137/2020.',
+    'Apa sisi kurang menguntungkan SCF dibandingkan saham dan sukuk di bursa, dan bagaimana Anda memitigasinya dalam permainan?',
+    'Benarkah SCF membantu UMKM mikro? Gunakan pengalaman bulan ke-11 dan data biaya KSEI untuk berargumen.',
+    'Bandingkan pendekatan Anda dengan Shafiq, LBS Urun Dana, atau DanaHub dari sisi bentuk formal dan substansi syariah.',
+  ],
+  pdfKicker: 'SECURITIES CROWDFUNDING SYARIAH SIMULATION',
+  pdfTitle: 'Lembar Hasil Belajar: Urun Berkah',
+};
+</script>
+<script src="../saham/lib/mqtt-5.10.1.min.js" defer></script>
+<script src="../cf/kelas.js?v=1" defer></script>
+<script src="../saham/lib/jspdf-2.5.1.umd.min.js" defer></script>
+<script src="../cf/engine.js?v=2" defer></script>
+</body>
+</html>
