@@ -169,6 +169,15 @@ const T = {
   skK8:"Nilai", skK8t:"Imbal hasil, soal, dan perilaku", skK8s:"40 poin imbal hasil, 30 poin soal di setiap peristiwa pasar, 30 poin perilaku dan kepatuhan syariah.",
   skDosen:"Untuk dosen: simulasi ini melengkapi materi Sukuk (Theory and Practice). Minta mahasiswa membawa laporan PDF ke kelas.",
   skCta:"Coba sendiri: apa yang terjadi pada sukuk Anda saat BI-Rate naik?",
+  sim7Meta:"12 bulan · 6 kuis akad · bisa diulang", sim7CardT:"P2P Financing Syariah Simulation", sim7CardD:"Memimpin platform P2P financing syariah fiktif Rizqi Bersama: akad sesuai Fatwa 117/2018, credit scoring, margin dan ta'zir, escrow, TWP90, penagihan beretika, dan DPS. Dilengkapi dashboard kelas live.",
+  sim8Meta:"12 bulan · 6 kuis akad · bisa diulang", sim8CardT:"Securities Crowdfunding Syariah Simulation", sim8CardD:"Memimpin platform SCF syariah fiktif Urun Berkah: izin OJK, kurasi penerbit, saham atau sukuk, batas Rp10 miliar, penyerahan dana, RUPSU, dan klaster UMKM. Dilengkapi dashboard kelas live.",
+  sim9Meta:"2 jendela × 10 hari · satu kali main", sim9CardT:"Pasar Sekunder SCF Syariah", sim9CardD:"Berdagang di pasar sekunder dengan pola ketentuan Shafiq dan LBS Urun Dana: order book, ARA dan ARB, biaya, settlement, serta godaan najsy dan rumor menurut Fatwa 80/2011.",
+  sim10Meta:"12 bulan · obligasi dan sukuk", sim10CardT:"Bursa Sukuk Simulation", sim10CardD:"Lelang SBSN, sukuk ritel SR dan ST, CWLS, dan pasar sekunder sukuk korporasi selama 12 bulan, lengkap dengan laporan PDF.",
+  sim11Meta:"6 tahun · amil, nazhir, BPKH", sim11CardT:"Simulasi Dana Sosial (Amanah)", sim11CardD:"Mengelola dana zakat, wakaf, dan haji selama enam tahun: godaan penyalahgunaan, gagal bayar mitra, dan keputusan tata kelola yang amanah.",
+  sim12Meta:"8 agen AI · tanpa token", sim12CardT:"Kantor AI SantriBos", sim12CardD:"Memimpin kantor berisi agen AI: menyetujui transaksi, memberi perintah, dan menjalankan MVP produk lima fase dalam suasana kantor yang hidup.",
+  sim13Meta:"15 soal · duel kelas", sim13CardT:"AI Check-Up", sim13CardD:"Mengukur ketergantungan pada AI lewat 15 soal, lalu duel antarpeserta di kelas dengan papan peringkat langsung.",
+  sim14Meta:"DBCF, RCF, Agregator · turnamen", sim14CardT:"Liga Crowdfunding Syariah", sim14CardD:"Tiga simulasi crowdfunding dimainkan berurutan, lalu babak grup dan final antarkelompok di kelas.",
+  simBtnAlt:"Simulasi lanjutan",
   sim5CardT:"Reward Based Crowdfunding Simulation", sim5CardD:"Memimpin platform urun dana berbasis imbalan selama 12 bulan: akad per tingkatan imbalan, rekening penampung, pencairan bertahap, akibat tertunda, kuis akad, dan lembar hasil PDF.", sim5Meta:"12 bulan · kuis akad · PDF",
   sim6CardT:"Agregator Syariah Simulation", sim6CardD:"Memimpin aplikasi pembanding produk keuangan syariah: izin, penyaringan syariah, amanah data, urutan rekomendasi netral, akad samsarah dan ju'alah, serta godaan memegang dana pengguna.", sim6Meta:"12 bulan · kuis akad · PDF",
   sim4CardT:"Duel Komite Pembiayaan BPRS", sim4CardD:"Reviewer legal dan risiko melawan komputer: 5C, neraca, siklus kas, opini audit, trik AO, pemalsuan data MUP, dan sidang komite pembiayaan BPRS. Dengan dashboard pengajar.", sim4Meta:"10 babak · 15–30 menit · lawan komputer",
@@ -215,7 +224,7 @@ const T = {
   heroEyebrow:"Knowledge Waqf · Islamic Fintech",
   heroLead:"Now everyone can learn Islamic Fintech. Lecture materials, Indonesian case studies, and an interactive simulation originally prepared for Universitas Tazkia students are now open to the public at no cost, so anyone can understand the contracts, risks, and business models of Islamic digital finance.",
   ctaStart:"Explore the Materials", ctaSim:"Try the DBCF Simulation",
-  fact1:"Lecture Decks", fact2:"Simulation", fact3:"Learning Topics", fact4:"Cost to Learn",
+  fact1:"Lecture Decks", fact2:"Simulations", fact3:"Learning Topics", fact4:"Cost to Learn",
   ayatTr:"“And say: My Lord, increase me in knowledge.”", ayatRef:"Qur'an, Ta-Ha · 114",
   hadisTr:"“When a person dies, their deeds come to an end except for three: a continuing charity, beneficial knowledge, or a righteous child who prays for them.”", hadisRef:"Narrated by Muslim",
   marqLbl:"Contracts",
@@ -370,6 +379,15 @@ const T = {
   skK8:"Score", skK8t:"Return, questions, conduct", skK8s:"40 points for return, 30 for questions at market events, 30 for conduct and sharia compliance.",
   skDosen:"For lecturers: this simulation accompanies the Sukuk (Theory and Practice) deck. Ask students to bring their PDF report to class.",
   skCta:"Try it: what happens to your sukuk when BI-Rate rises?",
+  sim7Meta:"12 months · 6 contract quizzes · retakes allowed", sim7CardT:"Islamic P2P Financing Simulation", sim7CardD:"Lead Rizqi Bersama, a fictional Islamic P2P financing platform: contracts under Fatwa 117/2018, credit scoring, margins and ta'zir, escrow, TWP90, ethical collection, and the Shariah board. Includes a live class dashboard.",
+  sim8Meta:"12 months · 6 contract quizzes · retakes allowed", sim8CardT:"Islamic Securities Crowdfunding Simulation", sim8CardD:"Lead Urun Berkah, a fictional Islamic SCF platform: OJK licensing, issuer curation, shares or sukuk, the Rp10 billion cap, fund release, sukuk holder meetings, and MSME clusters. Includes a live class dashboard.",
+  sim9Meta:"2 windows × 10 days · one attempt only", sim9CardT:"SCF Secondary Market Simulation", sim9CardD:"Trade in the secondary market under rules patterned on Shafiq and LBS Urun Dana: order book, price limits, fees, settlement, and the temptations of najsy and rumours under Fatwa 80/2011.",
+  sim10Meta:"12 months · bonds and sukuk", sim10CardT:"Sukuk Market Simulation", sim10CardD:"Government sukuk auctions, retail SR and ST, CWLS, and a corporate sukuk secondary market over 12 months, with a PDF report.",
+  sim11Meta:"6 years · amil, nazhir, BPKH", sim11CardT:"Social Fund Simulation (Amanah)", sim11CardD:"Manage zakat, waqf, and hajj funds over six years: temptations to misuse funds, partner defaults, and trustworthy governance decisions.",
+  sim12Meta:"8 AI agents · no tokens", sim12CardT:"SantriBos AI Office", sim12CardD:"Run an office of AI agents: approve transactions, give commands, and take a product MVP through five phases in a lively office.",
+  sim13Meta:"15 questions · class duels", sim13CardT:"AI Check-Up", sim13CardD:"Measure AI dependence with 15 questions, then duel classmates with a live leaderboard.",
+  sim14Meta:"DBCF, RCF, Aggregator · tournament", sim14CardT:"Islamic Crowdfunding League", sim14CardD:"Three crowdfunding simulations played in sequence, followed by group rounds and a class final.",
+  simBtnAlt:"Follow-up simulation",
   sim5CardT:"Reward Based Crowdfunding Simulation", sim5CardD:"Lead a reward-based crowdfunding platform for 12 months: contracts per reward tier, escrow, milestone disbursement, delayed consequences, contract quizzes, and a PDF result sheet (in Indonesian).", sim5Meta:"12 months · quizzes · PDF",
   sim6CardT:"Islamic Aggregator Simulation", sim6CardD:"Lead an Islamic financial product comparison app: licensing, sharia screening, data trust, neutral ranking, samsarah and ju'alah fees, and the temptation to hold user funds (in Indonesian).", sim6Meta:"12 months · quizzes · PDF",
   sim4CardT:"BPRS Financing Committee Duel", sim4CardD:"Legal and risk reviewers versus the computer: 5C, balance sheet, cash cycle, audit opinion, account officer tricks, falsified financing memos, and the committee hearing. With an instructor dashboard (Indonesian).", sim4Meta:"10 rounds · 15–30 minutes · vs computer",
@@ -429,16 +447,16 @@ const MODS = [
  {no:"05", lvl:"s2", pg:20, f:"05-tokenisasi-real-world-asset.pdf",
   t:{id:"Tokenisasi Real World Asset: Mirip Efek, Tanpa Pagar Bursa", en:"Real World Asset Tokenisation: Securities-like, Without Exchange Safeguards"},
   d:{id:"Definisi, model bisnis, akad, akuntansi, risiko, dan RPOJK, serta kasus Goro, Orbitum, emas, SRIA, dan wakaf.", en:"Definitions, business models, contracts, accounting, risks, and the draft OJK rules, with the Goro, Orbitum, gold, SRIA, and waqf cases."}},
- {no:"06", lvl:"s1", pg:20, f:"06-donation-based-crowdfunding.pdf", sim:true, feat:true,
+ {no:"06", lvl:"s1", pg:20, f:"06-donation-based-crowdfunding.pdf", sim:["dbcf","liga"], feat:true,
   t:{id:"Model Bisnis Donation Based Crowdfunding", en:"The Donation Based Crowdfunding Business Model"},
   d:{id:"Fenomena donasi daring, pelajaran dari ACT, teori Mission Drift, akad, risiko, perizinan, serta studi kasus Kitabisa dan Raihmimpi.", en:"Online giving in Indonesia, lessons from ACT, mission drift theory, contracts, risks, licensing, and the Kitabisa and Raihmimpi case studies."}},
  {no:"09", lvl:"s2", pg:15, f:"09-agregator-syariah.pdf", sim:"agregator",
   t:{id:"Model Bisnis Agregator Syariah: Memperantarai tanpa Menyesatkan", en:"The Islamic Aggregator Business Model: Intermediating without Misleading"},
   d:{id:"Alur agregasi, akad samsarah dan ju'alah, konflik kepentingan, privasi data, serta diskusi kasus Kandang.in, Oneshaf, dan Mobilima.", en:"The aggregation flow, samsarah and ju'alah contracts, conflicts of interest, data privacy, and the Kandang.in, Oneshaf, and Mobilima cases."}},
- {no:"09", lvl:"s2", pg:22, f:"09k-agregator-syariah-kritis.pdf", sim:"agregator",
+ {no:"09", lvl:"s2", pg:22, f:"09k-agregator-syariah-kritis.pdf", sim:["agregator","liga"],
   t:{id:"Agregator Syariah Edisi Kritis: Satu Kaki lawan Dua Kaki", en:"Islamic Aggregators, Critical Edition: One Leg versus Two Legs"},
   d:{id:"Sejarah agregator syariah, mengapa agregator konvensional lebih berhasil, ekonomi satu kaki lawan dua kaki, kasus Mobilima, dan saran strategis.", en:"The history of Islamic aggregators, why conventional aggregators fared better, one-leg versus two-leg economics, the Mobilima case, and strategic advice."}},
- {no:"10", lvl:"s2", pg:20, f:"10-securities-crowdfunding-syariah.pdf", sim:"scf",
+ {no:"10", lvl:"s2", pg:20, f:"10-securities-crowdfunding-syariah.pdf", sim:["scf","sekunder"],
   t:{id:"Securities Crowdfunding Syariah: Benarkah Membantu UMKM?", en:"Islamic Securities Crowdfunding: Does It Really Help MSMEs?"},
   d:{id:"Dari ECF ke SCF, Shafiq dan paradoks figur, BMC, Fatwa 140/2021 dan 137/2020, pasar sekunder lawan bursa, biaya KSEI, koperasi closed loop, dan LBS substance over form.", en:"From ECF to SCF, Shafiq and the founder paradox, the BMC, Fatwas 140/2021 and 137/2020, the secondary market versus the exchange, KSEI fees, closed-loop cooperatives, and LBS substance over form."}},
  {no:"12", lvl:"s1", pg:32, f:"12-p2p-financing-s1.pdf", sim:"p2p",
@@ -528,7 +546,7 @@ function modCard(m){
         <button class="btn ink sm" type="button" data-view="${m.f}" data-title="${m.t[lang].replace(/"/g,'&quot;')}">${L.open}</button>
         <a class="btn sm" href="${BASE}materi/${m.f}" download>${L.dl}</a>
         ${m.extra ? `<a class="btn sm" href="${BASE}materi/${m.extra}" target="_blank" rel="noopener">${L.module}</a>` : ""}
-        ${m.sim ? `<a class="btn gold sm" href="${BASE}simulasi/${m.sim===true?'dbcf':m.sim}/">${L.play}</a>` : ""}
+        ${m.sim ? [].concat(m.sim===true?'dbcf':m.sim).map((x,i) => `<a class="btn ${i?'':'gold '}sm" href="${BASE}simulasi/${x}/">${i?L.simBtnAlt:L.play}</a>`).join('') : ""}
       </div>
     </div></article>`;
 }
@@ -544,7 +562,7 @@ function simCard2(){
   const L = T[lang];
   return `<article class="mod corner reveal" style="background:radial-gradient(ellipse at 30% 0%,#1b3a63,#0a1730 70%);border-color:var(--gold);color:#e9e4d5">
     <a class="thumb" href="${BASE}simulasi/saham/" style="display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#1b3a63,#06101f)"><span class="foil" style="font-family:var(--ar);font-size:60px;line-height:1">مُشَارَكَة</span><span class="tag m">${L.lvlSim}</span></a>
-    <div class="body"><div class="meta" style="color:#a9b4ab">20 ${L.minutes} · 10 ${L.sim2Days}</div>
+    <div class="body"><div class="meta" style="color:#a9b4ab">15 ${L.minutes} · 20 ${L.sim2Days}</div>
     <h3 style="color:#fff">${L.sim2CardT}</h3><p style="color:#c3cec6">${L.sim2CardD}</p>
     <div class="acts"><a class="btn gold sm" href="${BASE}simulasi/saham/">${L.play}</a></div></div></article>`;
 }
@@ -593,6 +611,14 @@ function renderMods(){
     const simX = (n, kw) => (filter==="all" || filter==="sim") && (!q || (T.id["sim"+n+"CardT"]+" "+T.id["sim"+n+"CardD"]+" "+T.en["sim"+n+"CardD"]+" "+kw).toLowerCase().includes(q));
     if (simX(5, "rcf reward crowdfunding istishna salam imbalan")) html += simCardX(5, "rcf", "جَعَالَة", "#123d3a", "#16504a");
     if (simX(6, "agregator aggregator samsarah wasathah pembanding")) html += simCardX(6, "agregator", "سَمْسَرَة", "#2b1d4a", "#3a2a63");
+    if (simX(7, "p2p lending financing fatwa 117 twp90 paylater")) html += simCardX(7, "p2p", "مُرَابَحَة", "#123a5e", "#18367A");
+    if (simX(8, "scf securities crowdfunding urun dana sukuk saham")) html += simCardX(8, "scf", "مُشَارَكَة", "#3a2410", "#5a3612");
+    if (simX(9, "pasar sekunder secondary market shafiq lbs najsy")) html += simCardX(9, "sekunder", "سُوق", "#123d3a", "#16504a");
+    if (simX(10, "sukuk sbsn sr st cwls obligasi")) html += simCardX(10, "sukuk", "صُكُوك", "#1b3a63", "#24497a");
+    if (simX(11, "amanah zakat wakaf haji dana sosial")) html += simCardX(11, "amanah", "أَمَانَة", "#3a1a2e", "#552541");
+    if (simX(12, "santribos kantor ai agen mvp")) html += simCardX(12, "santribos", "مَكْتَب", "#1f2a52", "#2b3a70");
+    if (simX(13, "ai check-up kecerdasan buatan duel")) html += simCardX(13, "aicheckup", "ذَكَاء", "#2a1f52", "#3a2b70");
+    if (simX(14, "liga turnamen crowdfunding dbcf rcf agregator")) html += simCardX(14, "liga", "دَوْرِي", "#3a2a10", "#4a3412");
     cat.innerHTML = html || `<div class="empty">${T[lang].empty}</div>`;
   }
   const reads = $("#reads");
@@ -742,7 +768,10 @@ function slider(){
   go(0); auto();
 }
 /* counter */
+// daftar seluruh simulasi interaktif (perbarui bila menambah simulasi)
+const SIMS = ["dbcf","saham","sukuk","amanah","santribos","aicheckup","mmq","komite","rcf","p2p","scf","sekunder","agregator","liga"];
 function counters(){
+  $$("[data-auto]").forEach(el => { const n = el.dataset.auto==="sims" ? SIMS.length : el.dataset.auto==="mods" ? MODS.length : 0; if (n) { el.dataset.count = n; el.textContent = n; } });
   const els = $$("[data-count]"); if (!els.length) return;
   const run = el => { const to = +el.dataset.count, pre = el.dataset.pre || ""; let t0 = null;
     const step = ts => { if (!t0) t0 = ts; const k = Math.min(1, (ts-t0)/1400); el.textContent = pre + Math.round(to * (1 - Math.pow(1-k,3))); if (k < 1) requestAnimationFrame(step); };
