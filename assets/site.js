@@ -6,7 +6,7 @@ document.documentElement.classList.add("js");
 
 const T = {
  id:{
-  topbar:"<b>Wakaf ilmu</b> dari Dr. Yaser Taufik Syamlan, ME, CIFP",
+  topbar:"<b>Wakaf ilmu</b> dari Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP",
   topbar2:"Terbuka dan gratis untuk semua",
   nav0:"Beranda", nav1:"Bahan Ajar", nav2:"Simulasi", nav3:"Peta Belajar", nav4:"Penyusun", navCta:"Mulai Belajar",
   pre:"LEARN ISLAMIC FINTECH · UNIVERSITAS TAZKIA",
@@ -35,7 +35,7 @@ const T = {
   scrQ:"Kuis akad", scrQt:"Investor membeli saham PT teknologi milik grup. Akad yang paling mendekati adalah?",
   scrO1:"A. Bentuk PT dengan harga jasa wajar dan kunci misi", scrO2:"B. Bentuk PT dengan target pertumbuhan agresif", scrO3:"C. Tetap satu yayasan dan bangun Karyawan AI",
   scrM1:"Kepercayaan publik", scrM2:"Kepatuhan syariah", scrM3:"Misi sosial",
-  pathEyebrow:"Peta Belajar", pathTitle:"Empat belas topik Islamic Fintech", pathLead:"Peta ini mengikuti Rencana Pembelajaran Semester mata kuliah Keuangan Digital Syariah di Universitas Tazkia. Topik bertanda emas sudah tersedia, sedangkan topik lainnya ditambahkan secara bertahap.",
+  pathEyebrow:"Peta Belajar", pathTitle:"Empat belas topik Islamic Fintech", pathLead:"Peta ini mengikuti Rencana Pembelajaran Semester mata kuliah Keuangan Digital Syariah di Universitas Tazkia. Topik bertanda oranye sudah tersedia, sedangkan topik lainnya ditambahkan secara bertahap.",
   ready:"Tersedia", soon:"Segera hadir",
   howEyebrow:"Cara Belajar", howTitle:"Empat langkah sederhana",
   h1t:"Pilih topik", h1s:"Mulai dari Pertemuan 1 untuk memahami ekosistem, atau langsung ke topik yang dibutuhkan.",
@@ -43,14 +43,14 @@ const T = {
   h3t:"Mainkan simulasi", h3s:"Uji pemahaman melalui keputusan bulanan dalam simulasi interaktif.",
   h4t:"Tulis refleksi", h4s:"Kaitkan hasil simulasi dengan kasus nyata, lalu bagikan pelajaran tersebut kepada orang lain.",
   aboutEyebrow:"Penyusun Materi",
-  about1:"Dr. Yaser Taufik Syamlan, ME, CIFP merupakan dosen Universitas Tazkia yang mengampu Teknologi Keuangan Islam pada jenjang Sarjana dan Keuangan Digital Syariah pada Program Magister Ekonomi Syariah, serta pemerhati perbankan syariah. Beliau pernah terlibat dalam penyusunan produk Shariah Restricted Investment Account (SRIA) bersama OJK dan Asbisindo.",
+  about1:"Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP merupakan dosen tetap Universitas Tazkia yang mengampu Teknologi Keuangan Islam pada jenjang Sarjana dan Keuangan Digital Syariah pada Program Magister Ekonomi Syariah, serta pemerhati perbankan syariah. Beliau merupakan lulusan Magister Ekonomi Syariah (S2) Universitas Tazkia dan meraih Doktor Manajemen dari Universitas Indonesia, serta memegang sertifikasi Chartered Islamic Finance Professional (CIFP) dari INCEIF, Malaysia, yang setara dengan jenjang magister. Beliau pernah terlibat dalam penyusunan produk Shariah Restricted Investment Account (SRIA) bersama OJK dan Asbisindo.",
   about2:"Di Tazkia, beliau mengembangkan pembelajaran berbasis kasus dan simulasi, di mana mahasiswa tidak hanya memahami akad, tetapi juga berlatih mengambil keputusan sebagaimana pengelola lembaga keuangan syariah. Sejalan dengan karakter T.A.Z.K.I.A, materi tersebut kini diwakafkan agar literasi keuangan digital syariah dapat dinikmati oleh siapa saja.",
   quote:"Ilmu yang bermanfaat sebaiknya mengalir seperti wakaf: pokoknya tetap terjaga, manfaatnya terus dinikmati banyak orang.",
   quoteBy:"Semangat wakaf ilmu di balik situs ini",
   archCap:"WAKAF ILMU",
   ctaTitle:"Bersama membumikan <em class=\"foil\">literasi Islamic Fintech</em> untuk semua",
   ctaBtn2:"Bagikan Situs Ini", copied:"Tautan disalin",
-  footAbout:"Wakaf ilmu dari Dr. Yaser Taufik Syamlan, ME, CIFP bersama Universitas Tazkia untuk memudahkan siapa pun belajar Islamic Fintech.",
+  footAbout:"Wakaf ilmu dari Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP bersama Universitas Tazkia untuk memudahkan siapa pun belajar Islamic Fintech.",
   footNav:"Jelajahi", footLic:"Lisensi",
   footLicTxt:"Materi dilisensikan dengan <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.id\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a>: boleh dipelajari, dibagikan, dan diadaptasi untuk pembelajaran dengan menyebut sumber, tidak untuk tujuan komersial. Angka dan peristiwa dalam simulasi bersifat fiktif.",
   footBottom:"© 2026 Learn Islamic Fintech with Tazkia",
@@ -62,13 +62,14 @@ const T = {
   close:"Tutup", newTab:"Buka di tab baru",
   simCardT:"Donation Based Crowdfunding Simulation", simCardD:"Simulasi 10 menit memimpin platform donasi fiktif: kuis akad, alur DBCF, register risiko, nilai, dan lembar refleksi PDF.",
   lvlSim:"Simulasi", minutes:"menit", term:"Gasal 2026/2027",
-  menuAbout:"Tentang", mKisah:"Kisah Wakaf Ilmu", mPenyusun:"Penyusun Materi", mCara:"Cara Belajar", mKolom:"Kolom Penyusun",
+  menuAbout:"Tentang", mKisah:"Kisah Wakaf Ilmu", mPenyusun:"Penyusun Materi", mCara:"Cara Belajar", mKolom:"Kolom Penyusun", mLinkedin:"Postingan LinkedIn",
   menuPub:"Publikasi", mDeck:"Deck Kuliah", mModul:"Modul Bacaan", mBacaan:"Bacaan Pendukung",
   searchHint:"TEKAN ESC UNTUK MENUTUP", searchBig:"Cari bahan ajar...",
   s2Eyebrow:"Simulasi Interaktif", s2Title:"Donation Based Crowdfunding Simulation", s2Lead:"Pimpin platform donasi fiktif selama 12 bulan dalam 10 menit, lalu unduh lembar hasil belajar Anda.",
   s3Eyebrow:"Bahan Ajar Unggulan", s3Title:"Payment Gateway dan Blockchain", s3Lead:"Dari QRIS hingga kripto dan NFT, lengkap dengan fatwa dari sepuluh negara. 66 halaman, gratis untuk diunduh.", s3Btn:"Unduh Deck",
-  kolEyebrow:"Kolom Penyusun", kolLead:"Tulisan analisis Dr. Yaser Taufik Syamlan di media nasional, sebagai pengayaan atas bahan ajar di situs ini.",
+  kolEyebrow:"Kolom Penyusun", kolLead:"Tulisan analisis Assoc. Prof. Dr. Yaser Taufik Syamlan di Republika, sebagai pengayaan atas bahan ajar di situs ini.",
   kolCat:"Republika · Analisis · 11 April 2020", kolT:"Inovasi Produk Bank Syariah Terganjal GWM", kolS:"Mengapa Shariah Restricted Investment Account (SRIA) sebaiknya tidak diikutkan dalam perhitungan Giro Wajib Minimum, dan dampaknya bagi pembiayaan proyek.", kolRead:"BACA SELENGKAPNYA →",
+  liEyebrow:"Catatan di LinkedIn", liTitle:"Postingan <em>LinkedIn</em>", liLead:"Catatan pendek Assoc. Prof. Dr. Yaser Taufik Syamlan tentang keuangan syariah, kampus, dan ekosistem halal. Baca selengkapnya dan ikuti diskusinya di LinkedIn.", liMore:"Ikuti di LinkedIn →", liRead:"Baca di LinkedIn →", kolAll:"Semua tulisan di Republika", kolNews:"Liputan",
   kolMore:"Ingin materi ini dipakai di kampus atau lembaga Anda? Silakan gunakan dan bagikan dengan menyebut sumber.",
   selEyebrow:"Selayang Pandang", selTitle:"Seputar Learn Islamic Fintech with Tazkia", selBtn:"Selengkapnya tentang Wakaf Ilmu", galCap:"Universitas Tazkia",
   cntEyebrow:"Capaian", cntTitle:"Belajar tanpa biaya, kapan saja",
@@ -204,10 +205,10 @@ const T = {
   ssKelasT:"Main bareng satu kelas (mabar)", ssKelasS:"Dosen membuka kelas dan mendapat kode. Mahasiswa memilih Join a class lalu memasukkan kode itu. Semua melihat pasar yang sama; dosen memulai, menjeda, dan mengakhiri permainan, mengirim isu yang menggerakkan harga, serta memantau papan peringkat berisi imbal hasil, nilai, dan profil perilaku, lalu mengunduh nilainya dalam CSV. Mahasiswa juga bisa bermain sendiri 20 menit atau tanpa batas waktu.", ssKelasBtn:"Buka kelas (dosen)", ssKelasJoin:"Gabung kelas (mahasiswa)",
   sim2CardT:"Bursa Syariah: Simulasi Saham", sim2CardD:"Simulasi saham dan sukuk sebulan bursa (15 menit) ala BEI di akun SOTS, modal Rp1 miliar, target +50%: screening DES, ARA/ARB, rumor dan pengumuman, papan sukuk, proses IPO lengkap, BI Rate, MSCI, review DES, purifikasi dividen, dan laporan PDF berisi nilai serta profil perilaku.", sim2Days:"hari bursa",
   baCrumb:"Bahan Ajar",
-  cr1:"Universitas Tazkia", cr4:"Sertifikasi keuangan Islam"
+  cr1:"Universitas Tazkia", cr4:"INCEIF, Malaysia · setara S2", crS2:"Universitas Tazkia", crRifa:"Sertifikasi keuangan Islam"
  },
  en:{
-  topbar:"<b>A knowledge waqf</b> from Dr. Yaser Taufik Syamlan, ME, CIFP",
+  topbar:"<b>A knowledge waqf</b> from Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP",
   topbar2:"Open and free for everyone",
   nav0:"Home", nav1:"Learning Materials", nav2:"Simulation", nav3:"Learning Path", nav4:"Author", navCta:"Start Learning",
   pre:"LEARN ISLAMIC FINTECH · UNIVERSITAS TAZKIA",
@@ -236,7 +237,7 @@ const T = {
   scrQ:"Akad quiz", scrQt:"An investor buys shares in the group's technology company. Which contract is closest?",
   scrO1:"A. Set up a company with fair fees and a mission lock", scrO2:"B. Set up a company with aggressive growth targets", scrO3:"C. Stay a single foundation and build AI employees",
   scrM1:"Public trust", scrM2:"Shariah compliance", scrM3:"Social mission",
-  pathEyebrow:"Learning Path", pathTitle:"Fourteen Islamic Fintech topics", pathLead:"This path follows the semester plan of the Islamic Digital Finance course at Universitas Tazkia. Topics marked in gold are available now; the rest will be added gradually.",
+  pathEyebrow:"Learning Path", pathTitle:"Fourteen Islamic Fintech topics", pathLead:"This path follows the semester plan of the Islamic Digital Finance course at Universitas Tazkia. Topics marked in orange are available now; the rest will be added gradually.",
   ready:"Available", soon:"Coming soon",
   howEyebrow:"How to Learn", howTitle:"Four simple steps",
   h1t:"Pick a topic", h1s:"Start with Session 1 to understand the ecosystem, or jump straight to the topic you need.",
@@ -244,14 +245,14 @@ const T = {
   h3t:"Play the simulation", h3s:"Test your understanding through monthly decisions in the interactive simulation.",
   h4t:"Write a reflection", h4s:"Connect your simulation results to real cases, then share the lessons with others.",
   aboutEyebrow:"About the Author",
-  about1:"Dr. Yaser Taufik Syamlan, ME, CIFP is a lecturer at Universitas Tazkia, where he teaches Islamic Financial Technology to undergraduates and Islamic Digital Finance in the Master of Islamic Economics programme, and an observer of Islamic banking. He was involved in designing the Shariah Restricted Investment Account (SRIA) product together with OJK and Asbisindo.",
+  about1:"Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP is a permanent lecturer at Universitas Tazkia, where he teaches Islamic Financial Technology to undergraduates and Islamic Digital Finance in the Master of Islamic Economics programme, and an observer of Islamic banking. He holds a Master of Islamic Economics from Universitas Tazkia and a Doctorate in Management from Universitas Indonesia, and is a Chartered Islamic Finance Professional (CIFP) from INCEIF, Malaysia, a qualification equivalent to a master's degree. He was involved in designing the Shariah Restricted Investment Account (SRIA) product together with OJK and Asbisindo.",
   about2:"At Tazkia he develops case-based and simulation-based learning, so that students not only understand contracts but also practise making decisions as managers of Islamic financial institutions. In line with the T.A.Z.K.I.A character, these materials are now endowed so that anyone can benefit from Islamic digital finance literacy.",
   quote:"Beneficial knowledge should flow like a waqf: the principal stays preserved, while its benefits keep reaching many people.",
   quoteBy:"The spirit of knowledge waqf behind this site",
   archCap:"KNOWLEDGE WAQF",
   ctaTitle:"Together, bringing <em class=\"foil\">Islamic Fintech literacy</em> to everyone",
   ctaBtn2:"Share This Site", copied:"Link copied",
-  footAbout:"A knowledge waqf from Dr. Yaser Taufik Syamlan, ME, CIFP with Universitas Tazkia, making Islamic Fintech easy for anyone to learn.",
+  footAbout:"A knowledge waqf from Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP with Universitas Tazkia, making Islamic Fintech easy for anyone to learn.",
   footNav:"Explore", footLic:"License",
   footLicTxt:"Materials are licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a>: you may study, share, and adapt them for learning with attribution, not for commercial purposes. Figures and events in the simulation are fictional.",
   footBottom:"© 2026 Learn Islamic Fintech with Tazkia",
@@ -262,13 +263,14 @@ const T = {
   close:"Close", newTab:"Open in a new tab",
   simCardT:"Donation Based Crowdfunding Simulation", simCardD:"A 10-minute simulation of leading a fictional donation platform: akad quizzes, the DBCF process, a risk register, a score, and a PDF reflection sheet.",
   lvlSim:"Simulation", minutes:"minutes", term:"Odd Semester 2026/2027",
-  menuAbout:"About", mKisah:"The Knowledge Waqf", mPenyusun:"The Author", mCara:"How to Learn", mKolom:"Author's Column",
+  menuAbout:"About", mKisah:"The Knowledge Waqf", mPenyusun:"The Author", mCara:"How to Learn", mKolom:"Author's Column", mLinkedin:"LinkedIn Posts",
   menuPub:"Publications", mDeck:"Lecture Decks", mModul:"Reading Modules", mBacaan:"Further Reading",
   searchHint:"PRESS ESC TO CLOSE", searchBig:"Search materials...",
   s2Eyebrow:"Interactive Simulation", s2Title:"Donation Based Crowdfunding Simulation", s2Lead:"Lead a fictional donation platform for 12 months in 10 minutes, then download your learning result sheet.",
   s3Eyebrow:"Featured Material", s3Title:"Payment Gateways and Blockchain", s3Lead:"From QRIS to crypto and NFTs, with fatwas from ten countries. 66 pages, free to download.", s3Btn:"Download Deck",
-  kolEyebrow:"Author's Column", kolLead:"Analysis pieces by Dr. Yaser Taufik Syamlan in national media, enriching the materials on this site.",
+  kolEyebrow:"Author's Column", kolLead:"Analysis pieces by Assoc. Prof. Dr. Yaser Taufik Syamlan in Republika, enriching the materials on this site.",
   kolCat:"Republika · Analysis · 11 April 2020", kolT:"Inovasi Produk Bank Syariah Terganjal GWM", kolS:"Why the Shariah Restricted Investment Account (SRIA) should be excluded from the statutory reserve requirement, and what it means for project financing (in Indonesian).", kolRead:"READ MORE →",
+  liEyebrow:"Notes on LinkedIn", liTitle:"LinkedIn <em>Posts</em>", liLead:"Short notes by Assoc. Prof. Dr. Yaser Taufik Syamlan on Islamic finance, campus life, and the halal ecosystem, mostly in Indonesian. Read the full posts and join the discussion on LinkedIn.", liMore:"Follow on LinkedIn →", liRead:"Read on LinkedIn →", kolAll:"All Republika columns", kolNews:"Coverage",
   kolMore:"Would you like to use these materials at your campus or institution? Please use and share them with attribution.",
   selEyebrow:"At a Glance", selTitle:"About Learn Islamic Fintech with Tazkia", selBtn:"More about the Knowledge Waqf", galCap:"Universitas Tazkia",
   cntEyebrow:"Milestones", cntTitle:"Learn at no cost, anytime",
@@ -404,7 +406,7 @@ const T = {
   ssKelasT:"Play together as a class", ssKelasS:"The lecturer opens a class and gets a code. Students choose Join a class and enter the code. Everyone sees the same market; the lecturer starts, pauses, and ends the game, sends issues that move prices, watches a leaderboard with returns, scores, and behaviour profiles, and downloads the grades as CSV. Students can also play solo for 20 minutes or with no time limit.", ssKelasBtn:"Open a class (lecturer)", ssKelasJoin:"Join a class (student)",
   sim2CardT:"Bursa Syariah: Stock Simulation", sim2CardD:"A one-month (15-minute) IDX-style stock and sukuk simulation in a SOTS account, Rp1 billion, +50% target: DES screening, ARA/ARB, rumours and disclosures, a sukuk board, a full IPO process, the BI Rate, MSCI, the DES review, dividend purification, and a PDF report with a score and behaviour profile.", sim2Days:"trading days",
   baCrumb:"Learning Materials",
-  cr1:"Universitas Tazkia", cr4:"Islamic finance certifications"
+  cr1:"Universitas Tazkia", cr4:"INCEIF, Malaysia · master's equivalent", crS2:"Universitas Tazkia", crRifa:"Islamic finance certification"
  }
 };
 
@@ -429,7 +431,22 @@ const MODS = [
   d:{id:"Definisi, model bisnis, akad, akuntansi, risiko, dan RPOJK, serta kasus Goro, Orbitum, emas, SRIA, dan wakaf.", en:"Definitions, business models, contracts, accounting, risks, and the draft OJK rules, with the Goro, Orbitum, gold, SRIA, and waqf cases."}},
  {no:"06", lvl:"s1", pg:20, f:"06-donation-based-crowdfunding.pdf", sim:true, feat:true,
   t:{id:"Model Bisnis Donation Based Crowdfunding", en:"The Donation Based Crowdfunding Business Model"},
-  d:{id:"Fenomena donasi daring, pelajaran dari ACT, teori Mission Drift, akad, risiko, perizinan, serta studi kasus Kitabisa dan Raihmimpi.", en:"Online giving in Indonesia, lessons from ACT, mission drift theory, contracts, risks, licensing, and the Kitabisa and Raihmimpi case studies."}}
+  d:{id:"Fenomena donasi daring, pelajaran dari ACT, teori Mission Drift, akad, risiko, perizinan, serta studi kasus Kitabisa dan Raihmimpi.", en:"Online giving in Indonesia, lessons from ACT, mission drift theory, contracts, risks, licensing, and the Kitabisa and Raihmimpi case studies."}},
+ {no:"09", lvl:"s2", pg:15, f:"09-agregator-syariah.pdf", sim:"agregator",
+  t:{id:"Model Bisnis Agregator Syariah: Memperantarai tanpa Menyesatkan", en:"The Islamic Aggregator Business Model: Intermediating without Misleading"},
+  d:{id:"Alur agregasi, akad samsarah dan ju'alah, konflik kepentingan, privasi data, serta diskusi kasus Kandang.in, Oneshaf, dan Mobilima.", en:"The aggregation flow, samsarah and ju'alah contracts, conflicts of interest, data privacy, and the Kandang.in, Oneshaf, and Mobilima cases."}},
+ {no:"09", lvl:"s2", pg:22, f:"09k-agregator-syariah-kritis.pdf", sim:"agregator",
+  t:{id:"Agregator Syariah Edisi Kritis: Satu Kaki lawan Dua Kaki", en:"Islamic Aggregators, Critical Edition: One Leg versus Two Legs"},
+  d:{id:"Sejarah agregator syariah, mengapa agregator konvensional lebih berhasil, ekonomi satu kaki lawan dua kaki, kasus Mobilima, dan saran strategis.", en:"The history of Islamic aggregators, why conventional aggregators fared better, one-leg versus two-leg economics, the Mobilima case, and strategic advice."}},
+ {no:"10", lvl:"s2", pg:20, f:"10-securities-crowdfunding-syariah.pdf", sim:"scf",
+  t:{id:"Securities Crowdfunding Syariah: Benarkah Membantu UMKM?", en:"Islamic Securities Crowdfunding: Does It Really Help MSMEs?"},
+  d:{id:"Dari ECF ke SCF, Shafiq dan paradoks figur, BMC, Fatwa 140/2021 dan 137/2020, pasar sekunder lawan bursa, biaya KSEI, koperasi closed loop, dan LBS substance over form.", en:"From ECF to SCF, Shafiq and the founder paradox, the BMC, Fatwas 140/2021 and 137/2020, the secondary market versus the exchange, KSEI fees, closed-loop cooperatives, and LBS substance over form."}},
+ {no:"12", lvl:"s1", pg:32, f:"12-p2p-financing-s1.pdf", sim:"p2p",
+  t:{id:"P2P Financing: dari Dompet ke Masa Depan", en:"P2P Financing: From the Wallet to the Future"},
+  d:{id:"Mengenal P2P financing dan BNPL: cara teknologi mempertemukan pemilik dana dan yang membutuhkan, mengapa harus berakad, dan peluangnya bagi generasi muda.", en:"An introduction to P2P financing and BNPL: how technology connects funders and borrowers, why contracts matter, and the opportunities for young people."}},
+ {no:"12", lvl:"s2", pg:28, f:"12m-p2p-financing-s2.pdf", sim:"p2p",
+  t:{id:"P2P Financing S2: Janji Disrupsi yang Berguguran", en:"P2P Financing (Master's): The Fading Promise of Disruption"},
+  d:{id:"Dari peer-to-peer lending ke BNPL, tiga sebab kegagalan, kritik kartel bunga, aspek risiko dan akuntansi, kasus Investree, TaniFund, dan DSI, serta masa depan pembiayaan syariah.", en:"From peer-to-peer lending to BNPL, three causes of failure, the interest cartel critique, risk and accounting, the Investree, TaniFund, and DSI cases, and the future of Islamic financing."}},
 ];
 const PATH = [
  {id:"Ekosistem digital, Disruptive Innovation, dan Sharing Economy", en:"The digital ecosystem, disruptive innovation, and the sharing economy", m:"01"},
@@ -439,10 +456,10 @@ const PATH = [
  {id:"Cryptocurrency, NFT, dan fatwa terkait", en:"Cryptocurrency, NFTs, and related fatwas", m:"04"},
  {id:"Tokenisasi Non-RWA: utility dan governance token", en:"Non-RWA tokenisation: utility and governance tokens"},
  {id:"Tokenisasi Real World Asset: properti, sukuk, komoditas", en:"Real world asset tokenisation: property, sukuk, commodities", m:"05"},
- {id:"Model bisnis aggregator", en:"The aggregator business model"},
- {id:"Securities Crowdfunding dan Fatwa No. 130 Tahun 2020", en:"Securities crowdfunding and Fatwa No. 130 of 2020"},
+ {id:"Model bisnis aggregator", en:"The aggregator business model", m:"09"},
+ {id:"Securities Crowdfunding, Fatwa No. 137/2020 dan 140/2021", en:"Securities crowdfunding, Fatwas No. 137/2020 and 140/2021", m:"10"},
  {id:"Reward Based dan Donation Based Crowdfunding", en:"Reward-based and donation-based crowdfunding", m:"06"},
- {id:"P2P Lending Syariah, PayLater, dan Fatwa No. 117 Tahun 2018", en:"Islamic P2P lending, PayLater, and Fatwa No. 117 of 2018"},
+ {id:"P2P Lending Syariah, PayLater, dan Fatwa No. 117 Tahun 2018", en:"Islamic P2P lending, PayLater, and Fatwa No. 117 of 2018", m:"12"},
  {id:"Insurtech dan Wealth Management syariah", en:"Islamic insurtech and wealth management"},
  {id:"Koperasi digital syariah dan Cooperative Based Crowdfunding", en:"Islamic digital cooperatives and cooperative-based crowdfunding"},
  {id:"Neo Banking dalam perspektif syariah", en:"Neo banking from a Shariah perspective"}
@@ -453,6 +470,44 @@ const READS = [
  {k:{id:"Fatwa",en:"Fatwas"}, t:"Fatwa Dewan Syariah Nasional MUI", s:"DSN-MUI · himpunan fatwa keuangan syariah", u:"https://dsnmui.or.id/"},
  {k:{id:"Regulator",en:"Regulator"}, t:"Inovasi Teknologi Sektor Keuangan", s:"Otoritas Jasa Keuangan · regulasi dan perizinan fintech", u:"https://www.ojk.go.id/"}
 ];
+const KOLOM = [
+ {d:"2025-12-17", t:"Memastikan Kripto Syariah sebagai Penggerak Keuangan Syariah di Masa Depan", s:"Empat parameter agar kripto membawa maslahat, bukan mafsadat, menjelang fatwa DSN-MUI.", u:"https://analisis.republika.co.id/berita/t7aw6i502/memastikan-kripto-syariah-sebagai-penggerak-keuangan-syariah-di-masa-depan"},
+ {d:"2024-11-09", t:"SRIA: Bukti Komitmen OJK Diferensiasikan Perbankan Syariah dari Perbankan Konvensional", s:"Pedoman SRIA berbasis Mudharabah Muqayyadah yang diterbitkan OJK pada 27 Oktober 2024.", u:"https://analisis.republika.co.id/berita/smnsx1502/sria-bukti-komitmen-ojk-diferensiasikan-perbankan-syariah-dari-perbankan-konvensional"},
+ {d:"2023-12-25", t:"Restorasi Kedaulatan Perbankan Syariah Indonesia", s:"UU P2SK sebagai momentum restorasi bank syariah yang mengalami quarter life crisis.", u:"https://analisis.republika.co.id/berita/s67tqw282/restorasi-kedaulatan-perbankan-syariah-indonesia"},
+ {d:"2023-10-19", t:"Inovasi Bank Syariah yang Lazim Digunakan oleh Fintek Syariah dan Koperasi Syariah", s:"SRIA yang belum masif di bank syariah ternyata lazim di P2P financing syariah dan koperasi.", u:"https://analisis.republika.co.id/berita/s2s818282/inovasi-bank-syariah-yang-lazim-digunakan-oleh-fintek-syariah-dan-koperasi-syariah"},
+ {d:"2020-05-03", t:"Bank Syariah vs Fintech Syariah: Teman atau Lawan?", s:"Benarkah bank syariah akan habis diterjang fintech syariah? Data OJK berkata lain.", u:"https://analisis.republika.co.id/berita/q9q6zk440/bank-syariah-vs-fintech-syariah-teman-atau-lawan"},
+ {d:"2020-04-11", t:"Inovasi Produk Bank Syariah Terganjal GWM", s:"Mengapa SRIA sebaiknya tidak diikutkan dalam perhitungan Giro Wajib Minimum.", u:"https://analisis.republika.co.id/berita/q8mlfg440/inovasi-produk-bank-syariah-terganjal-gwm"},
+ {d:"2017-11-28", news:true, t:"Saatnya Deposito Mudharabah Diganti Investasi Mudharabah", s:"Liputan Republika atas paparan di konferensi IPAFEM ke-3, Istanbul.", u:"https://ekonomi.republika.co.id/berita/p048s8396/saatnya-deposito-mudharabah-diganti-investasi-mudharabah"}
+];
+const LI_BASE = "https://www.linkedin.com/posts/yaser-taufik-syamlan-79561b54_";
+const LINKEDIN = [
+ {d:"2026-12-07", h:"Keuangan Syariah Harus Belajar dari PERSIB!", x:"Bapak Ibu, jujur saya ini bobotoh sejak kuliah di Bandung tahun 2004. Coba perhatikan di Bandung, anak SD sudah hafal lagu bobotoh padahal tidak ada kurikulum Persib di sekolahnya. Kok bisa?", u:"keuangansyariah-persib-literasikeuangan-activity-7535536239236780032-HUmu"},
+ {d:"2026-08-27", h:"Selamat Datang Mahasiswa Baru Universitas Tazkia! Let's rock the Halal Industry", x:"Hari ini kami menerima mahasiswa baru Tahun Ajaran 2026/2027. Allah kasih rezeki Tazkia dengan 450 mahasiswa yang daftar ulang di jenjang S1, S2, dan S3.", u:"selamat-datang-mahasiswa-baru-universitas-activity-7498568422486593536-SKSI"},
+ {d:"2026-08-12", h:"Semoga Ilmunya Bermanfaat", x:"Untuk dua semester berturut-turut diberikan apresiasi sebagai dosen dengan EDOM terbaik. Mudah-mudahan ilmu yang diberikan bermanfaat.", u:"semoga-ilmunya-bermanfaat-alhamdulillah-activity-7493183847388311552-QF1t"},
+ {d:"2026-07-31", h:"Skripsi di Tazkia itu Memecahkan Problem Industri", x:"Kami di Universitas Tazkia berada di garis depan untuk menguatkan ekosistem ekonomi syariah, baik di sisi komersial maupun sosial.", u:"skripsi-di-tazkia-itu-memecahkan-problem-activity-7488955002590285824-iL3w"},
+ {d:"2026-07-15", h:"Ketika Film Jadi Skripsi", x:"Universitas Tazkia mendorong mahasiswa membuat luaran dari tugas akhir mereka, salah satunya film pendek.", u:"tapak-kaki-yang-dirindukan-short-movie-activity-7483106870015229952-Rqcu"},
+ {d:"2026-05-11", h:"Doctor of Islamic Economics Universitas Tazkia", x:"Sharing flyer perdana Program Doktor Ekonomi Syariah Universitas Tazkia.", u:"doctor-of-islamic-economics-universitas-tazkia-activity-7459554969604628481-KAXd"},
+ {d:"2026-05-02", h:"Bank Syariah: Cost Leadership? Differentiation? Focus Strategy?", x:"Di kelas Manajemen Strategi jurusan Manajemen Bisnis Syariah, kami mendiskusikan strategi generik bank syariah.", u:"bank-syariah-cost-leadership-differentiation-activity-7456282038594293760-IPX3"},
+ {d:"2026-03-20", h:"Taqabbalallahu Minna wa Minkum", x:"Atas nama pribadi, saya memohon maaf bila ada salah kata, terutama dalam tulisan-tulisan saya selama ini.", u:"taqaballallahu-minna-wa-minkum-ibu-dan-bapak-activity-7440679570523160576-ORaH"},
+ {d:"2026-03-01", h:"Pak Purbaya Ga Salah", x:"Kita bicara data yang dipresentasikan oleh mahasiswa kebanggaan Tazkia di kelas ekonomi syariah.", u:"proudtazkiastudent-activity-7433807249229299712-szjx"},
+ {d:"2026-02-26", h:"Detoksifikasi Riba di Bulan Ramadhan", x:"Kultum singkat di kanal Universitas Tazkia tentang membersihkan diri dari riba.", u:"kultum-dr-yaser-taufik-syamlan-universitas-activity-7432730023121420288-HpGO"},
+ {d:"2026-02-26", h:"Mengulas Fatwa Crypto di Negara Lain: Malaysia", x:"Di Indonesia belum ada fatwa kripto, baru ada hasil Ijtima Ulama. Seru kalau kita diskusikan fatwa kripto di negara lain.", u:"mengulas-fatwa-crypto-di-negara-lain-malaysia-activity-7432646144876478464-544F"},
+ {d:"2026-02-15", h:"Mengambil Hikmah dari Naik-Turunnya Industri Fintek Syariah", x:"Mendapat amanah mengampu mata kuliah Islamic Fintech di Pascasarjana Universitas Tazkia.", u:"mengambil-hikmah-dari-naik-turunnya-industri-activity-7428711685726830592-Xff_"},
+ {d:"2026-01-11", h:"Karena Bahasa Ekonomi dan Bisnis itu Masuk ke Semua Golongan", x:"Sedikit berbagi pengalaman atas nama Universitas Tazkia bertemu pesantren.", u:"karena-bahasa-ekonomibisnis-itu-masuk-ke-activity-7415952163761246208-Ltjx"},
+ {d:"2025-12-02", h:"Memajukan Ekosistem Wakaf di Indonesia", x:"Berjumpa dengan Bapak Harianto Solichin, salah satu pemilik Menara Syariah di PIK 2, membahas penguatan ekosistem wakaf.", u:"memajukan-ekosistem-wakaf-di-indonesia-activity-7401587566665461760-Qn4r"},
+ {d:"2025-11-28", h:"Menjadi Lembaga Keuangan Syariah yang Inklusif", x:"Ada satu hal yang sering saya sampaikan berulang-ulang di kelas, webinar, dan seminar.", u:"menjadi-lembaga-keuangan-syariah-yg-inklusif-activity-7400316516543455232-pwe6"},
+ {d:"2025-11-28", h:"Murid Tetap akan Selalu Menjadi Murid", x:"Berkunjung bersama tim BMT Tazkia ke gurunda kami semasa kuliah.", u:"proudtazkiaalumni-activity-7400114012212088833-n1kR"},
+ {d:"2025-11-26", h:"Meet BFI Syariah: One of the Most Unique Islamic Financial Institutions in Indonesia", x:"Our Monday Forum brought a unique use case for our future consideration.", u:"meet-bfi-syariah-one-of-the-most-unique-activity-7399388468264673281-UIzp"},
+ {d:"2025-09-05", h:"Monday Forum: Ekosistem Umrah", x:"Monday Forum kembali lagi, insya Allah membahas ekosistem umrah.", u:"assalamualaikum-ibu-dan-bapak-monday-forum-activity-7369670547934281729-aUcT"},
+ {d:"2025-04-17", h:"Introducing Our Brand New Innovation", x:"5 years, 2 degrees.", u:"tazkiauniversity-activity-7318608038569865216-E5go"}
+];
+function fmtDate(d){ try { return new Date(d+"T00:00:00").toLocaleDateString(lang==="en"?"en-GB":"id-ID",{day:"numeric",month:"long",year:"numeric"}); } catch(e){ return d; } }
+function renderWritings(){
+  const L = T[lang], k = $("#kolList");
+  if (k) k.innerHTML = KOLOM.map(c => `<a class="kitem reveal" href="${c.u}" target="_blank" rel="noopener"><small>${c.news ? L.kolNews : "Republika · Analisis"} · ${fmtDate(c.d)}</small><b>${c.t}</b><span>${c.s}</span></a>`).join("");
+  const li = $("#liList");
+  if (li) li.innerHTML = LINKEDIN.map(p => `<a class="liitem reveal" href="${LI_BASE}${p.u}" target="_blank" rel="noopener"><small>LinkedIn · ${fmtDate(p.d)}</small><b>${p.h}</b>${p.x ? `<span>${p.x}</span>` : ""}<em>${L.liRead}</em></a>`).join("");
+}
 const AKAD = [["وَكَالَة","Wakalah"],["مُضَارَبَة","Mudharabah"],["مُشَارَكَة","Musyarakah"],["إِجَارَة","Ijarah"],["مُرَابَحَة","Murabahah"],["قَرْض","Qardh"],["تَبَرُّع","Tabarru'"],["وَدِيْعَة","Wadiah"],["كَفَالَة","Kafalah"],["صَرْف","Sharf"],["سَلَم","Salam"],["اِسْتِصْنَاع","Istishna'"],["هِبَة","Hibah"],["وَقْف","Wakaf"],["زَكَاة","Zakat"]];
 
 const $ = s => document.querySelector(s);
@@ -473,7 +528,7 @@ function modCard(m){
         <button class="btn ink sm" type="button" data-view="${m.f}" data-title="${m.t[lang].replace(/"/g,'&quot;')}">${L.open}</button>
         <a class="btn sm" href="${BASE}materi/${m.f}" download>${L.dl}</a>
         ${m.extra ? `<a class="btn sm" href="${BASE}materi/${m.extra}" target="_blank" rel="noopener">${L.module}</a>` : ""}
-        ${m.sim ? `<a class="btn gold sm" href="${BASE}simulasi/dbcf/">${L.play}</a>` : ""}
+        ${m.sim ? `<a class="btn gold sm" href="${BASE}simulasi/${m.sim===true?'dbcf':m.sim}/">${L.play}</a>` : ""}
       </div>
     </div></article>`;
 }
@@ -559,7 +614,7 @@ function applyLang(l){
   $$("[data-i]").forEach(el => { const k = el.dataset.i; if (L[k] !== undefined) el.innerHTML = L[k]; });
   $$("[data-ph]").forEach(el => { const k = el.dataset.ph; if (L[k] !== undefined) el.placeholder = L[k]; });
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
-  renderMods(); renderPath();
+  renderMods(); renderPath(); renderWritings(); if (typeof observe === "function") observe();
   try { localStorage.setItem("lif-lang", l); } catch(e){}
 }
 
@@ -631,11 +686,12 @@ function emblem(){
 function arch(){
   const box = $("#arch"); if (!box) return;
   const A = horseshoe({cx:260, cy:300, ri:196, ro:234, bottom:660, n:23});
-  box.innerHTML = `<svg viewBox="0 0 520 660" role="img" aria-label="Dr. Yaser Taufik Syamlan"><defs>${GD}<pattern id="pt" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c9a24a" stroke-opacity=".35"><path d="M24 5 29 19 43 24 29 29 24 43 19 29 5 24 19 19Z"/><rect x="12" y="12" width="24" height="24"/></g></pattern><radialGradient id="pg" cx=".5" cy=".3"><stop offset="0" stop-color="#1a5a45"/><stop offset="1" stop-color="#061a14"/></radialGradient></defs>
+  const TZ = h => h.replace(/#a8452c/gi,"#F47C20").replace(/#e6cf94/gi,"#FFFFFF").replace(/#c9a24a/gi,"#F47C20").replace(/#1a5a45/gi,"#18367A").replace(/#061a14/gi,"#0B1B45").replace(/#f6e7b6/gi,"#FFD3AE").replace(/#8a6520/gi,"#C9590B");
+  box.innerHTML = TZ(`<svg viewBox="0 0 520 660" role="img" aria-label="Assoc. Prof. Dr. Yaser Taufik Syamlan"><defs>${GD}<pattern id="pt" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c9a24a" stroke-opacity=".35"><path d="M24 5 29 19 43 24 29 29 24 43 19 29 5 24 19 19Z"/><rect x="12" y="12" width="24" height="24"/></g></pattern><radialGradient id="pg" cx=".5" cy=".3"><stop offset="0" stop-color="#1a5a45"/><stop offset="1" stop-color="#061a14"/></radialGradient></defs>
   <path d="${A.inner}" fill="url(#pg)"/><path d="${A.inner}" fill="url(#pt)"/>${A.s}
   <text x="260" y="380" text-anchor="middle" font-family="Cinzel,serif" font-size="96" font-weight="500" letter-spacing="6" fill="url(#gd)">YTS</text>
   <text x="260" y="420" text-anchor="middle" font-family="Cinzel,serif" font-size="12" letter-spacing="5" fill="#cfd6cb" data-arch>${T[lang].archCap}</text>
-  <text x="260" y="470" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="url(#gd)">وَقْفُ الْعِلْمِ</text></svg>`;
+  <text x="260" y="470" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="url(#gd)">وَقْفُ الْعِلْمِ</text></svg>`);
 }
 function marquee(){
   const box = $("#marq"); if (!box) return;

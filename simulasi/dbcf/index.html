@@ -286,7 +286,7 @@ body{padding-bottom:180px}
       <div class="rule"><b>Mengulang</b><span>Anda boleh mengulang permainan (retake) sebanyak yang diperlukan. Setiap percobaan tercatat dengan waktu dan nilainya, dan seluruh riwayat ikut tercetak di PDF untuk dosen.</span></div>
     </div>
     <div class="compare" id="introCompare" hidden></div>
-    <p class="note" style="margin-top:18px">Lumbung Amanah merupakan lembaga fiktif, dan seluruh angka serta peristiwa di dalamnya merupakan simulasi untuk kepentingan pembelajaran. Disusun berdasarkan materi kuliah Dr. Yaser Taufik Syamlan, ME, CIFP.</p>
+    <p class="note" style="margin-top:18px">Lumbung Amanah merupakan lembaga fiktif, dan seluruh angka serta peristiwa di dalamnya merupakan simulasi untuk kepentingan pembelajaran. Disusun berdasarkan materi kuliah Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP.</p>
   </section>
 
   <!-- ===================== GAME ===================== -->
@@ -1027,7 +1027,7 @@ async function makePdf(verdictTitle, modelTitle, sc){
   doc.setFillColor(...NAVYc); doc.rect(0,0,W,30,"F");
   doc.setTextColor(242,194,0); doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.text("DONATION BASED CROWDFUNDING SIMULATION", M, 11);
   doc.setTextColor(255,255,255); doc.setFontSize(17); doc.text("Lembar Hasil Belajar: Amanah atau Margin?", M, 20);
-  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text("Teknologi Keuangan Islam  -  Dosen Pengampu: Dr. Yaser Taufik Syamlan, ME, CIFP", M, 26);
+  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text("Teknologi Keuangan Islam  -  Dosen Pengampu: Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP", M, 26);
   y = 40;
   head("Identitas");
   row("Nama", nama); row("NIM", nim); if (kelas) row("Kelas", kelas); if (kel) row("Kelompok", kel);

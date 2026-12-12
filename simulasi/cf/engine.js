@@ -289,7 +289,7 @@
     doc.setFillColor(...NV); doc.rect(0, 0, W, 30, 'F');
     doc.setTextColor(242, 194, 0); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(D.pdfKicker, Mg, 11);
     doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.text(D.pdfTitle, Mg, 20);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('Keuangan Digital Syariah (Magister)  -  Dosen Pengampu: Dr. Yaser Taufik Syamlan, ME, CIFP', Mg, 26);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('Keuangan Digital Syariah (Magister)  -  Dosen Pengampu: Assoc. Prof. Dr. Yaser Taufik Syamlan, ME, CIFP', Mg, 26);
     y = 40;
     head('Identitas');
     row('Nama', nama); row('NIM', nim); row('Waktu', nowStr());
