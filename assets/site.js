@@ -812,7 +812,55 @@ if (location.hash === "#en") start = "en";
 if (location.hash === "#id") start = "id";
 const qs = new URLSearchParams(location.search);
 if (qs.has("lang")) start = qs.get("lang") === "en" ? "en" : "id";
-emblem(); marquee(); nav(); applyLang(start); arch(); sparks(); slider(); counters(); searchOverlay(); toTop();
+/* ===== Iklan Universitas Tazkia (pola slot iklan Kawarta) =====
+   Semua tautan menuju SPMB Tazkia dengan kode referal UNITAZ04 (parameter ?kode= mengisi kolom kode_referal secara otomatis). */
+const SPMB_URL = "https://spmb.tazkia.ac.id/register?kode=UNITAZ04";
+const ADT = {
+  id:{lbl:"Iklan", k1:"Penerimaan Mahasiswa Baru · Gelombang 1 Dibuka", h1:"Kuliah Ekonomi dan Bisnis Syariah di <em>Universitas Tazkia</em>",
+      s1:"S1 Reguler dan Karyawan · S2 Reguler dan Eksekutif · S3 Doktor · 12 program studi", cta:"Daftar Sekarang", code:"Kode referal UNITAZ04 terisi otomatis",
+      k2:"Universitas Tazkia · SPMB", h2:"Belajar Islamic Fintech <em>langsung dari kelasnya</em>",
+      s2:"Materi dan simulasi di situs ini lahir dari ruang kuliah Universitas Tazkia. Lanjutkan belajar bersama dosen dan praktisi industri halal.",
+      cta2:"Daftar di SPMB Tazkia", k3:"Gelombang 1 dibuka", h3:"Kuliah di Universitas Tazkia", s3:"S1, S2, dan S3 ekonomi dan bisnis syariah.", close:"Tutup iklan"},
+  en:{lbl:"Ad", k1:"New Student Admission · Wave 1 Now Open", h1:"Study Islamic Economics and Business at <em>Universitas Tazkia</em>",
+      s1:"Bachelor (regular and working-adult classes) · Master (regular and executive) · Doctorate · 12 study programmes", cta:"Apply Now", code:"Referral code UNITAZ04 is filled in automatically",
+      k2:"Universitas Tazkia · Admission", h2:"Learn Islamic Fintech <em>in the classroom it came from</em>",
+      s2:"The materials and simulations on this site were born in Universitas Tazkia classrooms. Continue learning with lecturers and halal industry practitioners.",
+      cta2:"Apply at SPMB Tazkia", k3:"Wave 1 now open", h3:"Study at Universitas Tazkia", s3:"Bachelor, master, and doctoral programmes in Islamic economics and business.", close:"Close ad"}
+};
+function adsInit(){
+  if (window.__ads) return; window.__ads = 1;
+  const A = () => ADT[lang] || ADT.id, img = BASE + "assets/kampus-tazkia.jpg", logo = BASE + "assets/logo-tazkia.png";
+  const go = `href="${SPMB_URL}" target="_blank" rel="noopener sponsored"`;
+  // 1. banner lebar di bawah menu
+  const hdr = document.querySelector("header.nav");
+  if (hdr && !document.getElementById("adTop")) {
+    const w = document.createElement("div"); w.className = "adtop"; w.id = "adTop";
+    hdr.insertAdjacentElement("afterend", w);
+  }
+  // 2. banner di tengah beranda
+  const sim = document.getElementById("simulasi");
+  if (sim && !document.getElementById("adMid")) { const m = document.createElement("section"); m.className = "admid"; m.id = "adMid"; sim.insertAdjacentElement("beforebegin", m); }
+  // 3. kartu melayang
+  let closed = false; try { closed = sessionStorage.getItem("ad-float-x") === "1"; } catch(e){}
+  if (!closed && !document.getElementById("adFloat")) { const f = document.createElement("aside"); f.className = "adfloat"; f.id = "adFloat"; document.body.appendChild(f); }
+  const draw = () => {
+    const L = A(), t = document.getElementById("adTop"), m = document.getElementById("adMid"), f = document.getElementById("adFloat");
+    if (t) t.innerHTML = `<div class="wrap"><span class="adlbl">${L.lbl}</span><a class="adban" ${go} aria-label="${L.h1.replace(/<[^>]+>/g,"")}">
+      <span class="adimg" style="background-image:url('${img}')"><img src="${logo}" alt="Universitas Tazkia"></span>
+      <span class="adtxt"><small>${L.k1}</small><b>${L.h1}</b><span>${L.s1}</span></span>
+      <span class="adcta"><span class="btn gold">${L.cta} →</span><i>${L.code}</i></span></a></div>`;
+    if (m) m.innerHTML = `<div class="wrap"><span class="adlbl">${L.lbl}</span><a class="adwide" ${go}>
+      <span class="adtxt"><small>${L.k2}</small><b>${L.h2}</b><span>${L.s2}</span><span class="row"><span class="btn gold">${L.cta2} →</span><i>${L.code}</i></span></span>
+      <span class="adimg" style="background-image:url('${img}')"></span></a></div>`;
+    if (f) f.innerHTML = `<button type="button" class="adx" aria-label="${L.close}">×</button><span class="adlbl">${L.lbl}</span>
+      <a ${go}><span class="adimg" style="background-image:url('${img}')"></span><small>${L.k3}</small><b>${L.h3}</b><span>${L.s3}</span><span class="btn gold">${L.cta} →</span></a>`;
+    const x = f && f.querySelector(".adx"); if (x) x.onclick = () => { f.remove(); try { sessionStorage.setItem("ad-float-x","1"); } catch(e){} };
+  };
+  draw(); document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setTimeout(draw, 0)));
+  const fl = () => { const f = document.getElementById("adFloat"); if (!f) return; const h = document.documentElement.scrollHeight - innerHeight; f.classList.toggle("on", h > 0 && scrollY / h > .3); };
+  addEventListener("scroll", fl, { passive: true }); fl();
+}
+emblem(); marquee(); nav(); applyLang(start); arch(); sparks(); slider(); counters(); searchOverlay(); toTop(); try { adsInit(); } catch(e){ console.error(e); }
 if (PAGE === "bahan-ajar" && location.hash === "#modul"){ const c = document.querySelector('.chips button[data-f="mod"]'); if (c) c.click(); }
 if (PAGE === "bahan-ajar" && location.hash.startsWith("#m")){ setTimeout(() => { const el = document.getElementById(location.hash.slice(1)+"s1") || document.getElementById(location.hash.slice(1)+"s2"); if (el){ el.scrollIntoView({block:"center"}); el.style.borderColor = "var(--gold)"; } }, 300); }
 const pre = $("#pre");
