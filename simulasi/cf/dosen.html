@@ -104,13 +104,13 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
   <section id="setup" class="grid setup">
     <div class="card">
       <div class="eb">Dosen</div><h3 style="margin:6px 0 10px">Buka kelas baru</h3>
-      <div class="row"><select id="sGame"><option value="p2p">P2P Financing Syariah (Rizqi Bersama)</option><option value="scf">Securities Crowdfunding Syariah (Urun Berkah)</option></select>
+      <div class="row"><select id="sGame"><option value="p2p">P2P Financing Syariah (Rizqi Bersama)</option><option value="scf">Securities Crowdfunding Syariah (Urun Berkah)</option><option value="sekunder">Pasar Sekunder SCF Syariah (Shafiq vs LBS)</option></select>
       <button class="btn or" id="bOpen">Buka kelas ▶</button></div>
       <p class="muted" style="margin:10px 0 0;font-size:13.5px">Kode kelas dibuat otomatis. Mahasiswa memindai QR atau memasukkan kode di layar awal permainan.</p>
     </div>
     <div class="card">
       <div class="eb">Fasilitator</div><h3 style="margin:6px 0 10px">Pantau kelas yang sudah dibuka</h3>
-      <div class="row"><select id="fGame"><option value="p2p">P2P Financing Syariah</option><option value="scf">Securities Crowdfunding Syariah</option></select>
+      <div class="row"><select id="fGame"><option value="p2p">P2P Financing Syariah</option><option value="scf">Securities Crowdfunding Syariah</option><option value="sekunder">Pasar Sekunder SCF Syariah</option></select>
       <input id="fCode" placeholder="Kode kelas" maxlength="8" style="text-transform:uppercase;width:150px"><button class="btn nv" id="bFas">Pantau ▶</button></div>
       <p class="muted" style="margin:10px 0 0;font-size:13.5px">Mode pantau hanya membaca data. Pengumuman tetap dikirim dari dashboard dosen.</p>
       <p id="setErr" style="color:var(--rd);margin:6px 0 0"></p>
@@ -153,7 +153,7 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
   'use strict';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const GAMES = { p2p: 'P2P Financing Syariah', scf: 'Securities Crowdfunding Syariah' };
+  const GAMES = { p2p: 'P2P Financing Syariah', scf: 'Securities Crowdfunding Syariah', sekunder: 'Pasar Sekunder SCF Syariah' };
   const LS = 'ifl-cfdosen';
   let D = null, ch = null, game = '', code = '', role = '', tab = 'lb', ctl = null;
   const P = {}; // pid -> status
@@ -205,12 +205,13 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
   const bestIdx = m => D.months[m].opts.findIndex(x => x.best);
   const cls = (m, p) => p === bestIdx(m) ? 'best' : D.months[m].opts[p].bad ? 'bad' : 'ok';
   const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 60 ? s + ' dtk' : Math.round(s / 60) + ' mnt' };
-  const status = o => o.done ? '<span class="st done">Selesai</span>' : idle(o) ? '<span class="st idle">Diam ' + ago(o.t) + '</span>' : '<span class="st main">Bulan ' + (o.m + 1) + '</span>';
+  const UNIT = () => (D && D.unit) || 'Bulan', STEPS = () => (D && D.steps) || 12, NM = () => D.months.length, NQ = () => D.nQuiz || D.months.filter(m => m.quiz).length;
+  const status = o => o.done ? '<span class="st done">Selesai</span>' : idle(o) ? '<span class="st idle">Diam ' + ago(o.t) + '</span>' : '<span class="st main">' + UNIT() + ' ' + (o.m + 1) + '</span>';
 
   function lbHtml(R, n) {
     const pts = o => Math.max(o.top || 0, o.sc || 0);
     return '<div class="lb">' + R.slice().sort((a, b) => (pts(b) - pts(a)) || ((b.best || 0) - (a.best || 0)) || (a.t - b.t)).slice(0, n).map((o, i) =>
-      `<div class="lbr"><div class="r">${i + 1}</div><div><b>${esc(o.n)}</b><small>${esc(o.nim)}${o.k ? ' · ' + esc(o.k) : ''} · percobaan ke-${o.att} · ${o.done ? 'selesai' : 'bulan ' + (o.m + 1)}${o.top && o.top > (o.sc || 0) ? ' · nilai terbaik ' + o.top : ''} · keputusan terbaik ${o.best || 0}/12</small></div><div class="s">${pts(o)}</div></div>`).join('') + '</div>';
+      `<div class="lbr"><div class="r">${i + 1}</div><div><b>${esc(o.n)}</b><small>${esc(o.nim)}${o.k ? ' · ' + esc(o.k) : ''} · percobaan ke-${o.att} · ${o.done ? 'selesai' : UNIT().toLowerCase() + ' ' + (o.m + 1)}${o.top && o.top > (o.sc || 0) ? ' · nilai terbaik ' + o.top : ''} · keputusan terbaik ${o.best || 0}/${NM()}</small></div><div class="s">${pts(o)}</div></div>`).join('') + '</div>';
   }
   function distHtml(R) {
     return `<div class="legend"><span><i style="background:var(--gr)"></i>Keputusan terbaik</span><span><i style="background:#8A97B5"></i>Dapat diterima</span><span><i style="background:var(--rd)"></i>Berisiko</span></div><div class="dist">` +
@@ -225,12 +226,12 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
     if (!D) return;
     const s = stat();
     $('kN').textContent = s.n; $('kPlay').textContent = s.play; $('kDone').textContent = s.done;
-    $('kAvg').textContent = s.avg == null ? '-' : s.avg; $('kTop').textContent = s.top == null ? '-' : s.top; $('kBest').textContent = s.best == null ? '-' : s.best + '/12';
+    $('kAvg').textContent = s.avg == null ? '-' : s.avg; $('kTop').textContent = s.top == null ? '-' : s.top; $('kBest').textContent = s.best == null ? '-' : s.best + '/' + NM();
     const R = s.R, v = $('view');
     if (!R.length) { v.innerHTML = '<p class="muted" style="margin:6px 0">Belum ada pemain. Minta mahasiswa memindai QR, mengisi nama dan NIM, lalu menekan <b>Mulai bulan pertama</b>.</p>'; drawProj(); return }
     if (tab === 'lb') v.innerHTML = lbHtml(R, 15);
     else if (tab === 'tb') v.innerHTML = '<div class="scroll"><table><tr><th>#</th><th>Nama</th><th>NIM</th><th>Kelas</th><th>Perc.</th><th>Kemajuan</th><th>Nilai</th><th>Terbaik</th><th>Kuis</th><th>Status</th><th>Terakhir</th></tr>' +
-      R.slice().sort((a, b) => a.n.localeCompare(b.n)).map((o, i) => `<tr><td>${i + 1}</td><td><b>${esc(o.n)}</b></td><td>${esc(o.nim)}</td><td>${esc(o.k)}</td><td>${o.att}</td><td><div class="mbar"><i style="width:${(o.done ? 12 : o.m) / 12 * 100}%"></i></div></td><td><b>${o.sc || 0}</b></td><td>${o.best || 0}/12</td><td>${o.q || 0}/${D.months.filter(m => m.quiz).length}</td><td>${status(o)}</td><td>${ago(o.t)}</td></tr>`).join('') + '</table></div>';
+      R.slice().sort((a, b) => a.n.localeCompare(b.n)).map((o, i) => `<tr><td>${i + 1}</td><td><b>${esc(o.n)}</b></td><td>${esc(o.nim)}</td><td>${esc(o.k)}</td><td>${o.att}</td><td><div class="mbar"><i style="width:${(o.done ? STEPS() : o.m) / STEPS() * 100}%"></i></div></td><td><b>${o.sc || 0}</b></td><td>${o.best || 0}/${NM()}</td><td>${o.q || 0}/${NQ()}</td><td>${status(o)}</td><td>${ago(o.t)}</td></tr>`).join('') + '</table></div>';
     else if (tab === 'ds') v.innerHTML = distHtml(R);
     else if (tab === 'in') v.innerHTML = '<div class="ind">' + D.ind.map(i => {
       const vals = R.map(o => o.v && o.v[i.k]).filter(x => x != null), avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
@@ -239,7 +240,7 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
         <div class="mbar" style="margin:8px 0"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div><small class="muted">awal ${i.money ? 'Rp' + i.start + ' jt' : i.start} · perubahan <b style="color:${d >= 0 ? 'var(--gr)' : 'var(--rd)'}">${d >= 0 ? '+' : ''}${Math.round(d)}</b></small></div>`;
     }).join('') + '</div>';
     else if (tab === 'at') {
-      const A = R.map(o => { const bad = (o.p || []).filter((p, m) => p != null && D.months[m].opts[p].bad).length; const why = []; if (idle(o)) why.push('tidak aktif ' + ago(o.t)); if (bad >= 4) why.push(bad + ' keputusan berisiko'); if (o.done && o.sc < 55) why.push('nilai akhir ' + o.sc); if ((o.v && o.v.sya != null && o.v.sya < 35)) why.push('kepatuhan syariah rendah (' + o.v.sya + ')'); return { o, why } }).filter(x => x.why.length);
+      const A = R.map(o => { const bad = (o.p || []).filter((p, m) => p != null && D.months[m] && D.months[m].opts[p].bad).length; const why = []; if (idle(o)) why.push('tidak aktif ' + ago(o.t)); if (bad >= 4) why.push(bad + ' keputusan berisiko'); if (o.done && o.sc < 55) why.push('nilai akhir ' + o.sc); if ((o.v && o.v.sya != null && o.v.sya < 35)) why.push('kepatuhan syariah rendah (' + o.v.sya + ')'); return { o, why } }).filter(x => x.why.length);
       v.innerHTML = A.length ? '<div class="scroll"><table><tr><th>Nama</th><th>NIM</th><th>Status</th><th>Catatan</th></tr>' + A.map(x => `<tr><td><b>${esc(x.o.n)}</b></td><td>${esc(x.o.nim)}</td><td>${status(x.o)}</td><td>${esc(x.why.join(' · '))}</td></tr>`).join('') + '</table></div>' : '<p class="muted">Belum ada pemain yang perlu perhatian khusus.</p>';
     }
     drawProj();

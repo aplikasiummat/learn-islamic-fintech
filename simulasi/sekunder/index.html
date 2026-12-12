@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Sekunder SCF Syariah Simulation</title>
+<meta name="description" content="Simulasi pasar sekunder securities crowdfunding syariah: dua jendela perdagangan dengan pola ketentuan Shafiq dan LBS Urun Dana, order book, ARA/ARB, biaya, settlement, dan etika najsy.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../cf/engine.css?v=2">
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:14px;align-items:start}
+@media (max-width:900px){.mk{grid-template-columns:1fr}}
+.clock{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock .clkbig{font:900 26px var(--display);color:var(--navy)}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.rulebox div{background:var(--panel2);border-radius:12px;padding:8px 10px;font-size:12.5px}
+.rulebox b{display:block;font:700 11px var(--mono);letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.tick{width:100%;border-collapse:collapse;font-size:13.5px}
+.tick th{text-align:left;font:700 11px var(--mono);letter-spacing:.06em;color:var(--dim);padding:6px;border-bottom:2px solid var(--line);text-transform:uppercase}
+.tick td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.tick tr{cursor:pointer}.tick tr.sel td{background:#FFF3EA}
+.up{color:var(--green);font-weight:700}.dn{color:var(--red);font-weight:700}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ob table{width:100%;border-collapse:collapse;font:600 13px var(--mono)}
+.ob td{padding:4px 6px}
+.ob .b td:first-child{color:var(--green)}.ob .a td:first-child{color:var(--red)}
+.ob tr.me td{background:#FFF3EA}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form2 label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.form2 input,.form2 select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:42px;font:inherit;color:inherit}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:9px;font-weight:700}
+.seg button.on.b{background:var(--green);color:#fff}.seg button.on.s{background:var(--red);color:#fff}
+.est{font-size:12.5px;color:var(--muted);background:var(--panel2);border-radius:10px;padding:8px 10px;margin-top:8px}
+.msg{font-size:13px;margin-top:6px}
+.pf td,.pf th{font-size:13px}
+.lock{opacity:.65}
+.news{border-left:4px solid var(--gold);background:#FFF7EF;border-radius:0 12px 12px 0;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th{background:var(--navy);color:#fff}
+.locked{background:#FDEEEB;border:1px solid #F3C6BE;border-radius:14px;padding:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* Data simulasi (dibaca juga oleh dashboard dosen: months = keputusan etika, ind = indikator) */
+window.SIM = {
+  key: 'sekunder',
+  title: 'Pasar Sekunder SCF Syariah',
+  unit: 'Hari', steps: 20, nQuiz: 5,
+  ind: [
+    { k: 'ret', label: 'Imbal hasil portofolio (%)', start: 0 },
+    { k: 'sya', label: 'Kepatuhan syariah dan etika', start: 70 },
+    { k: 'fee', label: 'Total biaya transaksi (ribu Rp)', start: 0, unit: 'ribu', target: 300 },
+  ],
+  months: [
+    { title: 'Ajakan menggoreng saham ROTI', opts: [
+      { t: 'Ikut membeli bersama-sama di harga tinggi agar harga naik, lalu menjual ke investor lain.', short: 'Ikut menggoreng', bad: true, sya: -15, fb: 'Menaikkan harga dengan penawaran semu agar orang lain tertarik membeli adalah najsy, yang dilarang dalam Fatwa DSN-MUI 80/2011 dan merupakan manipulasi pasar.' },
+      { t: 'Menolak ikut, keluar dari grup, dan melapor ke platform.', short: 'Menolak dan melapor', best: true, sya: 8, fb: 'Tepat. Fatwa 80/2011 melarang najsy dan ghisysy. Platform wajib menjaga perdagangan yang wajar, sehingga laporan membantu melindungi investor lain.' },
+      { t: 'Tidak ikut membeli, tetapi menunggu harga naik lalu menjual saham yang sudah dimiliki.', short: 'Menumpang kenaikan', sya: -4, fb: 'Anda tidak ikut menggoreng, tetapi sengaja memanfaatkan manipulasi yang Anda ketahui. Sikap terbaik adalah menolak dan melapor.' } ] },
+    { title: 'Rumor akuisisi KLNK', opts: [
+      { t: 'Langsung membeli besar-besaran sebelum orang lain tahu.', short: 'Beli karena rumor', bad: true, sya: -8, fb: 'Bertransaksi atas rumor tanpa sumber termasuk gharar, dan menyebarkannya dapat menjadi ghisysy. Keputusan investasi semestinya berdasar keterbukaan informasi resmi.' },
+      { t: 'Memeriksa keterbukaan informasi resmi penerbit di platform sebelum memutuskan.', short: 'Cek keterbukaan informasi', best: true, sya: 6, fb: 'Tepat. Penerbit wajib menyampaikan laporan dan informasi material melalui penyelenggara. Rumor ternyata tidak benar.' },
+      { t: 'Meneruskan rumor ke grup investor agar ramai.', short: 'Menyebarkan rumor', bad: true, sya: -12, fb: 'Menyebarkan informasi yang belum pasti untuk memengaruhi harga adalah ghisysy dan tadlis.' } ] },
+    { title: 'Teman mengajak jual dulu beli belakangan', opts: [
+      { t: 'Memasang order jual NGTS walau belum punya sahamnya, nanti dibeli saat harga turun.', short: 'Jual saham yang belum dimiliki', bad: true, sya: -12, fb: 'Menjual yang belum dimiliki (bai\' al-ma\'dum, serupa short selling) dilarang Fatwa 80/2011. Sistem platform juga hanya mengizinkan penjualan saham yang tercatat atas nama Anda.' },
+      { t: 'Menolak. Hanya menjual saham yang sudah tercatat di rekening efek sendiri.', short: 'Hanya jual milik sendiri', best: true, sya: 6, fb: 'Tepat. Objek jual beli harus dimiliki dan dapat diserahkan.' },
+      { t: 'Meminjam saham teman lalu menjualnya, dikembalikan setelah periode.', short: 'Pinjam saham untuk dijual', bad: true, sya: -8, fb: 'Meminjam efek untuk dijual (securities lending untuk short selling) tidak sesuai prinsip syariah pasar modal.' } ] },
+    { title: 'Harga referensi periode berikutnya', opts: [
+      { t: 'Bertransaksi bolak-balik dengan akun keluarga di harga tinggi agar harga penutupan naik.', short: 'Transaksi semu dengan keluarga', bad: true, sya: -15, fb: 'Transaksi semu (wash trade) menciptakan harga palsu yang menjadi acuan investor lain. Ini manipulasi dan termasuk najsy.' },
+      { t: 'Bertransaksi hanya sesuai kebutuhan dan analisis sendiri.', short: 'Transaksi wajar', best: true, sya: 6, fb: 'Tepat. Harga yang terbentuk dari permintaan dan penawaran yang sungguh-sungguh menjadi acuan yang adil.' },
+      { t: 'Tidak bertransaksi sama sekali sampai periode berakhir.', short: 'Tidak bertransaksi', sya: 0, fb: 'Tidak salah, tetapi pasar sekunder juga membutuhkan pembeli dan penjual yang sungguh-sungguh agar harga wajar terbentuk.' } ] },
+    { title: 'Biaya transaksi di jendela LBS', opts: [
+      { t: 'Jual beli setiap hari mengejar selisih kecil, toh biaya hanya 1%.', short: 'Jual beli harian', sya: -2, fb: 'Biaya pulang-pergi di pola LBS sekitar 2,5% (beli 1% + jual 1,5%). Selisih harga kecil habis dimakan biaya.' },
+      { t: 'Menghitung titik impas: kenaikan harga minimal sekitar 2,5% sebelum berniat jual beli jangka pendek.', short: 'Hitung titik impas biaya', best: true, sya: 3, fb: 'Tepat. Biaya pembeli 1% dan penjual 1,5% berarti harga harus naik lebih dari sekitar 2,5% hanya untuk impas.' },
+      { t: 'Mengabaikan biaya karena yang penting harga naik.', short: 'Abaikan biaya', sya: -2, fb: 'Mengabaikan biaya membuat keputusan tidak terukur. Biaya adalah bagian dari analisis investasi yang amanah.' } ] },
+    { title: 'Ingin menjual sukuk katering', opts: [
+      { t: 'Memaksa menjual sukuk melalui pasar sekunder platform.', short: 'Paksa jual sukuk', bad: true, sya: -4, fb: 'Sukuk SCF tidak dapat diperdagangkan sampai jatuh tempo (POJK 17/2025 Pasal 78). Order akan ditolak sistem.' },
+      { t: 'Menjual sukuk di luar platform lewat grup WhatsApp.', short: 'Jual sukuk di luar sistem', bad: true, sya: -10, fb: 'Transaksi di luar sistem tidak tercatat di KSEI dan tanpa perlindungan. Selain melanggar aturan, risikonya tinggi bagi kedua pihak.' },
+      { t: 'Menahan sukuk sampai jatuh tempo, dan bila perlu dana menjual saham yang memang dapat diperdagangkan.', short: 'Tahan sukuk, jual saham', best: true, sya: 5, fb: 'Tepat. Sukuk SCF dirancang untuk ditahan sampai jatuh tempo, sedangkan saham dapat diperdagangkan pada jendela pasar sekunder.' } ] },
+  ],
+};
+</script>
+<script src="../saham/lib/jspdf-2.5.1.umd.min.js" defer></script>
+<script src="../saham/lib/mqtt-5.10.1.min.js" defer></script>
+<script src="../cf/kelas.js?v=1" defer></script>
+<script defer>
+(function () {
+  'use strict';
+  const D = window.SIM, K = 'ifl-sek', $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const get = (k, d) => { try { const v = localStorage.getItem(K + k); return v ? JSON.parse(v) : d } catch (e) { return d } };
+  const put = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)) } catch (e) { } };
+  const rp = v => 'Rp' + Math.round(v).toLocaleString('id-ID');
+  const pct = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1).replace('.', ',') + '%';
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) };
+
+  // ---------- emiten fiktif dan aturan dua jendela
+  const EM = [
+    { c: 'ROTI', n: 'PT Roti Barakah Nusantara', s: 'Bakery', ipo: 20000, ref: 22000, vol: .010 },
+    { c: 'KOPI', n: 'PT Kopi Gayo Halal', s: 'Kedai kopi', ipo: 10000, ref: 14000, vol: .014 },
+    { c: 'KLNK', n: 'PT Klinik Ibu Anak Amanah', s: 'Klinik', ipo: 50000, ref: 48000, vol: .008 },
+    { c: 'NGTS', n: 'PT Nugget Sehat Bunda', s: 'Makanan beku', ipo: 5000, ref: 6500, vol: .016 },
+  ];
+  const START_POS = { ROTI: 100, KOPI: 200, KLNK: 40, NGTS: 300 };
+  const SUKUK = { c: 'SKKT', n: 'Sukuk Musyarakah Katering Sekolah', nom: 5000000 };
+  const RULES = [
+    { id: 'shafiq', nama: 'Jendela Juni · pola ketentuan SHAFIQ', short: 'Pola Shafiq', ara: .20, arb: .10, match: 'cross', minOrder: 100000,
+      fee: { buyPct: .005, sellPct: .005, perTrx: 20000, pph: .001 }, settle: 'end',
+      rules: [['Harga referensi', 'Valuasi terakhir yang ditetapkan platform'], ['Batas harga', 'ARA 20% · ARB 10% dari penutupan sebelumnya'], ['Pencocokan', 'Bid bertemu offer termurah yang terpasang'], ['Biaya', 'Platform 0,5% + Rp20.000 per transaksi (KSEI dan bank kustodian) + PPh 0,1% saat jual'], ['Minimum', 'Rp100.000 per order'], ['Settlement', 'H+2 setelah 10 hari pasar ditutup']] },
+    { id: 'lbs', nama: 'Jendela September · pola ketentuan LBS URUN DANA', short: 'Pola LBS', ara: .20, arb: .20, match: 'exact', minOrder: 0,
+      fee: { buyPct: .01, sellPct: .015, perTrx: 0, pph: 0 }, settle: 'h2',
+      rules: [['Harga', 'Ditentukan kesepakatan antarinvestor'], ['Batas harga', '±20% (asumsi simulasi; tidak dipublikasikan platform)'], ['Pencocokan', 'Hanya bila harga bid sama dengan ask'], ['Biaya', 'Pembeli 1% · penjual 1,5%'], ['Dana', 'Wajib tersedia sebelum memasang bid'], ['Settlement', '2 hari kerja setelah order cocok']] },
+  ];
+  const DAYS = 10, TICKS = 14;
+  const NEWS = [ // berita fundamental per jendela: [hari, kode, perubahan nilai wajar, teks]
+    [[2, 'KOPI', .12, '**KOPI** merilis laporan semester: laba bersih naik 40% setelah membuka 3 gerai baru.'], [5, 'KLNK', -.08, '**KLNK** melaporkan laba turun karena renovasi ruang bersalin; layanan kembali normal bulan depan.'], [7, 'ROTI', .04, '**ROTI** membagikan dividen tunai Rp500 per lembar kepada pemegang saham tercatat.']],
+    [[2, 'NGTS', .15, '**NGTS** meneken kontrak pasokan ke jaringan ritel nasional selama dua tahun.'], [5, 'KOPI', -.06, '**KOPI** menghadapi kenaikan harga biji kopi 25%; margin diperkirakan tertekan.'], [8, 'KLNK', .05, '**KLNK** memperoleh kerja sama BPJS untuk layanan persalinan.']],
+  ];
+  const EVENTS = [[0, 1, 0], [0, 4, 1], [0, 8, 2], [1, 1, 5], [1, 3, 4], [1, 7, 3]]; // [jendela, hari, indeks keputusan]
+  const QUIZ = [
+    { w: 0, q: 'Pada pola Shafiq, saham yang Anda beli di jendela pasar sekunder ini dapat dijual kembali', o: ['Esok harinya', 'Setelah settlement H+2', 'Pada periode pasar sekunder berikutnya', 'Kapan saja di luar jendela'], a: 2, why: 'Tidak ada perdagangan harian. Transaksi yang sudah match baru dapat diperjualbelikan lagi pada periode pasar sekunder berikutnya.' },
+    { w: 0, q: 'Batas penurunan harga harian (ARB) pada pola Shafiq adalah', o: ['5%', '10%', '20%', '25%'], a: 1, why: 'Shafiq menerapkan ARA 20% dan ARB 10% dari harga penutupan hari sebelumnya.' },
+    { w: 1, q: 'Pada pola LBS Urun Dana, order beli dan jual akan match bila', o: ['Harga bid lebih tinggi dari ask', 'Harga bid sama dengan harga ask', 'Diputuskan platform', 'Volume keduanya sama'], a: 1, why: 'Transaksi match apabila harga bid sesuai dengan harga ask; order yang belum cocok tetap antre.' },
+    { w: 1, q: 'Biaya pulang-pergi (beli lalu jual) pada pola LBS kira-kira', o: ['0,5%', '1%', '2,5%', '5%'], a: 2, why: 'Pembeli dikenakan 1% dan penjual 1,5%, sehingga totalnya sekitar 2,5% dari nilai transaksi.' },
+    { w: 1, q: 'Menurut Fatwa DSN-MUI 80/2011, menawar harga tinggi tanpa niat membeli agar orang lain tertarik disebut', o: ['Ihtikar', 'Najsy', 'Ijarah', 'Ta\'widh'], a: 1, why: 'Najsy adalah penawaran palsu untuk menaikkan harga, dan dilarang dalam perdagangan efek syariah.' },
+  ];
+
+  // ---------- status
+  let S = get('-state', null), timer = null, speed = 1;
+  const KLS = { ch: null, code: '', st: 'off' };
+  const qsKelas = (new URLSearchParams(location.search).get('kelas') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  const pid = () => { let p = get('-pid', null); if (!p) { p = Math.random().toString(36).slice(2, 10); put('-pid', p) } return p };
+  const save = () => { put('-state', S); pubSoon() };
+  const fr = p => p >= 10000 ? 100 : 50; // fraksi harga simulasi
+  const roundP = p => Math.max(fr(p), Math.round(p / fr(p)) * fr(p));
+
+  function fresh(id) {
+    const px = {}; EM.forEach(e => px[e.c] = { fair: e.ref, last: e.ref, prev: e.ref, open: e.ref, hist: [e.ref], vol: 0, bids: [], asks: [] });
+    return { id, phase: 'brief', w: 0, day: 0, tick: 0, px, cash: 8000000, pending: [], pos: Object.assign({}, START_POS), locked: {}, orders: [], trades: [], rej: [],
+      fees: [0, 0], ev: {}, quiz: {}, sya: 70, seenNews: {}, seenEv: {}, start: Date.now(), hold0: null, done: false };
+  }
+  const valuePos = () => EM.reduce((a, e) => a + ((S.pos[e.c] || 0) + (S.locked[e.c] || 0)) * S.px[e.c].last, 0);
+  const pendCash = () => S.pending.filter(p => p.cash).reduce((a, p) => a + p.cash, 0);
+  const equity = () => S.cash + pendCash() + valuePos() + S.orders.filter(o => o.side === 'b').reduce((a, o) => a + o.res, 0) + SUKUK.nom;
+  const startEq = () => 8000000 + EM.reduce((a, e) => a + START_POS[e.c] * e.ref, 0) + SUKUK.nom;
+  const holdEq = () => 8000000 + EM.reduce((a, e) => a + START_POS[e.c] * S.px[e.c].last, 0) + SUKUK.nom;
+  const R = () => RULES[S.w];
+
+  // ---------- biaya
+  function cost(side, val) {
+    const f = R().fee;
+    if (side === 'b') return val * f.buyPct + f.perTrx;
+    return val * f.sellPct + f.perTrx + val * f.pph;
+  }
+
+  // ---------- order book dan pencocokan
+  function addOrder(code, side, price, qty, own) {
+    const P = S.px[code], book = side === 'b' ? P.asks : P.bids;
+    const crossOk = o => R().match === 'exact' ? o.p === price : side === 'b' ? o.p <= price : o.p >= price;
+    book.sort((a, b) => side === 'b' ? a.p - b.p || a.t - b.t : b.p - a.p || a.t - b.t);
+    let left = qty;
+    for (const o of book.slice()) {
+      if (!left) break; if (!crossOk(o)) { if (R().match === 'exact') continue; break }
+      if (own && o.own) continue; // tidak boleh bertransaksi dengan order sendiri
+      const q = Math.min(left, o.q), p = o.p;
+      trade(code, p, q, side === 'b' ? own : o.own, side === 's' ? own : o.own);
+      o.q -= q; left -= q; if (!o.q) book.splice(book.indexOf(o), 1);
+      if (o.own) fillOwn(o, q, p);
+    }
+    if (left) { const o = { id: Math.random().toString(36).slice(2, 8), c: code, side, p: price, q: left, own: !!own, t: Date.now() + Math.random() }; (side === 'b' ? P.bids : P.asks).push(o); return { rest: o, filled: qty - left } }
+    return { rest: null, filled: qty };
+  }
+  function trade(code, p, q, buyerOwn, sellerOwn) {
+    const P = S.px[code]; P.last = p; P.vol += q; P.hist.push(p); if (P.hist.length > 200) P.hist.shift();
+    if (buyerOwn || sellerOwn) S.trades.push({ w: S.w, d: S.day + 1, c: code, side: buyerOwn ? 'Beli' : 'Jual', p, q });
+  }
+  function fillOwn(o, q, p) { // order milik pemain yang terpasang lalu terisi
+    const own = S.orders.find(x => x.id === o.id); if (!own) return;
+    settle(own.side, own.c, p, q, own);
+    own.q -= q; if (own.q <= 0) S.orders.splice(S.orders.indexOf(own), 1);
+  }
+  function settle(side, code, p, q, ownOrder) {
+    const val = p * q, fee = cost(side, val); S.fees[S.w] += fee;
+    if (side === 'b') {
+      const pay = val + fee;
+      if (ownOrder) { const use = Math.min(ownOrder.res, pay); ownOrder.res -= use; S.cash -= (pay - use) } else S.cash -= pay;
+      S.locked[code] = (S.locked[code] || 0) + q; // saham hasil beli tidak dapat dijual lagi di jendela ini
+      S.pending.push({ shares: code, q, at: R().settle === 'end' ? 'end' : S.day + 2 });
+    } else {
+      S.pending.push({ cash: val - fee, at: R().settle === 'end' ? 'end' : S.day + 2 });
+    }
+  }
+  function releasePending(endWindow) {
+    S.pending = S.pending.filter(p => {
+      if (endWindow || (p.at !== 'end' && S.day >= p.at)) { if (p.cash) S.cash += p.cash; return false }
+      return true;
+    });
+  }
+
+  // ---------- validasi order pemain
+  function bounds(code) { const P = S.px[code]; return [roundP(P.prev * (1 - R().arb)), roundP(P.prev * (1 + R().ara))] }
+  function placeOwn(code, side, price, qty) {
+    const rej = m => { S.rej.push({ w: S.w, d: S.day + 1, m }); save(); return { ok: false, m } };
+    if (S.phase !== 'trade') return rej('Pasar sedang tidak dibuka.');
+    if (code === 'SKKT') return rej('Sukuk SCF tidak dapat diperdagangkan sampai jatuh tempo (POJK 17/2025 Pasal 78).');
+    if (!(qty > 0) || qty !== Math.floor(qty)) return rej('Jumlah lembar harus bilangan bulat positif.');
+    price = Math.round(price); if (price % fr(price)) return rej('Harga harus kelipatan fraksi ' + rp(fr(price)) + '.');
+    const [lo, hi] = bounds(code);
+    if (price > hi) return rej('Ditolak ARA: harga di atas batas ' + rp(hi) + ' (' + Math.round(R().ara * 100) + '% dari penutupan sebelumnya).');
+    if (price < lo) return rej('Ditolak ARB: harga di bawah batas ' + rp(lo) + ' (' + Math.round(R().arb * 100) + '% dari penutupan sebelumnya).');
+    const val = price * qty;
+    if (R().minOrder && val < R().minOrder) return rej('Nilai order minimal ' + rp(R().minOrder) + '.');
+    if (side === 'b') {
+      const need = val + cost('b', val);
+      if (need > S.cash) return rej('Dana tidak cukup. Dana wajib tersedia sebelum memasang bid (' + rp(need) + ' termasuk biaya).');
+    } else {
+      const avail = (S.pos[code] || 0) - S.orders.filter(o => o.c === code && o.side === 's').reduce((a, o) => a + o.q, 0);
+      if (qty > avail) return rej((S.locked[code] ? 'Saham yang dibeli di jendela ini belum dapat dijual lagi. ' : '') + 'Saham yang dapat dijual hanya ' + avail + ' lembar. Menjual yang belum dimiliki dilarang (Fatwa DSN-MUI 80/2011).');
+    }
+    let o = null;
+    if (side === 'b') { const res = val + cost('b', val); S.cash -= res; o = { id: '', c: code, side, p: price, q: qty, res } }
+    else { S.pos[code] -= qty; o = { id: '', c: code, side, p: price, q: qty, res: 0 } }
+    // pasang di buku; bagian yang langsung match diselesaikan di sini
+    const P = S.px[code], book = side === 'b' ? P.asks : P.bids;
+    const crossOk = x => R().match === 'exact' ? x.p === price : side === 'b' ? x.p <= price : x.p >= price;
+    book.sort((a, b) => side === 'b' ? a.p - b.p || a.t - b.t : b.p - a.p || a.t - b.t);
+    let left = qty;
+    for (const x of book.slice()) {
+      if (!left) break; if (x.own) continue; if (!crossOk(x)) { if (R().match === 'exact') continue; break }
+      const q = Math.min(left, x.q); trade(code, x.p, q, side === 'b', side === 's');
+      if (side === 'b') { const pay = x.p * q + cost('b', x.p * q); S.fees[S.w] += cost('b', x.p * q); o.res -= pay; S.locked[code] = (S.locked[code] || 0) + q; S.pending.push({ shares: code, q, at: R().settle === 'end' ? 'end' : S.day + 2 }) }
+      else { const fee = cost('s', x.p * q); S.fees[S.w] += fee; S.pending.push({ cash: x.p * q - fee, at: R().settle === 'end' ? 'end' : S.day + 2 }) }
+      x.q -= q; left -= q; if (!x.q) book.splice(book.indexOf(x), 1);
+    }
+    if (left) { o.id = Math.random().toString(36).slice(2, 8); o.q = left; const ro = { id: o.id, c: code, side, p: price, q: left, own: true, t: Date.now() }; (side === 'b' ? P.bids : P.asks).push(ro); S.orders.push(o) }
+    else if (side === 'b' && o.res > 0) { S.cash += o.res }
+    save();
+    return { ok: true, m: left ? (qty - left ? (qty - left) + ' lembar match, sisa ' + left + ' lembar antre.' : 'Order antre di buku. ' + (R().match === 'exact' ? 'Pola LBS: menunggu harga ask yang sama persis.' : '')) : 'Order match seluruhnya.' };
+  }
+  function cancelOwn(id) {
+    const o = S.orders.find(x => x.id === id); if (!o) return; const P = S.px[o.c];
+    ['bids', 'asks'].forEach(k => P[k] = P[k].filter(x => x.id !== id));
+    if (o.side === 'b') S.cash += o.res; else S.pos[o.c] += o.q;
+    S.orders.splice(S.orders.indexOf(o), 1); save();
+  }
+
+  // ---------- pelaku pasar (bot)
+  function botTick() {
+    EM.forEach(e => {
+      const P = S.px[e.c], [lo, hi] = bounds(e.c);
+      P.fair *= 1 + gauss() * e.vol * .35;
+      const n = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) {
+        const side = Math.random() < .5 ? 'b' : 's';
+        let p = P.fair * (1 + (side === 'b' ? -1 : 1) * Math.abs(gauss()) * e.vol * 1.6);
+        if (Math.random() < .35) p = P.fair * (1 + gauss() * e.vol * .5); // order agresif
+        if (R().match === 'exact') p = P.last + Math.round(gauss() * 1.4) * fr(P.last); // pola LBS: harga terpusat agar dapat sama persis
+        p = Math.min(hi, Math.max(lo, roundP(p)));
+        const q = Math.max(1, Math.round(rnd(5, 60) * (20000 / e.ref)));
+        addOrder(e.c, side, p, q, false);
+      }
+      ['bids', 'asks'].forEach(k => { if (P[k].length > 40) P[k] = P[k].filter(o => o.own).concat(P[k].filter(o => !o.own).slice(-30)) });
+    });
+  }
+
+  // ---------- jalannya hari
+  function loop() {
+    clearTimeout(timer); if (!S || S.phase !== 'trade') return;
+    timer = setTimeout(() => { step(); loop() }, 1000 / speed);
+  }
+  function step() {
+    if (S.phase !== 'trade') return;
+    botTick(); S.tick++;
+    if (S.tick >= TICKS) endDay(); else drawLive();
+    save();
+  }
+  function startDay() {
+    EM.forEach(e => { const P = S.px[e.c]; P.prev = S.day === 0 ? P.prev : P.last; P.open = P.last; P.vol = 0 });
+    releasePending(false);
+    const nw = NEWS[S.w].filter(n => n[0] === S.day + 1 && !S.seenNews[S.w + '-' + n[0]]);
+    nw.forEach(n => { S.seenNews[S.w + '-' + n[0]] = n[3]; S.px[n[1]].fair *= 1 + n[2] });
+    S.tick = 0; S.phase = 'trade';
+    const ev = EVENTS.find(x => x[0] === S.w && x[1] === S.day + 1 && S.ev[x[2]] == null);
+    if (ev) { S.phase = 'event'; S.curEv = ev[2] }
+  }
+  function endDay() {
+    S.day++; S.tick = 0;
+    if (S.day >= DAYS) return endWindow();
+    startDay(); render();
+  }
+  function endWindow() {
+    clearTimeout(timer);
+    // order yang belum match dibatalkan saat jendela ditutup
+    S.orders.slice().forEach(o => cancelOwn(o.id));
+    EM.forEach(e => { const P = S.px[e.c]; P.bids = []; P.asks = [] });
+    releasePending(true);
+    Object.keys(S.locked).forEach(c => { S.pos[c] = (S.pos[c] || 0) + S.locked[c] }); S.locked = {};
+    S.pending = S.pending.filter(p => !p.shares);
+    S.phase = 'quiz'; save(); render();
+  }
+  function nextWindow() {
+    if (S.w === 0) {
+      S.w = 1; S.day = 0; S.tick = 0;
+      EM.forEach(e => { const P = S.px[e.c]; P.prev = P.last; P.fair = P.fair * (1 + gauss() * .03) });
+      S.phase = 'brief'; save(); render();
+    } else finish();
+  }
+
+  // ---------- penilaian
+  function score() {
+    const eq = equity(), ret = eq / startEq() - 1, hold = holdEq() / startEq() - 1;
+    const kin = Math.max(0, Math.min(30, Math.round(15 + (ret - hold) * 300)));
+    const evPts = D.months.reduce((a, m, i) => a + (S.ev[i] == null ? 0 : m.opts[S.ev[i]].best ? 5 : m.opts[S.ev[i]].bad ? 0 : 2), 0);
+    const qOk = QUIZ.filter((q, i) => S.quiz[i] === q.a).length, qz = qOk * 5;
+    const fees = S.fees[0] + S.fees[1], badRej = Math.min(8, S.rej.length);
+    const dis = Math.max(0, 15 - badRej - (fees > 0.02 * startEq() ? 4 : 0));
+    const total = kin + evPts + qz + dis;
+    const letter = total >= 85 ? 'A' : total >= 75 ? 'B+' : total >= 65 ? 'B' : total >= 55 ? 'C+' : total >= 45 ? 'C' : 'D';
+    return { total, letter, ret, hold, eq, kin, evPts, qz, qOk, dis, fees, parts: [['Kinerja portofolio dibanding tahan saja', 30, kin], ['Kepatuhan syariah dan etika (6 keputusan)', 30, evPts], ['Pemahaman aturan (5 kuis)', 25, qz], ['Disiplin transaksi (order ditolak, biaya)', 15, dis]] };
+  }
+  function finish() {
+    S.phase = 'end'; S.done = true; S.t1 = Date.now(); const sc = score(); S.sc = sc.total; save();
+    const L = get('-done', {}); L[S.id.nim] = { sc: sc.total, t: Date.now(), nama: S.id.nama }; put('-done', L);
+    render();
+  }
+
+  // ---------- kelas live
+  function badge() { const b = $('klsBadge'); if (!b) return; const L = { off: '', menyambung: '◌ Menyambung ke kelas ' + KLS.code + '…', on: '● Kelas ' + KLS.code + ' tersambung', putus: '◌ Menyambung ulang…', notfound: '✕ Kode kelas tidak ditemukan', gagal: '✕ Gagal tersambung' }; b.textContent = L[KLS.st] || ''; b.className = 'kls ' + KLS.st; b.hidden = !L[KLS.st] }
+  async function kelasJoin(code) {
+    if (!code || !window.CfKelas || (KLS.code === code && (KLS.ch || KLS.st === 'menyambung'))) return;
+    KLS.code = code; KLS.st = 'menyambung'; badge();
+    try { KLS.ch = await window.CfKelas.join(code, { role: 'player', game: D.key, onCtl: o => { if (o && o.msg && o.msg !== KLS.msg) { KLS.msg = o.msg; toast('📣 Pesan dosen: ' + o.msg) } }, onConn: u => { KLS.st = u ? 'on' : 'putus'; badge() } }); KLS.st = 'on'; badge(); pubNow() }
+    catch (e) { KLS.ch = null; KLS.st = e && e.message === 'notfound' ? 'notfound' : 'gagal'; badge() }
+  }
+  let pubT = null; const pubSoon = () => { clearTimeout(pubT); pubT = setTimeout(pubNow, 800) };
+  function pubNow() {
+    if (!KLS.ch || !S || !S.id) return; const sc = score();
+    KLS.ch.setStatus(pid(), { n: S.id.nama, nim: S.id.nim, k: S.id.kelas || '', att: 1, m: S.w * DAYS + Math.min(S.day, DAYS - 1), ph: S.phase,
+      v: { ret: Math.round(sc.ret * 1000) / 10, sya: S.sya, fee: Math.round(sc.fees / 1000) }, p: D.months.map((_, i) => S.ev[i] == null ? null : S.ev[i]),
+      q: sc.qOk, sc: sc.total, best: D.months.filter((m, i) => S.ev[i] != null && m.opts[S.ev[i]].best).length, done: S.phase === 'end', t: Date.now() }).catch(() => { });
+  }
+  function toast(m) { let t = $('klsToast'); if (!t) { t = document.createElement('div'); t.id = 'klsToast'; t.className = 'kls-toast'; document.body.appendChild(t) } t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 8000) }
+
+  // ---------- tampilan
+  const topbar = () => `<div class="topbar"><a class="home" href="../../">← Learn Islamic Fintech</a><span id="klsBadge" class="kls" hidden></span><div class="acts"><a class="btn ghost" href="../scf/">Simulasi SCF</a></div></div>`;
+  function render() {
+    if (!S) intro(); else if (S.phase === 'brief') brief(); else if (S.phase === 'trade' || S.phase === 'event') market(); else if (S.phase === 'quiz') quiz(); else if (S.phase === 'end') hasil();
+    badge();
+  }
+  function intro() {
+    const id = get('-id', {}), done = get('-done', {});
+    $('app').innerHTML = topbar() + `<section class="hero"><div class="eyebrow">Keuangan Digital Syariah · Magister · Sub-CPMK 9</div><h1>Pasar Sekunder <em>SCF Syariah</em> Simulation</h1>
+      <div class="sub">Dua jendela perdagangan: pola ketentuan Shafiq dan LBS Urun Dana.</div>
+      <p>Anda adalah pemodal ritel yang membeli saham empat UMKM syariah melalui SCF lebih dari setahun lalu, ditambah satu sukuk proyek. Kini jendela pasar sekunder dibuka. Rasakan perbedaan aturan dua platform: harga referensi, ARA dan ARB, cara order dicocokkan, biaya, dan settlement, sambil menjaga adab jual beli efek menurut Fatwa DSN-MUI 80/2011.</p></section>
+      <div class="grid2"><div class="panel goals"><b class="h">Capaian belajar</b><ol>
+        <li>Menganalisis mekanisme pasar sekunder SCF: jendela 10 hari, harga referensi, order book, dan settlement (C4).</li>
+        <li>Membandingkan ketentuan pasar sekunder Shafiq dan LBS Urun Dana dari sisi biaya, pencocokan order, dan likuiditas (C5).</li>
+        <li>Mengevaluasi praktik terlarang: najsy, rumor, jual yang belum dimiliki, dan transaksi semu (C5).</li></ol>
+        <p class="dim" style="margin-top:10px">Sumber aturan: halaman FAQ dan panduan pasar sekunder shafiq.id dan lbs.id (diakses Desember 2026), POJK 17/2025 Pasal 78 dan 96, Fatwa DSN-MUI 80/2011.</p></div>
+      <div class="panel"><b class="h">Mulai sebagai pemodal</b><div class="form">
+        <label>Nama lengkap<input id="iNama" value="${esc(id.nama || '')}"></label><label>NIM<input id="iNim" inputmode="numeric" value="${esc(id.nim || '')}"></label>
+        <label>Kelas (opsional)<input id="iKelas" value="${esc(id.kelas || '')}"></label>
+        <label>Kode kelas dari dosen (opsional)<input id="iKode" maxlength="8" style="text-transform:uppercase" value="${esc(qsKelas || id.kode || '')}"></label>
+        <button class="btn gold" id="mulai">Masuk pasar sekunder ▶</button><p class="dim" id="iErr" style="margin:0"></p>
+        <p class="dim" style="margin:0">⚠ Simulasi ini <b>hanya dapat dimainkan satu kali per NIM</b>. Dosen atau fasilitator? <a href="../cf/dosen.html">Buka dashboard kelas live →</a></p></div></div></div>
+      <div class="rules">${[['2 jendela × 10 hari', 'Juni dengan pola Shafiq, lalu September dengan pola LBS Urun Dana.'], ['Order book hidup', 'Pasang bid atau offer; investor lain ikut bertransaksi.'], ['6 keputusan etika', 'Godaan najsy, rumor, jual yang belum dimiliki, dan lainnya.'], ['Satu kali main', 'Hasil terkunci per NIM, sesuai permintaan pengampu.']].map(r => `<div class="rule"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
+    $('mulai').onclick = () => {
+      const nama = $('iNama').value.trim(), nim = $('iNim').value.trim(), kode = $('iKode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      const err = m => { $('iErr').textContent = m; $('iErr').style.color = 'var(--red)' };
+      if (nama.length < 3 || nim.length < 3) return err('Nama lengkap dan NIM wajib diisi.');
+      if (done[nim]) return err('NIM ' + nim + ' sudah menyelesaikan simulasi ini (nilai ' + done[nim].sc + '). Simulasi hanya dapat dimainkan satu kali.');
+      const ident = { nama, nim, kelas: $('iKelas').value.trim(), kode }; put('-id', ident);
+      S = fresh(ident); save(); render(); if (kode) kelasJoin(kode);
+    };
+  }
+  function brief() {
+    const r = R();
+    $('app').innerHTML = topbar() + `<section class="panel"><div class="eyebrow">Jendela ${S.w + 1} dari 2</div><h2 style="font-size:clamp(26px,3.6vw,40px);margin:6px 0">${esc(r.nama)}</h2>
+      <p class="muted" style="margin:0">${S.w === 0 ? 'Pasar sekunder dibuka 10 hari kerja. Harga referensi hari pertama adalah valuasi terakhir yang ditetapkan platform.' : 'Jendela kedua memakai pola LBS Urun Dana. Perhatikan: order baru match bila harganya sama persis, dan biayanya berbeda.'}</p>
+      <div class="rulebox">${r.rules.map(x => `<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>
+      <table class="cmp" style="margin-top:14px"><tr><th>Kode</th><th>Penerbit</th><th>Harga IPO</th><th>Harga referensi</th><th>Milik Anda</th></tr>
+      ${EM.map(e => `<tr><td><b>${e.c}</b></td><td>${esc(e.n)} <span class="dim">· ${esc(e.s)}</span></td><td>${rp(e.ipo)}</td><td>${rp(S.px[e.c].prev)}</td><td>${S.pos[e.c] || 0} lembar</td></tr>`).join('')}
+      <tr class="lock"><td><b>${SUKUK.c}</b></td><td>${esc(SUKUK.n)}</td><td colspan="2">Tidak dapat diperdagangkan sampai jatuh tempo</td><td>${rp(SUKUK.nom)}</td></tr></table>
+      <p class="dim">Dana tunai di rekening: <b>${rp(S.cash)}</b>${pendCash() ? ' · dana menunggu settlement ' + rp(pendCash()) : ''}.</p>
+      <div class="nextrow"><button class="btn gold" id="buka">Buka jendela pasar ▶</button></div></section>`;
+    $('buka').onclick = () => { S.day = 0; startDay(); save(); render(); loop() };
+  }
+  let selC = 'ROTI', side = 'b', lastMsg = '';
+  function market() {
+    const r = R();
+    $('app').innerHTML = topbar() + `<div class="panel" style="margin-bottom:12px"><div class="clock"><span class="chip">${esc(r.short)}</span><span class="clkbig" id="clk"></span><span class="dim" id="clk2"></span>
+      <span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost" id="spd">⏩ Kecepatan ×${speed}</button><button class="btn ghost" id="tutup">Tutup hari ini ⏭</button></span></div>
+      <div id="newsBox"></div></div>
+      <div class="mk"><div class="panel"><b class="h">Papan perdagangan</b><table class="tick" id="tk"></table>
+        <div style="margin-top:12px"><b class="h" id="obT"></b><div class="ob" id="ob"></div></div></div>
+      <div class="grid" style="display:grid;gap:12px"><div class="panel"><b class="h">Pasang order</b>
+        <div class="seg" style="margin:8px 0"><button class="b ${side === 'b' ? 'on' : ''}" id="sb">Beli (bid)</button><button class="s ${side === 's' ? 'on' : ''}" id="ss">Jual (offer)</button></div>
+        <div class="form2"><label>Efek<select id="oc">${EM.map(e => `<option ${e.c === selC ? 'selected' : ''}>${e.c}</option>`).join('')}<option>SKKT</option></select></label>
+        <label>Harga (Rp)<input id="op" type="number" step="50"></label><label>Jumlah lembar<input id="oq" type="number" min="1" value="10"></label>
+        <label>&nbsp;<button class="btn gold" id="kirim">Kirim order</button></label></div>
+        <div class="est" id="est"></div><div class="msg" id="omsg">${esc(lastMsg)}</div></div>
+        <div class="panel"><b class="h">Portofolio dan order</b><div id="pf"></div></div></div></div>`;
+    $('sb').onclick = () => { side = 'b'; market() }; $('ss').onclick = () => { side = 's'; market() };
+    $('oc').onchange = () => { selC = $('oc').value; $('op').value = selC === 'SKKT' ? '' : S.px[selC].last; drawLive() };
+    $('op').value = selC === 'SKKT' ? '' : S.px[selC].last;
+    ['op', 'oq'].forEach(x => $(x).oninput = estimate);
+    $('kirim').onclick = () => { const res = placeOwn($('oc').value, side, +$('op').value, +$('oq').value); lastMsg = (res.ok ? '✓ ' : '✕ ') + res.m; $('omsg').textContent = lastMsg; $('omsg').style.color = res.ok ? 'var(--green)' : 'var(--red)'; drawLive() };
+    $('spd').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; $('spd').textContent = '⏩ Kecepatan ×' + speed; loop() };
+    $('tutup').onclick = () => { if (S.phase !== 'trade') return; for (let i = S.tick; i < TICKS - 1; i++) botTick(); S.tick = TICKS - 1; step(); };
+    drawLive();
+    if (S.phase === 'event') showEvent(); else loop();
+  }
+  function estimate() {
+    const c = $('oc').value, p = +$('op').value, q = +$('oq').value, e = $('est'); if (!e) return;
+    if (c === 'SKKT') { e.innerHTML = 'Sukuk SCF tidak dapat diperdagangkan sampai jatuh tempo.'; return }
+    const [lo, hi] = bounds(c), v = p * q, f = cost(side, v);
+    e.innerHTML = `Batas hari ini ${rp(lo)} – ${rp(hi)} · fraksi ${rp(fr(p || S.px[c].last))}<br>Nilai ${rp(v)} · biaya ${rp(f)} · ${side === 'b' ? 'dana dibutuhkan ' + rp(v + f) : 'diterima bersih ' + rp(v - f)}${R().minOrder && v < R().minOrder ? ' · <span class="dn">di bawah minimum ' + rp(R().minOrder) + '</span>' : ''}`;
+  }
+  function drawLive() {
+    if (!$('tk')) return; const r = R();
+    $('clk').textContent = 'Hari ' + (Math.min(S.day, DAYS - 1) + 1) + ' / ' + DAYS; $('clk2').textContent = 'pukul ' + String(9 + Math.floor(S.tick * 7 / TICKS)).padStart(2, '0') + '.' + String(Math.floor((S.tick * 7 / TICKS % 1) * 60)).padStart(2, '0') + ' WIB · jendela ' + (S.w + 1) + '/2';
+    const today = NEWS[S.w].filter(n => n[0] === S.day + 1).map(n => `<div class="news">📰 ${md(n[3])}</div>`).join('');
+    $('newsBox').innerHTML = today;
+    $('tk').innerHTML = '<tr><th>Kode</th><th>Terakhir</th><th>Chg</th><th>Volume</th><th>Batas</th></tr>' + EM.map(e => { const P = S.px[e.c], ch = P.last / P.prev - 1, [lo, hi] = bounds(e.c);
+      return `<tr data-c="${e.c}" class="${selC === e.c ? 'sel' : ''}"><td><b>${e.c}</b><div class="dim">${esc(e.s)}</div></td><td><b>${rp(P.last)}</b></td><td class="${ch >= 0 ? 'up' : 'dn'}">${pct(ch)}</td><td>${P.vol.toLocaleString('id-ID')}</td><td class="dim">${rp(lo)}–${rp(hi)}</td></tr>` }).join('');
+    $('tk').querySelectorAll('tr[data-c]').forEach(t => t.onclick = () => { selC = t.dataset.c; $('oc').value = selC; $('op').value = S.px[selC].last; drawLive() });
+    const P = S.px[selC] || S.px.ROTI, bids = P.bids.slice().sort((a, b) => b.p - a.p), asks = P.asks.slice().sort((a, b) => a.p - b.p);
+    const lv = (arr) => { const m = new Map(); arr.forEach(o => { const k = o.p; const x = m.get(k) || { p: k, q: 0, me: false }; x.q += o.q; x.me = x.me || o.own; m.set(k, x) }); return [...m.values()].slice(0, 6) };
+    $('obT').textContent = 'Order book ' + selC + (r.match === 'exact' ? ' · match hanya pada harga sama' : ' · bid bertemu offer termurah');
+    $('ob').innerHTML = `<table class="b"><tr><td class="dim">Bid</td><td class="dim">Lembar</td></tr>${lv(bids).map(x => `<tr class="${x.me ? 'me' : ''}"><td>${rp(x.p)}</td><td>${x.q}</td></tr>`).join('')}</table>
+      <table class="a"><tr><td class="dim">Offer</td><td class="dim">Lembar</td></tr>${lv(asks).map(x => `<tr class="${x.me ? 'me' : ''}"><td>${rp(x.p)}</td><td>${x.q}</td></tr>`).join('')}</table>`;
+    const sc = score();
+    $('pf').innerHTML = `<table class="cmp pf"><tr><th>Efek</th><th>Dapat dijual</th><th>Terkunci</th><th>Nilai</th></tr>${EM.map(e => `<tr><td>${e.c}</td><td>${S.pos[e.c] || 0}</td><td>${S.locked[e.c] || 0}</td><td>${rp(((S.pos[e.c] || 0) + (S.locked[e.c] || 0)) * S.px[e.c].last)}</td></tr>`).join('')}
+      <tr class="lock"><td>SKKT</td><td>0</td><td>sukuk</td><td>${rp(SUKUK.nom)}</td></tr></table>
+      <p class="dim" style="margin:8px 0 0">Dana tunai <b>${rp(S.cash)}</b> · menunggu settlement ${rp(pendCash())} · biaya jendela ini ${rp(S.fees[S.w])}<br>Total kekayaan <b>${rp(sc.eq)}</b> (${pct(sc.ret)}) · bila tahan saja ${pct(sc.hold)}</p>
+      ${S.orders.length ? '<div style="margin-top:8px">' + S.orders.map(o => `<div class="dim">${o.side === 'b' ? 'Bid' : 'Offer'} ${o.c} ${o.q} lbr @ ${rp(o.p)} <button class="btn ghost" style="min-height:28px;padding:2px 10px" data-x="${o.id}">batal</button></div>`).join('') + '</div>' : ''}`;
+    $('pf').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { cancelOwn(b.dataset.x); drawLive() });
+    estimate();
+  }
+  function showEvent() {
+    clearTimeout(timer); const i = S.curEv, M = D.months[i];
+    const m = document.createElement('div'); m.className = 'pop'; m.id = 'pop';
+    m.innerHTML = `<div class="box"><div class="eyebrow">Keputusan etika · hari ${S.day + 1}</div><h3>${esc(M.title)}</h3><div class="muted">${esc({ 0: 'Sebuah grup WhatsApp investor mengajak membeli ROTI bersama-sama di harga tinggi pada jam yang sama, lalu menjualnya ketika investor lain ikut membeli.', 1: 'Beredar kabar di media sosial bahwa KLNK akan diakuisisi jaringan rumah sakit besar. Belum ada keterbukaan informasi di platform.', 2: 'Teman Anda yakin NGTS akan turun dan mengajak menjual sekarang lalu membeli kembali lebih murah.', 3: 'Seorang kerabat mengusulkan transaksi bolak-balik di harga tinggi pada hari terakhir agar harga referensi periode berikutnya naik.', 4: 'Biaya pola LBS: pembeli 1% dan penjual 1,5%. Anda menimbang strategi untuk sisa jendela ini.', 5: 'Anda membutuhkan dana untuk keperluan keluarga dan berpikir menjual sukuk katering yang Anda pegang.' }[i])}</div>
+      <div class="opts" style="margin-top:10px">${M.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div id="evFb"></div></div>`;
+    document.body.appendChild(m);
+    m.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, o = M.opts[k]; S.ev[i] = k; S.sya = Math.max(0, Math.min(100, S.sya + o.sya)); save();
+      m.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; if (M.opts[+x.dataset.k].best) x.classList.add('best') });
+      $('evFb').innerHTML = `<div class="fb ${o.best ? 'good' : o.bad ? 'bad' : ''}"><b class="v">${o.best ? '✓ Keputusan terbaik' : o.bad ? '✗ Keputusan berisiko' : '△ Bukan yang terbaik'}</b>${esc(o.fb)}</div><div class="nextrow"><button class="btn gold" id="evOk">Lanjut berdagang ▶</button></div>`;
+      $('evOk').onclick = () => { m.remove(); S.phase = 'trade'; S.curEv = null; save(); market() };
+    });
+  }
+  function quiz() {
+    const qs = QUIZ.map((q, i) => [q, i]).filter(x => x[0].w === S.w), all = qs.every(x => S.quiz[x[1]] != null);
+    const sc = score();
+    $('app').innerHTML = topbar() + `<section class="panel"><div class="eyebrow">Jendela ${S.w + 1} ditutup · ${esc(R().short)}</div><h2 style="margin:6px 0">Rekap dan kuis aturan</h2>
+      <p class="muted">Order yang belum match dibatalkan, settlement selesai, dan saham hasil pembelian kini dapat dijual pada jendela berikutnya. Kekayaan Anda ${rp(sc.eq)} (${pct(sc.ret)}), biaya jendela ini ${rp(S.fees[S.w])}, order ditolak ${S.rej.filter(x => x.w === S.w).length} kali.</p>
+      ${qs.map(([q, i]) => `<div class="quiz"><p><b>${esc(q.q)}</b></p><div class="opts">${q.o.map((t, k) => `<button class="opt ${S.quiz[i] === k ? 'pick' : ''} ${S.quiz[i] != null && k === q.a ? 'best' : ''}" data-q="${i}" data-k="${k}" ${S.quiz[i] != null ? 'disabled' : ''}><span class="k">${k + 1}</span><span>${esc(t)}</span></button>`).join('')}</div>
+        ${S.quiz[i] != null ? `<div class="fb ${S.quiz[i] === q.a ? 'good' : 'bad'}"><b class="v">${S.quiz[i] === q.a ? '✓ Tepat' : '✗ Belum tepat'}</b>${esc(q.why)}</div>` : ''}</div>`).join('')}
+      <div class="nextrow"><button class="btn gold" id="lanjut" ${all ? '' : 'disabled'}>${S.w === 0 ? 'Lanjut ke jendela September ▶' : 'Lihat hasil akhir ▶'}</button></div></section>`;
+    $('app').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.quiz[+b.dataset.q] = +b.dataset.k; save(); quiz() });
+    $('lanjut').onclick = nextWindow;
+  }
+  function hasil() {
+    const sc = score(), id = S.id, draft = get('-draft', {});
+    const tr = w => S.trades.filter(t => t.w === w).length, rj = w => S.rej.filter(x => x.w === w).length;
+    $('app').innerHTML = topbar() + `<section class="panel"><div class="score"><div class="big"><div><span>${sc.total}</span><small>dari 100 · ${sc.letter}</small></div></div>
+      <div><div class="eyebrow">Hasil akhir · ${esc(id.nama)} · ${esc(id.nim)}</div><h2 style="font-size:30px;margin:4px 0">Kekayaan ${rp(sc.eq)} (${pct(sc.ret)})</h2><p class="muted" style="margin:0 0 10px">Bila hanya menahan portofolio awal: ${pct(sc.hold)}. Total biaya ${rp(sc.fees)}.</p>
+      <div class="parts">${sc.parts.map(p => `<div class="meter"><b>${esc(p[0])}<span>${p[2]} / ${p[1]}</span></b><div class="bar"><i class="${p[2] / p[1] < .35 ? 'low' : p[2] / p[1] < .65 ? 'mid' : ''}" style="width:${p[2] / p[1] * 100}%"></i></div></div>`).join('')}</div></div></div>
+      <div class="locked">🔒 Simulasi ini hanya dapat dimainkan <b>satu kali per NIM</b>. Hasil Anda sudah terkunci.</div></section>
+      <section class="panel" style="margin-top:14px"><b class="h">Perbandingan dua jendela</b><div class="scrollx"><table class="cmp"><tr><th>Aspek</th><th>Juni · pola Shafiq</th><th>September · pola LBS</th></tr>
+        <tr><td>Transaksi Anda</td><td>${tr(0)}</td><td>${tr(1)}</td></tr><tr><td>Order ditolak</td><td>${rj(0)}</td><td>${rj(1)}</td></tr><tr><td>Biaya dibayar</td><td>${rp(S.fees[0])}</td><td>${rp(S.fees[1])}</td></tr>
+        ${RULES[0].rules.map((x, i) => `<tr><td>${esc(x[0])} / ${esc(RULES[1].rules[i][0])}</td><td>${esc(x[1])}</td><td>${esc(RULES[1].rules[i][1])}</td></tr>`).join('')}</table></div></section>
+      <section class="panel" style="margin-top:14px"><b class="h">Keputusan etika</b><div class="scrollx"><table class="review"><tr><th>#</th><th>Situasi</th><th>Pilihan Anda</th><th>Pembahasan</th></tr>${D.months.map((m, i) => { const k = S.ev[i]; const o = k == null ? null : m.opts[k]; const b = m.opts.find(x => x.best); return `<tr><td>${i + 1}</td><td>${esc(m.title)}</td><td class="${o && o.best ? 'ok' : 'no'}">${o ? 'ABC'[k] + ' · ' + esc(o.short) : '-'}</td><td>${o && o.best ? esc(o.fb) : '<b>Terbaik:</b> ' + esc(b.short) + '. ' + esc(b.fb)}</td></tr>` }).join('')}</table></div></section>
+      <section class="panel" style="margin-top:14px"><b class="h">Refleksi dan PDF</b><div class="form">
+        <label>1. Mana yang lebih likuid dan lebih adil bagi pemodal ritel: pola Shafiq atau pola LBS? Gunakan pengalaman transaksi dan biaya Anda.<textarea id="r0">${esc(draft.r0 || '')}</textarea></label>
+        <label>2. Mengapa pasar sekunder SCF jauh kurang likuid dibanding bursa, dan apa usulan Anda untuk memperbaikinya tanpa melanggar prinsip syariah?<textarea id="r1">${esc(draft.r1 || '')}</textarea></label>
+        <div class="nextrow" style="justify-content:flex-start"><button class="btn gold" id="pdf">⬇ Unduh PDF</button><span class="dim" id="pdfSt"></span></div></div></section>`;
+    ['r0', 'r1'].forEach(x => $(x).oninput = () => put('-draft', { r0: $('r0').value, r1: $('r1').value }));
+    $('pdf').onclick = () => pdf(sc);
+  }
+  function pdf(sc) {
+    const st = $('pdfSt'), w = s => (s.trim().match(/\S+/g) || []).length;
+    if (w($('r0').value) < 30 || w($('r1').value) < 30) { st.style.color = 'var(--red)'; st.textContent = 'Setiap refleksi minimal 30 kata.'; return }
+    if (!window.jspdf) { st.textContent = 'Pembuat PDF belum termuat. Muat ulang halaman.'; return }
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }); let y = 18;
+    const line = (t, s = 10, b = false, c = [14, 26, 58]) => { doc.setFont('helvetica', b ? 'bold' : 'normal'); doc.setFontSize(s); doc.setTextColor(...c); doc.splitTextToSize(String(t).replace(/\*\*/g, ''), 180).forEach(l => { if (y > 280) { doc.addPage(); y = 18 } doc.text(l, 15, y); y += s * .45 }); y += 1.5 };
+    line('PASAR SEKUNDER SCF SYARIAH SIMULATION', 9, true, [244, 124, 32]); line('Lembar Hasil Belajar · Learn Islamic Fintech with Tazkia', 15, true);
+    line('Nama: ' + S.id.nama + ' · NIM: ' + S.id.nim + (S.id.kelas ? ' · Kelas: ' + S.id.kelas : '') + ' · ' + new Date().toLocaleString('id-ID'));
+    line('Nilai akhir: ' + sc.total + ' (' + sc.letter + ') · Kekayaan ' + rp(sc.eq) + ' (' + pct(sc.ret) + '), tahan saja ' + pct(sc.hold) + ' · Biaya ' + rp(sc.fees), 11, true);
+    sc.parts.forEach(p => line('- ' + p[0] + ': ' + p[2] + '/' + p[1]));
+    line('Perbandingan jendela', 12, true); line('Juni (pola Shafiq): ' + S.trades.filter(t => t.w === 0).length + ' transaksi, ' + S.rej.filter(x => x.w === 0).length + ' order ditolak, biaya ' + rp(S.fees[0]));
+    line('September (pola LBS): ' + S.trades.filter(t => t.w === 1).length + ' transaksi, ' + S.rej.filter(x => x.w === 1).length + ' order ditolak, biaya ' + rp(S.fees[1]));
+    line('Keputusan etika', 12, true); D.months.forEach((m, i) => { const k = S.ev[i]; line((i + 1) + '. ' + m.title + ': ' + (k == null ? '-' : 'ABC'[k] + ' ' + m.opts[k].short + (m.opts[k].best ? ' (terbaik)' : ''))) });
+    line('Kuis aturan: ' + sc.qOk + ' dari ' + QUIZ.length + ' tepat', 11, true);
+    line('Transaksi', 12, true); S.trades.slice(0, 40).forEach(t => line('J' + (t.w + 1) + ' H' + t.d + ' ' + t.side + ' ' + t.c + ' ' + t.q + ' lbr @ ' + rp(t.p), 9));
+    line('Refleksi 1', 12, true); line($('r0').value); line('Refleksi 2', 12, true); line($('r1').value);
+    line('Sumber aturan: FAQ pasar sekunder shafiq.id dan panduan lbs.id (Des 2026); POJK 17/2025; Fatwa DSN-MUI 80/2011. Batas harga pola LBS adalah asumsi simulasi.', 8, false, [90, 100, 120]);
+    const fn = 'PasarSekunderSCF_' + S.id.nim + '.pdf'; try { doc.save(fn) } catch (e) { window.open(doc.output('bloburl')) }
+    st.style.color = 'var(--green)'; st.textContent = 'PDF dibuat: ' + fn;
+  }
+
+  render();
+  if (S && S.id && (qsKelas || S.id.kode)) kelasJoin(qsKelas || S.id.kode);
+  if (S && S.phase === 'trade') loop();
+  window.__sek = { get S() { return S }, score, placeOwn, step, endDay, get kelas() { return KLS.st } };
+})();
+</script>
+</body>
+</html>
