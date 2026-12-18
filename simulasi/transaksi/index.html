@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Transaksi Fintech Syariah</title>
+<meta name="description" content="Simulasi transaksi nyata 13 model bisnis fintech syariah: insurtech (asuransi syariah digital, pialang digital, proteksi mikro, patungan risiko), P2P, SCF, MMQ, donasi, zakat dan wakaf, reward crowdfunding, agregator, uang elektronik, dan robo advisor. Lengkap dengan aliran dana, jurnal, dan dokumen akad.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="lab.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../assets/logo-tazkia.png" alt=""><span><b>Lab Transaksi Fintech Syariah</b><small>LEARN ISLAMIC FINTECH · TAZKIA</small></span></a>
+  <input id="iNama" placeholder="Nama lengkap" autocomplete="name" aria-label="Nama lengkap">
+  <input id="iNim" placeholder="NIM" aria-label="NIM">
+  <a class="home" href="../insurtech/">Simulasi manajemen insurtech →</a>
+  <select id="mSel" aria-label="Pilih model bisnis"></select>
+</header>
+<div class="lay">
+  <nav id="side" aria-label="Model bisnis"></nav>
+  <main id="main"><p class="dim">Memuat…</p></main>
+</div>
+<div id="modal" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="report"></div>
+<script src="lab.js?v=1"></script>
+<script src="m-insurtech.js?v=1"></script>
+<script src="m-pembiayaan.js?v=1"></script>
+<script src="m-investasi.js?v=1"></script>
+<script src="m-sosial.js?v=1"></script>
+<script src="m-lain.js?v=1"></script>
+<script>LAB.boot()</script>
+</body>
+</html>

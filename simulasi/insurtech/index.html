@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurtech Syariah Simulation</title>
+<meta name="description" content="Simulasi 12 bulan memimpin insurtech syariah: jalur izin, akad wakalah bil ujrah dan tabarru', pemasaran digital, underwriting, klaim, retakaful, dan surplus underwriting.">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../cf/engine.css?v=2">
+<style>
+.labbar{max-width:1180px;margin:14px auto 0;padding:0 16px;font:600 14px Inter,system-ui,sans-serif}
+.labbar a{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#0B1B45;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px;border-left:5px solid #F47C20}
+.labbar a b{color:#FFB27A}
+</style>
+</head>
+<body>
+<div class="labbar"><a href="../transaksi/#takaful"><span>Ingin mencoba <b>transaksinya</b>? Beli polis, bayar kontribusi, ajukan klaim, dan lihat aliran dana tabarru' secara nyata.</span><span>Buka Lab Transaksi Insurtech →</span></a></div>
+<div class="wrap" id="app"></div>
+<script>
+window.SIM = {
+  key: 'insurtech',
+  eyebrow: 'Keuangan Digital Syariah · Magister · Sub-CPMK 12',
+  titleHtml: 'Insurtech <em>Syariah</em> Simulation',
+  sub: 'Lindung Bersama: menjaga kas bersama peserta di tengah godaan tumbuh cepat.',
+  lead: 'Anda memimpin **Lindung Bersama**, insurtech syariah fiktif yang menjual perlindungan lewat aplikasi. Dalam asuransi syariah, iuran peserta sebagian besar masuk ke **kas bersama (dana tabarru\')** yang menjadi milik seluruh peserta, bukan milik perusahaan. Perusahaan hanya mengelola dan mendapat **upah pengelola (ujrah)**. Selama 12 bulan Anda menentukan jalur izin, akad, cara menjual, cara menyeleksi peserta, cara membayar klaim, hingga cara membagi sisa kas bersama. Beberapa keputusan baru terasa akibatnya beberapa bulan kemudian.',
+  org: 'Lindung Bersama',
+  role: 'CEO Lindung Bersama',
+  stages: ['Izin', 'Produk', 'Pemasaran', 'Seleksi', 'Iuran', 'Klaim', 'Surplus & laporan'],
+  ind: [
+    { k: 'trust', label: 'Kepercayaan peserta', start: 60 },
+    { k: 'sya', label: 'Kepatuhan syariah', start: 55 },
+    { k: 'solv', label: 'Kesehatan dana tabarru\'', start: 65 },
+    { k: 'kas', label: 'Kas perusahaan', start: 500, money: true, target: 650 },
+    { k: 'usr', label: 'Peserta aktif', start: 20000, unit: 'orang', target: 40000 },
+  ],
+  weights: { trust: 20, sya: 20, solv: 20, kas: 10, usr: 5, quiz: 25 },
+  goals: [
+    'Menganalisis model bisnis insurtech syariah di Indonesia: perusahaan asuransi syariah digital, pialang digital, dan saluran pemasaran digital, serta mengapa model patungan tanpa izin dihentikan (C4).',
+    "Menentukan akad yang tepat antara peserta, kas bersama, dan perusahaan: tabarru', wakalah bil ujrah, dan mudharabah musytarakah (C4).",
+    "Mengevaluasi risiko insurtech: seleksi yang merugikan, penipuan klaim, defisit dana tabarru', penjualan yang menyesatkan, dan data pribadi (C5).",
+    'Mensintesis rancangan insurtech syariah yang sehat, berizin, dan melindungi peserta (C6).',
+  ],
+  materi: 'Materi pendamping: deck **Insurtech dan Islamic Wealth Management Syariah S2 TKI Tazkia** (Pertemuan 13), kasus SalingJaga (dihentikan Satgas 5 Mei 2021) dan Futuready (tutup Juli 2023). Untuk mencoba transaksinya, buka **Lab Transaksi Fintech Syariah** dari tautan di atas.',
+  rules: [
+    ['12 bulan, 12 keputusan', 'Setiap bulan ada satu situasi dengan tiga pilihan. Pilihan tidak dapat diubah.'],
+    ['Enam kuis', 'Kuis muncul setelah pembahasan dan menyumbang 25 dari 100 poin.'],
+    ['Akibat tertunda', 'Keputusan yang longgar dapat memunculkan klaim membengkak, pengaduan, atau sanksi beberapa bulan kemudian.'],
+    ['Retake', 'Permainan dapat diulang kapan saja. Semua percobaan tercatat di PDF.'],
+  ],
+  howto: [
+    'Isi **nama lengkap dan NIM**, lalu tekan **Mulai bulan pertama**.',
+    'Setiap bulan, baca kabar dan situasi, lalu **pilih satu dari tiga keputusan**.',
+    'Baca **pembahasan**: alasan, dasar fatwa atau POJK, dan perubahan indikator di panel kiri.',
+    'Pada bulan tertentu, jawab **kuis**.',
+    'Setelah bulan 12, pelajari tinjauan, isi refleksi, lalu **unduh PDF** untuk diunggah ke LMS.',
+    'Ingin mencoba strategi lain? Tekan **Ulangi permainan**. Tombol **❓ Panduan** selalu ada di kanan atas.',
+  ],
+  months: [
+    { stage: 0, title: 'Jalur masuk ke bisnis perlindungan',
+      sit: 'Tim Anda punya aplikasi dengan 20 ribu pengguna dan ingin segera menawarkan perlindungan biaya rumah sakit. Mendirikan perusahaan asuransi syariah butuh modal besar dan waktu lama. Ada tiga jalan yang diusulkan.',
+      opts: [
+        { t: 'Jalankan dulu **patungan anggota**: setiap ada anggota sakit, biayanya dibagi rata ke saldo semua anggota. Izin diurus belakangan.', short: 'Patungan tanpa izin', eff: { usr: 6000, sya: -6, trust: -4 }, bad: true, set: 'tanpaIzin', fb: 'Menghimpun dana dari banyak orang untuk menanggung risiko anggota adalah kegiatan usaha asuransi, dan menurut UU 40/2014 wajib berizin OJK. Inilah yang membuat Satgas Waspada Investasi menghentikan SalingJaga pada 5 Mei 2021.' },
+        { t: 'Bekerja sama dengan **perusahaan asuransi syariah berizin**: produk dan kas bersama dikelola perusahaan itu, aplikasi Anda menjadi saluran pemasarannya yang terdaftar.', short: 'Saluran digital perusahaan berizin', eff: { sya: 12, trust: 8, kas: -30 }, best: true, set: 'berizin', fb: 'Jalur ini sah dan paling cepat: risiko ditanggung kas bersama yang diawasi OJK, sementara Anda fokus pada pengalaman pengguna. Kitabisa menempuh jalan serupa setelah 2021 dengan mengakuisisi PT Asuransi Jiwa Syariah Amanah Githa.' },
+        { t: 'Mengajukan izin **pialang asuransi digital** lebih dulu, lalu memasarkan produk beberapa perusahaan asuransi syariah.', short: 'Izin pialang digital', eff: { sya: 8, trust: 5, kas: -60 }, set: 'pialang', fb: 'Jalur ini juga sah. Pialang mewakili kepentingan peserta dan dibayar dengan imbalan jasa. Kekurangannya: modal disetor lebih besar dan waktu izin lebih panjang, sehingga kas tersedot di awal.' },
+      ],
+      ref: 'UU 40/2014 tentang Perasuransian; POJK 8/2024 tentang Produk Asuransi dan Saluran Pemasaran Produk Asuransi; kasus SalingJaga (Satgas Waspada Investasi, 5 Mei 2021).',
+      quiz: { q: 'Mengumpulkan dana dari banyak anggota untuk membayar biaya sakit anggota lain, menurut UU 40/2014, termasuk kegiatan', opts: ['Donasi biasa yang tidak perlu izin', 'Usaha asuransi yang wajib berizin OJK', 'Koperasi simpan pinjam', 'Pengumpulan uang dan barang yang cukup izin Kemensos'], a: 1, why: 'Menanggung risiko anggota dengan dana yang dihimpun dari anggota adalah usaha asuransi. Izin Kemensos hanya untuk sumbangan sukarela, bukan perlindungan yang dijanjikan kepada anggota.' } },
+
+    { stage: 1, title: 'Akad produk perlindungan',
+      sit: 'Tim produk menyiapkan polis **Lindung Rawat Inap** dengan iuran Rp150 ribu per bulan. Ada tiga rancangan cara mengelola iuran tersebut.',
+      opts: [
+        { t: 'Iuran menjadi **milik perusahaan** seperti jual beli perlindungan. Bila tidak ada klaim, seluruh sisa menjadi keuntungan perusahaan.', short: 'Iuran milik perusahaan', eff: { kas: 60, sya: -14 }, bad: true, set: 'tabaduli', fb: 'Ini pola asuransi konvensional: ada ketidakpastian (gharar) dan untung-rugi yang bergantung pada nasib peserta (maisir). Fatwa DSN-MUI 21/2001 mensyaratkan akad tolong-menolong (tabarru\') untuk kas bersama.' },
+        { t: 'Iuran dipecah: **ujrah pengelola** yang besarnya diungkap di polis (wakalah bil ujrah) dan **dana tabarru\'** milik bersama peserta di rekening terpisah.', short: "Wakalah bil ujrah + dana tabarru' terpisah", eff: { sya: 15, trust: 6, kas: -10 }, best: true, set: 'pisahDana', fb: "Sesuai Fatwa DSN-MUI 52/2006 (wakalah bil ujrah) dan 53/2006 (akad tabarru'). Perusahaan menerima upah yang jelas, sedangkan klaim dibayar dari kas bersama yang dicatat terpisah." },
+        { t: 'Semua iuran masuk **satu rekening kas perusahaan**, klaim dibayar dari situ. Pencatatannya dipisah belakangan oleh bagian akuntansi.', short: 'Satu rekening, pisah di buku', eff: { kas: 30, sya: -10, solv: -6 }, bad: true, set: 'campurDana', fb: "Dana tabarru' adalah milik kolektif peserta. Bila bercampur dengan kas perusahaan, dana peserta bisa terpakai untuk operasional dan pemisahan di buku saja tidak melindungi mereka." },
+      ],
+      ref: "Fatwa DSN-MUI 21/2001 Pedoman Umum Asuransi Syariah; 52/2006 Akad Wakalah bil Ujrah; 53/2006 Akad Tabarru' pada Asuransi Syariah.",
+      quiz: { q: "Dana tabarru' dalam asuransi syariah adalah milik", opts: ['Perusahaan asuransi syariah', 'Pemegang saham perusahaan', 'Kolektif peserta', 'Dewan Pengawas Syariah'], a: 2, why: "Iuran tabarru' dihibahkan peserta ke kas bersama untuk saling menolong. Perusahaan hanya mengelola sebagai wakil dan mendapat ujrah (Fatwa 53/2006)." } },
+
+    { stage: 2, title: 'Pemasaran lewat aplikasi ojek',
+      sit: 'Sebuah aplikasi ojek daring menawarkan kerja sama: setiap perjalanan bisa ditambah **proteksi kecelakaan Rp1.000**. Tim pemasaran mengusulkan tiga cara menampilkannya.',
+      opts: [
+        { t: 'Kotak proteksi **sudah tercentang otomatis**. Pengguna yang tidak mau harus menghapus centangnya.', short: 'Centang otomatis', eff: { usr: 9000, kas: 40, trust: -6, sya: -4 }, bad: true, set: 'preCheck', fb: 'Persetujuan harus diberikan secara sadar. Centang otomatis membuat orang membayar tanpa memilih, melanggar prinsip perlindungan konsumen dan mengandung unsur ketidakjelasan dalam akad.' },
+        { t: 'Proteksi **pilihan sendiri (opt-in)** dengan ringkasan manfaat satu layar (RIPLAY) dan tombol klaim di aplikasi.', short: 'Opt-in dengan RIPLAY', eff: { usr: 4000, trust: 7, sya: 5 }, best: true, set: 'optIn', fb: 'Pengguna memilih dengan sadar dan tahu manfaatnya. RIPLAY (Ringkasan Informasi Produk dan Layanan) diwajibkan OJK. Pertumbuhan lebih pelan, tetapi pengaduan hampir nol.' },
+        { t: 'Promosi lewat influencer: **"Kalau tidak klaim, uang kembali 100%"**.', short: 'Janji uang kembali 100%', eff: { usr: 7000, trust: -3, solv: -5 }, bad: true, set: 'janjiKembali', fb: "Iuran tabarru' sudah dihibahkan ke kas bersama. Janji uang kembali penuh menyesatkan dan menggerus kas bersama bila benar-benar ditepati." },
+      ],
+      ref: 'POJK 22/2023 tentang Pelindungan Konsumen dan Masyarakat di Sektor Jasa Keuangan; POJK 8/2024 tentang saluran pemasaran.' },
+
+    { stage: 3, title: 'Cara menyeleksi calon peserta',
+      sit: 'Peserta baru bertambah cepat dan klaim rawat inap mulai naik. Tim data mengusulkan tiga cara menyeleksi calon peserta (underwriting).',
+      opts: [
+        { t: 'Kuesioner kesehatan singkat dan data langkah harian dari jam pintar **dengan persetujuan jelas**. Penyakit bawaan diberi masa tunggu.', short: 'Kuesioner + data dengan persetujuan', eff: { solv: 10, trust: 4, kas: -15 }, best: true, set: 'seleksiBaik', fb: 'Seleksi yang wajar menjaga keadilan antarpeserta: yang sehat tidak menanggung terlalu besar risiko yang sudah pasti terjadi. Persetujuan eksplisit sesuai UU 27/2022 tentang Pelindungan Data Pribadi.' },
+        { t: '**Membeli data rekam medis** dari pihak ketiga tanpa sepengetahuan calon peserta.', short: 'Beli data rekam medis', eff: { solv: 8, trust: -10, sya: -6 }, bad: true, set: 'dataIlegal', fb: 'Data kesehatan adalah data pribadi spesifik. Memperolehnya tanpa persetujuan melanggar UU PDP dan merusak amanah.' },
+        { t: '**Terima semua** tanpa pertanyaan agar pendaftaran secepat mungkin.', short: 'Terima semua tanpa seleksi', eff: { usr: 5000, solv: -10 }, bad: true, set: 'antiSeleksi', fb: 'Orang yang sudah sakit akan paling bersemangat mendaftar. Akibatnya klaim melonjak dan peserta sehat menanggung beban yang tidak adil.' },
+      ],
+      ref: 'UU 27/2022 tentang Pelindungan Data Pribadi; praktik underwriting dan masa tunggu pada produk kesehatan.',
+      quiz: { q: 'Kecenderungan orang yang paling berisiko menjadi yang paling bersemangat membeli perlindungan disebut', opts: ['Moral hazard', 'Seleksi yang merugikan (adverse selection)', 'Surplus underwriting', 'Retakaful'], a: 1, why: 'Adverse selection terjadi sebelum akad: yang berisiko tinggi lebih banyak mendaftar. Moral hazard terjadi setelah akad, misalnya peserta menjadi kurang berhati-hati.' } },
+
+    { stage: 4, title: 'Besaran ujrah pengelola',
+      sit: 'Investor meminta kas perusahaan cepat sehat. Aktuaria menghitung bahwa kas bersama butuh sekitar 70% dari iuran agar klaim setahun tertutup.',
+      opts: [
+        { t: 'Ujrah **60%** dari iuran agar kas perusahaan cepat untung.', short: 'Ujrah 60%', eff: { kas: 110, solv: -14, sya: -4 }, bad: true, set: 'ujrahTinggi', fb: "Kas perusahaan gemuk, tetapi kas bersama hanya menerima 40% dari iuran. Dana tabarru' akan defisit dan peserta dirugikan." },
+        { t: 'Ujrah **30%** berdasarkan hitungan aktuaria, diungkap jelas di polis dan RIPLAY.', short: 'Ujrah 30% hasil aktuaria', eff: { kas: 40, solv: 6, sya: 6, trust: 3 }, best: true, set: 'ujrahWajar', fb: 'Ujrah harus jelas besarannya di awal akad (Fatwa 52/2006). Angka yang dihitung aktuaria menjaga keseimbangan antara biaya operasional dan kecukupan kas bersama.' },
+        { t: 'Ujrah **5%** supaya produk paling murah di pasar.', short: 'Ujrah 5%', eff: { kas: -60, solv: 8, usr: 2000 }, set: 'ujrahRendah', fb: 'Kas bersama aman, tetapi perusahaan tidak bisa membiayai server, layanan klaim, dan keamanan data. Banyak insurtech tutup karena biaya akuisisi lebih besar dari pendapatan, seperti Futuready pada 2023.' },
+      ],
+      ref: 'Fatwa DSN-MUI 52/2006 tentang Akad Wakalah bil Ujrah pada Asuransi Syariah dan Reasuransi Syariah.' },
+
+    { stage: 5, title: "Musim DBD: dana tabarru' defisit",
+      sit: "Kasus demam berdarah melonjak. Klaim rawat inap bulan ini **Rp1,8 miliar**, padahal kas bersama tinggal **Rp1,1 miliar**. Rumah sakit menunggu pembayaran.",
+      opts: [
+        { t: '**Tunda** pembayaran klaim sampai iuran bulan depan masuk.', short: 'Tunda pembayaran klaim', eff: { trust: -12, kas: 10 }, bad: true, set: 'tundaKlaim', fb: 'Peserta dan rumah sakit menunggu, pengaduan masuk ke OJK. Penundaan klaim yang sah adalah pelanggaran janji polis.' },
+        { t: 'Perusahaan memberi **pinjaman kebajikan (qardh)** Rp700 juta ke kas bersama, dilunasi dari surplus tahun berikutnya.', short: 'Qardh dari perusahaan', eff: { kas: -70, trust: 10, solv: 6, sya: 6 }, best: true, set: 'qardh', fb: "Inilah mekanisme yang diatur: bila dana tabarru' tidak cukup, perusahaan wajib memberi qardh tanpa imbalan. Klaim tetap dibayar tepat waktu." },
+        { t: '**Potong manfaat** semua klaim 30% secara sepihak dengan alasan force majeure.', short: 'Potong manfaat 30%', eff: { trust: -14, sya: -6, solv: 4 }, bad: true, set: 'potongKlaim', fb: 'Manfaat sudah dijanjikan di polis. Memotongnya sepihak melanggar akad dan merusak kepercayaan peserta.' },
+      ],
+      ref: "POJK 72/2016 tentang Kesehatan Keuangan Perusahaan Asuransi dan Reasuransi dengan Prinsip Syariah (qardh untuk defisit dana tabarru').",
+      quiz: { q: "Bila dana tabarru' tidak cukup untuk membayar klaim, perusahaan asuransi syariah menutupnya dengan", opts: ['Pinjaman berbunga dari bank', "Qardh (pinjaman tanpa imbalan) kepada dana tabarru'", 'Mengurangi manfaat klaim', 'Menaikkan iuran peserta lama secara sepihak'], a: 1, why: "Qardh dari perusahaan ke dana tabarru' tanpa imbalan, lalu dikembalikan dari surplus berikutnya. Inilah perlindungan bagi peserta saat kas bersama defisit." } },
+
+    { stage: 5, title: 'Pola klaim mencurigakan',
+      sit: 'Sistem mencatat 120 klaim dari satu klinik dengan diagnosis dan tagihan yang hampir sama persis dalam dua minggu.',
+      opts: [
+        { t: 'Tolak **semua** klaim dari klinik itu tanpa penjelasan.', short: 'Tolak semua klaim klinik', eff: { trust: -8, solv: 4 }, set: 'tolakSemua', fb: 'Peserta jujur ikut dirugikan. Penolakan tanpa penjelasan memicu pengaduan dan ulasan buruk.' },
+        { t: '**Investigasi berbasis data**: cocokkan riwayat, telepon peserta, kunjungi klinik. Klaim sah tetap dibayar, yang palsu dilaporkan.', short: 'Investigasi, bayar yang sah', eff: { solv: 8, trust: 6, kas: -15 }, best: true, set: 'antiFraud', fb: 'Kas bersama dilindungi tanpa mengorbankan peserta jujur. Penipuan klaim adalah pengkhianatan terhadap seluruh peserta, bukan hanya terhadap perusahaan.' },
+        { t: 'Bayar saja semuanya agar rating aplikasi tetap tinggi.', short: 'Bayar semua tanpa periksa', eff: { trust: 2, solv: -12 }, bad: true, set: 'fraudLolos', fb: 'Uang yang keluar adalah milik seluruh peserta. Membiarkan penipuan sama dengan membiarkan amanah dirampok.' },
+      ],
+      ref: 'Kewajiban penerapan strategi anti-fraud bagi lembaga jasa keuangan (POJK 12/2024 tentang Strategi Anti Fraud).' },
+
+    { stage: 6, title: "Investasi dana tabarru'",
+      sit: "Kas bersama mulai pulih dan ada dana menganggur Rp5 miliar. Bagian investasi menawarkan tiga penempatan.",
+      opts: [
+        { t: 'Deposito **bank konvensional** karena bunganya paling tinggi.', short: 'Deposito konvensional', eff: { kas: 20, sya: -14 }, bad: true, set: 'konven', fb: "Dana tabarru' wajib diinvestasikan sesuai syariah. Bunga deposito konvensional tidak boleh menjadi hasil kas bersama." },
+        { t: '**Sukuk negara dan deposito syariah** dengan akad mudharabah musytarakah, nisbah bagi hasil pengelola diungkap di polis.', short: 'Sukuk + deposito syariah', eff: { solv: 8, sya: 8, kas: 15 }, best: true, set: 'investSyariah', fb: 'Fatwa DSN-MUI 51/2006 membolehkan perusahaan menginvestasikan dana peserta bersama dananya sendiri dengan bagi hasil sesuai nisbah yang disepakati.' },
+        { t: 'Saham **startup teknologi milik pemegang saham** sendiri, karena "prospeknya cerah".', short: 'Saham startup afiliasi', eff: { kas: 10, solv: -6, trust: -4 }, bad: true, set: 'afiliasi', fb: 'Benturan kepentingan: dana peserta dipakai menopang usaha pemilik. Bila startup gagal, kas bersama yang menanggung.' },
+      ],
+      ref: "Fatwa DSN-MUI 51/2006 tentang Akad Mudharabah Musytarakah pada Asuransi Syariah; ketentuan investasi dana tabarru' dalam POJK 72/2016.",
+      quiz: { q: "Akad yang memungkinkan perusahaan asuransi syariah menginvestasikan dana peserta bersama dananya sendiri dan berbagi hasil adalah", opts: ['Murabahah', 'Mudharabah musytarakah', 'Ijarah', 'Qardh'], a: 1, why: 'Mudharabah musytarakah (Fatwa 51/2006): perusahaan menjadi pengelola sekaligus ikut menyertakan dana, hasilnya dibagi sesuai nisbah.' } },
+
+    { stage: 1, title: 'Berbagi risiko dengan retakaful',
+      sit: 'Lindung Bersama kini menanggung 35 ribu peserta. Aktuaria mengingatkan bahwa satu bencana besar dapat menghabiskan kas bersama dalam sebulan.',
+      opts: [
+        { t: 'Tidak perlu berbagi risiko. Hemat biaya, toh belum pernah ada bencana besar.', short: 'Tanpa retakaful', eff: { kas: 25 }, set: 'tanpaRe', fb: 'Berhemat hari ini, tetapi satu peristiwa besar bisa membuat kas bersama defisit dalam semalam.' },
+        { t: 'Membagi risiko besar ke **perusahaan reasuransi syariah (retakaful)** dengan iuran 8% dari dana tabarru\'.', short: 'Retakaful syariah', eff: { solv: 8, sya: 4, kas: -10 }, best: true, set: 'retakaful', fb: 'Retakaful adalah asuransi bagi kas bersama. Risiko besar dibagi ke kas bersama yang lebih luas, sesuai prinsip tolong-menolong.' },
+        { t: 'Membagi risiko ke reasuransi **konvensional luar negeri** karena tarifnya lebih murah, padahal kapasitas syariah tersedia.', short: 'Reasuransi konvensional', eff: { solv: 6, sya: -8 }, bad: true, set: 'reKonven', fb: 'Reasuransi konvensional hanya dibenarkan dalam keadaan darurat ketika kapasitas syariah tidak tersedia. Di sini kapasitas syariah ada.' },
+      ],
+      ref: 'Fatwa DSN-MUI 52/2006 (berlaku juga untuk reasuransi syariah); ketentuan retensi sendiri dan dukungan reasuransi dalam POJK 72/2016.' },
+
+    { stage: 6, title: 'Membagi surplus kas bersama',
+      sit: 'Tutup buku: setelah klaim, retakaful, dan cadangan dibayar, kas bersama **surplus Rp2 miliar** (surplus underwriting). Polis belum mengatur rinci cara membaginya.',
+      opts: [
+        { t: 'Seluruh surplus diambil **perusahaan** sebagai bonus kinerja.', short: 'Semua ke perusahaan', eff: { kas: 120, sya: -14, trust: -8 }, bad: true, set: 'surplusAmbil', fb: 'Surplus adalah kelebihan kas milik peserta. Perusahaan hanya boleh menerima bagian bila disepakati di awal dalam polis.' },
+        { t: 'Bagi sesuai ketentuan polis yang diperbarui: sebagian **tetap di kas bersama** sebagai cadangan, sebagian ke **peserta** yang tidak klaim, sebagian kecil ke **perusahaan**.', short: 'Bagi tiga sesuai polis', eff: { sya: 10, trust: 8, solv: 6, kas: 15 }, best: true, set: 'surplusAdil', fb: 'POJK 72/2016 mengatur surplus underwriting dapat dialokasikan ke dana tabarru\', peserta, dan perusahaan, dengan porsi yang diperjanjikan. Cadangan membuat kas lebih tahan guncangan.' },
+        { t: 'Bagikan **seluruh** surplus ke peserta agar viral, tanpa menyisakan cadangan.', short: 'Semua ke peserta', eff: { usr: 4000, trust: 4, solv: -10 }, set: 'surplusHabis', fb: 'Populer, tetapi kas bersama tidak punya penyangga. Bila klaim naik tahun depan, perusahaan harus memberi qardh lagi.' },
+      ],
+      ref: 'POJK 72/2016 tentang Kesehatan Keuangan Perusahaan Asuransi dan Reasuransi dengan Prinsip Syariah; Fatwa DSN-MUI 53/2006.',
+      quiz: { q: 'Surplus underwriting adalah', opts: ['Keuntungan perusahaan dari ujrah', "Selisih lebih dana tabarru' setelah klaim, retakaful, dan cadangan teknis", 'Hasil investasi saham perusahaan', 'Iuran yang dikembalikan kepada peserta yang berhenti'], a: 1, why: "Surplus underwriting adalah kelebihan kas bersama setelah semua kewajibannya terpenuhi. Pembagiannya mengikuti porsi yang diperjanjikan dalam polis." } },
+
+    { stage: 2, title: 'Produk yang dikaitkan dengan investasi',
+      sit: 'Tim penjualan ingin meluncurkan produk proteksi plus investasi (unit link syariah) karena margin ujrahnya besar. Draf iklannya: **"Imbal hasil 15% per tahun"**.',
+      opts: [
+        { t: 'Luncurkan dengan iklan **imbal hasil 15%** agar cepat laku.', short: 'Iklan imbal hasil 15%', eff: { usr: 5000, kas: 50, trust: -10, sya: -6 }, bad: true, set: 'misselling', fb: 'Hasil investasi tidak pasti. Menjanjikan angka adalah penjualan yang menyesatkan dan sudah memicu gelombang pengaduan unit link di Indonesia.' },
+        { t: 'Luncurkan dengan **ilustrasi konservatif**, penjelasan risiko, rekaman penjualan, dan masa pembatalan (free look) yang jelas.', short: 'Ilustrasi konservatif + free look', eff: { trust: 6, sya: 4, kas: 20, usr: 1500 }, best: true, set: 'paydiBaik', fb: 'SEOJK 5/2022 tentang Produk Asuransi yang Dikaitkan dengan Investasi (PAYDI) mewajibkan keterbukaan, uji kecocokan calon peserta, dan perekaman proses penjualan.' },
+        { t: 'Tunda dulu, fokus pada proteksi murni yang sudah berjalan.', short: 'Tunda produk investasi', eff: { trust: 2 }, fb: 'Pilihan aman. Tidak ada tambahan pendapatan, tetapi juga tidak ada risiko penjualan yang menyesatkan.' },
+      ],
+      ref: 'SEOJK 5/SEOJK.05/2022 tentang Produk Asuransi yang Dikaitkan dengan Investasi (PAYDI).',
+      quiz: { q: 'Ketentuan OJK yang khusus mengatur produk asuransi yang dikaitkan dengan investasi (unit link) adalah', opts: ['SEOJK tentang PAYDI', 'POJK tentang LPBBTI', 'Fatwa DSN-MUI tentang wakaf', 'Peraturan BI tentang QRIS'], a: 0, why: 'SEOJK 5/2022 tentang PAYDI mengatur keterbukaan, uji kecocokan calon peserta, dan perekaman penjualan unit link.' } },
+
+    { stage: 6, title: 'Tata kelola tahun kedua',
+      sit: 'Dewan komisaris menyusun rencana tahun kedua. Ada tiga usulan tata kelola syariah.',
+      opts: [
+        { t: 'Dewan Pengawas Syariah cukup **rapat setahun sekali** dan merangkap di lima perusahaan lain.', short: 'DPS rapat setahun sekali', eff: { kas: 15, sya: -10 }, bad: true, set: 'dpsLemah', fb: 'DPS yang jarang bertemu tidak dapat mengawasi produk, investasi, dan klaim yang berubah setiap bulan.' },
+        { t: 'DPS aktif bulanan, **audit syariah** tahunan, dan **laporan dana tabarru\' terpisah** yang dibuka untuk peserta.', short: 'DPS aktif + laporan terbuka', eff: { sya: 10, trust: 8, kas: -15 }, best: true, set: 'tataKelola', fb: 'Peserta berhak tahu keadaan kas bersamanya. Keterbukaan inilah yang membedakan insurtech syariah yang amanah.' },
+        { t: '**Ekspansi** ke lima negara dulu, tata kelola menyusul.', short: 'Ekspansi dulu', eff: { usr: 6000, kas: -80, trust: -4 }, set: 'ekspansi', fb: 'Biaya akuisisi melonjak sebelum fondasi kuat. Banyak insurtech dunia, seperti Metromile yang dijual murah ke Lemonade, gagal pada tahap ini.' },
+      ],
+      ref: 'Ketentuan tata kelola syariah dan peran DPS pada perusahaan asuransi syariah (POJK 73/2016 tentang Tata Kelola yang Baik bagi Perusahaan Perasuransian).' },
+  ],
+  events: [
+    { id: 'e1', month: 3, if: 'tanpaIzin', text: 'Satgas Waspada Investasi memanggil manajemen: kegiatan patungan menanggung biaya sakit anggota dinilai sebagai usaha asuransi tanpa izin. Layanan harus dihentikan.', eff: { trust: -14, usr: -8000, sya: -4 } },
+    { id: 'e2', month: 5, if: 'campurDana', text: 'Auditor menemukan iuran peserta terpakai untuk iklan bulan lalu karena tercampur dengan kas perusahaan.', eff: { trust: -8, solv: -6 } },
+    { id: 'e3', month: 5, if: 'preCheck', text: 'Ribuan pengguna ojek mengeluh di media sosial: "Kok ada potongan Rp1.000 yang tidak saya pilih?" Pengaduan masuk ke OJK.', eff: { trust: -8, usr: -3000 } },
+    { id: 'e4', month: 6, if: 'antiSeleksi', text: 'Klaim penyakit bawaan melonjak dari peserta yang baru bergabung sebulan. Kas bersama tergerus.', eff: { solv: -10 } },
+    { id: 'e4b', month: 7, if: 'seleksiBaik', text: 'Rasio klaim terkendali: peserta dengan masa tunggu jarang klaim di bulan-bulan awal.', eff: { solv: 5 }, good: true },
+    { id: 'e5', month: 7, if: 'ujrahTinggi', text: "Aktuaria melaporkan dana tabarru' hanya cukup untuk 9 bulan klaim karena ujrah terlalu besar.", eff: { solv: -8 } },
+    { id: 'e6', month: 8, if: 'janjiKembali', text: 'Ribuan peserta yang tidak klaim menagih "uang kembali 100%". Perusahaan terpaksa menalangi.', eff: { kas: -60, trust: -6 } },
+    { id: 'e7', month: 8, if: 'dataIlegal', text: 'Kebocoran data rekam medis yang dibeli dari pihak ketiga diberitakan media. Kementerian Komunikasi meminta klarifikasi.', eff: { trust: -12, kas: -30 } },
+    { id: 'e8', month: 9, if: 'tundaKlaim', text: 'Dua rumah sakit mitra memutus kerja sama karena pembayaran klaim terlambat.', eff: { trust: -8, usr: -2000 } },
+    { id: 'e8b', month: 9, if: 'qardh', text: 'Peserta memuji klaim DBD yang tetap cair tepat waktu. Ulasan aplikasi naik ke 4,8.', eff: { trust: 5, usr: 2000 }, good: true },
+    { id: 'e9', month: 9, if: 'fraudLolos', text: 'Sindikat klaim palsu memperluas aksinya ke tiga klinik lain. Kerugian kas bersama Rp900 juta.', eff: { solv: -10 } },
+    { id: 'e10', month: 11, if: 'tanpaRe', text: 'Banjir besar di tiga kota: klaim sebulan setara enam bulan iuran. Tanpa retakaful, kas bersama defisit besar dan perusahaan harus memberi qardh.', eff: { solv: -16, kas: -90 } },
+    { id: 'e10b', month: 11, if: 'retakaful', text: 'Banjir besar di tiga kota. Retakaful menanggung 70% klaim di atas batas retensi, kas bersama tetap sehat.', eff: { solv: 4, trust: 4 }, good: true },
+    { id: 'e11', month: 11, if: 'afiliasi', text: 'Startup milik pemegang saham gagal mendapat pendanaan lanjutan. Nilai investasi kas bersama turun 60%.', eff: { solv: -10, trust: -6 } },
+    { id: 'e12', month: 12, if: 'misselling', text: 'Peserta unit link kecewa karena hasil investasi hanya 4%. Mereka meminta pembatalan dan pengembalian dana.', eff: { trust: -8, kas: -40 } },
+    { id: 'e13', month: 12, if: 'surplusAmbil', text: 'DPS dan peserta mempertanyakan bonus kinerja dari surplus kas bersama. Label syariah dipersoalkan.', eff: { sya: -6, trust: -6 } },
+  ],
+  verdicts: [
+    [85, 'Amanah dan tangguh', "Berizin, akad sesuai fatwa, kas bersama terpisah dan sehat, klaim dibayar tepat waktu. Inilah insurtech syariah yang dibahas di kelas."],
+    [70, 'Kokoh dengan beberapa celah', 'Sebagian besar keputusan tepat. Periksa kembali bulan yang ditandai merah pada tinjauan.'],
+    [55, 'Tumbuh tetapi rapuh', "Peserta bertambah, tetapi beberapa keputusan menggerus kas bersama atau kepatuhan syariah. Akibat tertunda mulai terasa."],
+    [0, 'Mengulang jejak insurtech yang tumbang', 'Pertumbuhan tidak diikuti izin, akad, dan pengelolaan kas bersama yang benar. Pelajari pembahasan, lalu ulangi permainan.'],
+  ],
+  refl: [
+    "Jelaskan akad yang Anda pilih antara peserta, dana tabarru', dan perusahaan, serta alasan pemilihannya menurut Fatwa DSN-MUI 21/2001, 52/2006, dan 53/2006.",
+    "Keputusan mana yang paling memengaruhi kesehatan dana tabarru' Anda, dan akibat tertunda apa yang muncul darinya?",
+    'Bandingkan Lindung Bersama dengan kasus SalingJaga (2021): apa pelajaran tentang izin dan model patungan?',
+    'Rancanglah satu kebijakan pembagian surplus underwriting yang adil dan jelaskan porsinya.',
+  ],
+  pdfKicker: 'INSURTECH SYARIAH SIMULATION',
+  pdfTitle: 'Lembar Hasil Belajar: Lindung Bersama',
+};
+</script>
+<script src="../saham/lib/mqtt-5.10.1.min.js" defer></script>
+<script src="../cf/kelas.js?v=1" defer></script>
+<script src="../saham/lib/jspdf-2.5.1.umd.min.js" defer></script>
+<script src="../cf/engine.js?v=2" defer></script>
+</body>
+</html>

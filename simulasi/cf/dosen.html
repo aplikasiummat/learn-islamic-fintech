@@ -104,13 +104,13 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
   <section id="setup" class="grid setup">
     <div class="card">
       <div class="eb">Dosen</div><h3 style="margin:6px 0 10px">Buka kelas baru</h3>
-      <div class="row"><select id="sGame"><option value="p2p">P2P Financing Syariah (Rizqi Bersama)</option><option value="scf">Securities Crowdfunding Syariah (Urun Berkah)</option><option value="sekunder">Pasar Sekunder SCF Syariah (Shafiq vs LBS)</option></select>
+      <div class="row"><select id="sGame"><option value="p2p">P2P Financing Syariah (Rizqi Bersama)</option><option value="scf">Securities Crowdfunding Syariah (Urun Berkah)</option><option value="sekunder">Pasar Sekunder SCF Syariah (Shafiq vs LBS)</option><option value="insurtech">Insurtech Syariah (Lindung Bersama)</option></select>
       <button class="btn or" id="bOpen">Buka kelas ▶</button></div>
       <p class="muted" style="margin:10px 0 0;font-size:13.5px">Kode kelas dibuat otomatis. Mahasiswa memindai QR atau memasukkan kode di layar awal permainan.</p>
     </div>
     <div class="card">
       <div class="eb">Fasilitator</div><h3 style="margin:6px 0 10px">Pantau kelas yang sudah dibuka</h3>
-      <div class="row"><select id="fGame"><option value="p2p">P2P Financing Syariah</option><option value="scf">Securities Crowdfunding Syariah</option><option value="sekunder">Pasar Sekunder SCF Syariah</option></select>
+      <div class="row"><select id="fGame"><option value="p2p">P2P Financing Syariah</option><option value="scf">Securities Crowdfunding Syariah</option><option value="sekunder">Pasar Sekunder SCF Syariah</option><option value="insurtech">Insurtech Syariah</option></select>
       <input id="fCode" placeholder="Kode kelas" maxlength="8" style="text-transform:uppercase;width:150px"><button class="btn nv" id="bFas">Pantau ▶</button></div>
       <p class="muted" style="margin:10px 0 0;font-size:13.5px">Mode pantau hanya membaca data. Pengumuman tetap dikirim dari dashboard dosen.</p>
       <p id="setErr" style="color:var(--rd);margin:6px 0 0"></p>
@@ -153,7 +153,7 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
   'use strict';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const GAMES = { p2p: 'P2P Financing Syariah', scf: 'Securities Crowdfunding Syariah', sekunder: 'Pasar Sekunder SCF Syariah' };
+  const GAMES = { p2p: 'P2P Financing Syariah', scf: 'Securities Crowdfunding Syariah', sekunder: 'Pasar Sekunder SCF Syariah', insurtech: 'Insurtech Syariah' };
   const LS = 'ifl-cfdosen';
   let D = null, ch = null, game = '', code = '', role = '', tab = 'lb', ctl = null;
   const P = {}; // pid -> status

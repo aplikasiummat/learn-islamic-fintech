@@ -75,7 +75,7 @@ const T = {
   cntEyebrow:"Capaian", cntTitle:"Belajar tanpa biaya, kapan saja",
   newsEyebrow:"Bahan Ajar Terbaru", newsTitle:"Deck kuliah terbaru", seeAll:"Selengkapnya",
   footRel:"Situs Terkait", footAddr:"Universitas Tazkia · Sentul City, Bogor, Jawa Barat",
-  mSimDbcf:"Simulasi Donasi (DBCF)", mSimSaham:"Simulasi Saham Syariah", mSimMmq:"Simulasi Musyarakah Mutanaqishah", mSimKomite:"Duel Komite Pembiayaan BPRS", mSimRcf:"Simulasi Reward Crowdfunding (RCF)", mSimP2p:"Simulasi P2P Financing Syariah", mSimScf:"Simulasi Securities Crowdfunding (SCF)", mSimSek:"Simulasi Pasar Sekunder SCF (Shafiq vs LBS)", mSimAgg:"Simulasi Agregator Syariah", mSimLiga:"Liga Crowdfunding Syariah", mSimSukuk:"Simulasi Bursa Sukuk", mSimAmanah:"Simulasi Dana Sosial (Amanah)", mSimSantribos:"Kantor AI SantriBos", mSimAicheck:"AI Check-Up",
+  mSimDbcf:"Simulasi Donasi (DBCF)", mSimSaham:"Simulasi Saham Syariah", mSimMmq:"Simulasi Musyarakah Mutanaqishah", mSimKomite:"Duel Komite Pembiayaan BPRS", mSimRcf:"Simulasi Reward Crowdfunding (RCF)", mSimP2p:"Simulasi P2P Financing Syariah", mSimScf:"Simulasi Securities Crowdfunding (SCF)", mSimSek:"Simulasi Pasar Sekunder SCF (Shafiq vs LBS)", mSimAgg:"Simulasi Agregator Syariah", mSimLiga:"Liga Crowdfunding Syariah", mSimSukuk:"Simulasi Bursa Sukuk", mSimAmanah:"Simulasi Dana Sosial (Amanah)", mSimSantribos:"Kantor AI SantriBos", mSimAicheck:"AI Check-Up", mSimInsur:"Simulasi Manajemen Insurtech Syariah", mSimLab:"Lab Transaksi Fintech Syariah (13 model)",
   acCrumb:"AI Check-Up", acTitle:"AI Check-Up", acStart:"Ikut Check-Up", acHost:"Dashboard Pemateri", acHow:"Cara Bermain",
   acLead:"Seberapa bergantung kita pada AI? Lima belas pertanyaan jujur di HP, papan peringkat yang bergerak langsung, lalu duel acak yang memisahkan yang paling bergantung dari yang paling cuek, sampai dua final.",
   acF1:"pertanyaan check-up", acF2:"soal duel, selalu baru", acF3:"jalur duel", acF4:"final bersamaan",
@@ -177,6 +177,8 @@ const T = {
   sim12Meta:"8 agen AI · tanpa token", sim12CardT:"Kantor AI SantriBos", sim12CardD:"Memimpin kantor berisi agen AI: menyetujui transaksi, memberi perintah, dan menjalankan MVP produk lima fase dalam suasana kantor yang hidup.",
   sim13Meta:"15 soal · duel kelas", sim13CardT:"AI Check-Up", sim13CardD:"Mengukur ketergantungan pada AI lewat 15 soal, lalu duel antarpeserta di kelas dengan papan peringkat langsung.",
   sim14Meta:"DBCF, RCF, Agregator · turnamen", sim14CardT:"Liga Crowdfunding Syariah", sim14CardD:"Tiga simulasi crowdfunding dimainkan berurutan, lalu babak grup dan final antarkelompok di kelas.",
+  sim15Meta:"Insurtech · 12 bulan · mode kelas", sim15CardT:"Simulasi Manajemen Insurtech Syariah", sim15CardD:"Pimpin Lindung Bersama: jalur izin, akad tabarru' dan wakalah bil ujrah, klaim, qardh, retakaful, hingga surplus underwriting.",
+  sim16Meta:"13 model bisnis · transaksi nyata", sim16CardT:"Lab Transaksi Fintech Syariah", sim16CardD:"Beli polis, danai UMKM, pesan efek SCF, donasi, zakat, wakaf uang, QRIS, dan lainnya. Lihat aliran dana, jurnal, dan dokumen akad setiap transaksi.",
   simBtnAlt:"Simulasi lanjutan",
   sim5CardT:"Reward Based Crowdfunding Simulation", sim5CardD:"Memimpin platform urun dana berbasis imbalan selama 12 bulan: akad per tingkatan imbalan, rekening penampung, pencairan bertahap, akibat tertunda, kuis akad, dan lembar hasil PDF.", sim5Meta:"12 bulan · kuis akad · PDF",
   sim6CardT:"Agregator Syariah Simulation", sim6CardD:"Memimpin aplikasi pembanding produk keuangan syariah: izin, penyaringan syariah, amanah data, urutan rekomendasi netral, akad samsarah dan ju'alah, serta godaan memegang dana pengguna.", sim6Meta:"12 bulan · kuis akad · PDF",
@@ -285,7 +287,7 @@ const T = {
   cntEyebrow:"Milestones", cntTitle:"Learn at no cost, anytime",
   newsEyebrow:"Latest Materials", newsTitle:"Latest lecture decks", seeAll:"See all",
   footRel:"Related Sites", footAddr:"Universitas Tazkia · Sentul City, Bogor, West Java",
-  mSimDbcf:"Donation Simulation (DBCF)", mSimSaham:"Islamic Stock Simulation", mSimMmq:"Diminishing Partnership (MMQ) Simulation", mSimKomite:"BPRS Financing Committee Duel", mSimRcf:"Reward Crowdfunding Simulation (RCF)", mSimP2p:"Islamic P2P Financing Simulation", mSimScf:"Securities Crowdfunding Simulation (SCF)", mSimSek:"SCF Secondary Market Simulation (Shafiq vs LBS)", mSimAgg:"Islamic Aggregator Simulation", mSimLiga:"Islamic Crowdfunding League", mSimSukuk:"Sukuk Market Simulation", mSimAmanah:"Social Fund Simulation (Amanah)", mSimSantribos:"SantriBos AI Office", mSimAicheck:"AI Check-Up",
+  mSimDbcf:"Donation Simulation (DBCF)", mSimSaham:"Islamic Stock Simulation", mSimMmq:"Diminishing Partnership (MMQ) Simulation", mSimKomite:"BPRS Financing Committee Duel", mSimRcf:"Reward Crowdfunding Simulation (RCF)", mSimP2p:"Islamic P2P Financing Simulation", mSimScf:"Securities Crowdfunding Simulation (SCF)", mSimSek:"SCF Secondary Market Simulation (Shafiq vs LBS)", mSimAgg:"Islamic Aggregator Simulation", mSimLiga:"Islamic Crowdfunding League", mSimSukuk:"Sukuk Market Simulation", mSimAmanah:"Social Fund Simulation (Amanah)", mSimSantribos:"SantriBos AI Office", mSimAicheck:"AI Check-Up", mSimInsur:"Islamic Insurtech Management Simulation", mSimLab:"Islamic Fintech Transaction Lab (13 models)",
   acCrumb:"AI Check-Up", acTitle:"AI Check-Up", acStart:"Take the Check-Up", acHost:"Presenter Dashboard", acHow:"How to Play",
   acLead:"How dependent are we on AI? Fifteen honest questions on your phone, a live leaderboard, then random duels that separate the most AI-dependent from the most AI-indifferent, all the way to two finals.",
   acF1:"check-up questions", acF2:"duel questions, always new", acF3:"duel tracks", acF4:"simultaneous finals",
@@ -387,6 +389,8 @@ const T = {
   sim12Meta:"8 AI agents · no tokens", sim12CardT:"SantriBos AI Office", sim12CardD:"Run an office of AI agents: approve transactions, give commands, and take a product MVP through five phases in a lively office.",
   sim13Meta:"15 questions · class duels", sim13CardT:"AI Check-Up", sim13CardD:"Measure AI dependence with 15 questions, then duel classmates with a live leaderboard.",
   sim14Meta:"DBCF, RCF, Aggregator · tournament", sim14CardT:"Islamic Crowdfunding League", sim14CardD:"Three crowdfunding simulations played in sequence, followed by group rounds and a class final.",
+  sim15Meta:"Insurtech · 12 months · class mode", sim15CardT:"Islamic Insurtech Management Simulation", sim15CardD:"Lead Lindung Bersama: licensing path, tabarru' and wakalah bil ujrah contracts, claims, qardh, retakaful and underwriting surplus.",
+  sim16Meta:"13 business models · real transactions", sim16CardT:"Islamic Fintech Transaction Lab", sim16CardD:"Buy a takaful policy, fund an SME, subscribe to SCF securities, donate, pay zakat, endow cash waqf, pay by QRIS and more. Follow the money flow, ledger and contract documents of every transaction.",
   simBtnAlt:"Follow-up simulation",
   sim5CardT:"Reward Based Crowdfunding Simulation", sim5CardD:"Lead a reward-based crowdfunding platform for 12 months: contracts per reward tier, escrow, milestone disbursement, delayed consequences, contract quizzes, and a PDF result sheet (in Indonesian).", sim5Meta:"12 months · quizzes · PDF",
   sim6CardT:"Islamic Aggregator Simulation", sim6CardD:"Lead an Islamic financial product comparison app: licensing, sharia screening, data trust, neutral ranking, samsarah and ju'alah fees, and the temptation to hold user funds (in Indonesian).", sim6Meta:"12 months · quizzes · PDF",
@@ -619,6 +623,8 @@ function renderMods(){
     if (simX(12, "santribos kantor ai agen mvp")) html += simCardX(12, "santribos", "مَكْتَب", "#1f2a52", "#2b3a70");
     if (simX(13, "ai check-up kecerdasan buatan duel")) html += simCardX(13, "aicheckup", "ذَكَاء", "#2a1f52", "#3a2b70");
     if (simX(14, "liga turnamen crowdfunding dbcf rcf agregator")) html += simCardX(14, "liga", "دَوْرِي", "#3a2a10", "#4a3412");
+    if (simX(15, "insurtech asuransi takaful tabarru wakalah klaim retakaful surplus")) html += simCardX(15, "insurtech", "تَكَافُل", "#0f2f5c", "#18367A");
+    if (simX(16, "lab transaksi takaful pialang p2p scf mmq donasi zakat wakaf qris robo agregator rcf")) html += simCardX(16, "transaksi", "مُعَامَلَة", "#3a1f0a", "#5a3010");
     cat.innerHTML = html || `<div class="empty">${T[lang].empty}</div>`;
   }
   const reads = $("#reads");
@@ -769,7 +775,7 @@ function slider(){
 }
 /* counter */
 // daftar seluruh simulasi interaktif (perbarui bila menambah simulasi)
-const SIMS = ["dbcf","saham","sukuk","amanah","santribos","aicheckup","mmq","komite","rcf","p2p","scf","sekunder","agregator","liga"];
+const SIMS = ["dbcf","saham","sukuk","amanah","santribos","aicheckup","mmq","komite","rcf","p2p","scf","sekunder","agregator","liga","insurtech","transaksi"];
 function counters(){
   $$("[data-auto]").forEach(el => { const n = el.dataset.auto==="sims" ? SIMS.length : el.dataset.auto==="mods" ? MODS.length : 0; if (n) { el.dataset.count = n; el.textContent = n; } });
   const els = $$("[data-count]"); if (!els.length) return;
