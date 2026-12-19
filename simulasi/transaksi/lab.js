@@ -40,7 +40,7 @@
 
   function rnd(S) { let t = (S.seed = (S.seed + 0x6D2B79F5) | 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 
-  let M = null, S = null, flash = {}, lastTx = [], busy = false, view = null;
+  let M = null, S = null, flash = {}, lastTx = [], busy = false, view = null, accOpen = !(window.innerWidth < 900);
   const ERRS = [];
   const ID = get('ifl-lab-id', { nama: '', nim: '' });
   const PID = get('ifl-lab-pid', null) || (() => { const p = Math.random().toString(36).slice(2, 10); put('ifl-lab-pid', p); return p })();
@@ -77,7 +77,7 @@
         const e = { no: S.jr.length + 1, mo: S.mo, from, to, amt, akad: akad || '', ket: ket || '' };
         S.jr.push(e); tmp.tx.push(e); return amt;
       },
-      say(html) { S.say = html },
+      say(html) { S.say = html; S.sayBy = actor },
       toast(m, k) { tmp.toast.push([m, k || 'ok']) },
       vio(code, msg) { if (!S.vio.some(v => v.c === code)) S.vio.push({ c: code, m: msg, mo: S.mo, r: actor }); tmp.toast.push([(bot ? 'Komputer sebagai ' + ((roleOf(actor) || {}).label || '') + ' melanggar: ' : 'Pelanggaran: ') + msg, 'err']) },
       nilai(ok, msg, role) { const r = role || actor; if (!r) return; const s = S.sc[r] = S.sc[r] || { g: 0, b: 0, log: [] }; ok ? s.g++ : s.b++; s.log.push({ ok, m: msg, mo: S.mo }); if (!bot) tmp.toast.push([(ok ? 'Keputusan tepat. ' : 'Keputusan kurang tepat. ') + msg, ok ? 'ok' : 'err']) },
@@ -269,12 +269,12 @@
       <div class="grid">
         <section class="colA">
           <div class="roles" role="tablist">${M.roles.map(r => `<button type="button" role="tab" class="rt k-${r.kat}${r.id === view ? ' on' : ''}" data-view="${r.id}"><small>${esc(katLabel(r))} · ${esc(whoIs(r.id))}</small>${esc(r.label)}</button>`).join('')}</div>
-          <div class="phone"><div class="notch"></div><div class="pbarTop"><span>${esc(M.brand)}</span><span>${esc(vr.label)}</span></div>
+          <div class="phone"><div class="notch"></div><div class="pbarTop"><span>${esc(M.brand)}</span><span>${vr.label === M.brand ? esc(katLabel(vr)) : esc(vr.label)}</span></div>
             ${ctrl ? '' : `<div class="ro-note">Layar ini dijalankan ${esc(whoIs(view))}. Kamu hanya melihat.</div>`}
-            <div class="screen${ctrl ? '' : ' ro'}" id="screen">${scr}</div></div>
+            ${ctrl && S.say && S.sayBy === me ? `<div class="say-m">${S.say}</div>` : ''}<div class="screen${ctrl ? '' : ' ro'}" id="screen">${scr}</div></div>
         </section>
         <section class="colB">
-          <div class="box"><div class="bt">Aliran Dana <small>saldo setiap rekening</small></div><div class="accs">${accHtml()}</div></div>
+          <details class="box fold" id="foldAcc"${accOpen ? ' open' : ''}><summary class="bt">Aliran Dana <small>saldo setiap rekening</small></summary><div class="accs">${accHtml()}</div></details>
           <div class="box"><div class="bt">Langkah Terakhir</div><div class="say">${S.say || '<p class="dim">Penjelasan setiap transaksi muncul di sini.</p>'}</div><div class="txs">${txHtml(lastTx)}</div></div>
           <div class="box"><div class="bt">Tindakan Pihak Lain</div>${S.feed.length ? `<ol class="feed">${S.feed.slice(-12).reverse().map(x => `<li><small>Bulan ${x.mo} · ${esc(x.who)} sebagai ${esc((roleOf(x.r) || {}).label || x.r)}</small>${esc(x.t)}</li>`).join('')}</ol>` : '<p class="dim">Belum ada.</p>'}</div>
         </section>
@@ -303,6 +303,7 @@
     });
     else sc.querySelectorAll('button,input,select,textarea').forEach(el => { el.disabled = true });
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { view = b.dataset.view; render() });
+    if ($('foldAcc')) $('foldAcc').ontoggle = () => { accOpen = $('foldAcc').open };
     document.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => showDoc(+b.dataset.doc));
     document.querySelectorAll('[data-seat]').forEach(b => b.onclick = () => roomSeat(b.dataset.seat));
     if ($('bTick')) $('bTick').onclick = tick;

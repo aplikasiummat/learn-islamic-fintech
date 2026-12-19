@@ -217,3 +217,32 @@ button,input,select{font:inherit}
 .alt{border-left:4px solid #c9a227}
 @media (max-width:900px){.room .roomgrid{grid-template-columns:1fr}}
 .hist{margin-top:8px;font-size:12.5px}.hist summary{cursor:pointer;color:var(--navy2);font-weight:600}.hist table{margin-top:6px}
+
+.fold>summary{list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:'Tampilkan';font:600 11px var(--mono);color:var(--or)}
+.fold[open]>summary::after{content:'Sembunyikan'}
+.say-m{display:none}
+@media (max-width:900px){
+  .top{position:static;padding:10px 16px;gap:8px}
+  .top .brand b{font-size:13px}.top .brand small{font-size:10px}
+  .top input{padding:6px 8px;font-size:14px}
+  .top a.home{font-size:12px}
+  .phone{padding:0;border-radius:16px;background:transparent;box-shadow:none}
+  .notch{display:none}
+  .pbarTop{padding:8px 12px;border-radius:14px 14px 0 0}
+  .screen{max-height:none;min-height:0;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:12px}
+  .say-m{display:block;background:#fff7ee;border:1px solid #ffd9b8;border-left:4px solid var(--or);padding:8px 12px;font-size:13.5px}
+  .say-m p{margin:0}
+  .ck input,.rdo input{width:20px;height:20px;flex:0 0 20px}
+  .ck,.rdo{min-height:40px;align-items:center}
+  .pb{min-height:42px}
+  .btn{min-height:40px}
+  .btn.sm,.pb.sm{min-height:36px}
+  .mh h1{font-size:22px}
+  .grid{gap:12px}
+  .colB{display:flex;flex-direction:column}
+  .colB .fold{order:3}
+  .accs{grid-template-columns:1fr}
+  .tip{display:none}
+}
