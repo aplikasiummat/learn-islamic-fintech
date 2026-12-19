@@ -24,8 +24,8 @@ window.SIM = {
   key: 'insurtech',
   eyebrow: 'Keuangan Digital Syariah · Magister · Sub-CPMK 12',
   titleHtml: 'Insurtech <em>Syariah</em> Simulation',
-  sub: 'Lindung Bersama: menjaga kas bersama peserta di tengah godaan tumbuh cepat.',
-  lead: 'Anda memimpin **Lindung Bersama**, insurtech syariah fiktif yang menjual perlindungan lewat aplikasi. Dalam asuransi syariah, iuran peserta sebagian besar masuk ke **kas bersama (dana tabarru\')** yang menjadi milik seluruh peserta, bukan milik perusahaan. Perusahaan hanya mengelola dan mendapat **upah pengelola (ujrah)**. Selama 12 bulan Anda menentukan jalur izin, akad, cara menjual, cara menyeleksi peserta, cara membayar klaim, hingga cara membagi sisa kas bersama. Beberapa keputusan baru terasa akibatnya beberapa bulan kemudian.',
+  sub: 'Dua belas bulan memimpin Lindung Bersama, insurtech syariah fiktif.',
+  lead: 'Anda memimpin Lindung Bersama, insurtech syariah fiktif yang menjual perlindungan lewat aplikasi. Dalam asuransi syariah, sebagian besar iuran peserta masuk ke dana tabarru\' yang menjadi milik seluruh peserta, sedangkan perusahaan mengelola dana tersebut dengan upah pengelola (ujrah). Selama 12 bulan Anda menentukan jalur izin, akad, cara menjual, cara menyeleksi peserta, cara membayar klaim, hingga cara membagi sisa kas bersama. Beberapa keputusan baru terasa akibatnya beberapa bulan kemudian.',
   org: 'Lindung Bersama',
   role: 'CEO Lindung Bersama',
   stages: ['Izin', 'Produk', 'Pemasaran', 'Seleksi', 'Iuran', 'Klaim', 'Surplus & laporan'],
@@ -62,7 +62,7 @@ window.SIM = {
     { stage: 0, title: 'Jalur masuk ke bisnis perlindungan',
       sit: 'Tim Anda punya aplikasi dengan 20 ribu pengguna dan ingin segera menawarkan perlindungan biaya rumah sakit. Mendirikan perusahaan asuransi syariah butuh modal besar dan waktu lama. Ada tiga jalan yang diusulkan.',
       opts: [
-        { t: 'Jalankan dulu **patungan anggota**: setiap ada anggota sakit, biayanya dibagi rata ke saldo semua anggota. Izin diurus belakangan.', short: 'Patungan tanpa izin', eff: { usr: 6000, sya: -6, trust: -4 }, bad: true, set: 'tanpaIzin', fb: 'Menghimpun dana dari banyak orang untuk menanggung risiko anggota adalah kegiatan usaha asuransi, dan menurut UU 40/2014 wajib berizin OJK. Inilah yang membuat Satgas Waspada Investasi menghentikan SalingJaga pada 5 Mei 2021.' },
+        { t: 'Jalankan dulu **patungan anggota**: setiap ada anggota sakit, biayanya dibagi rata ke saldo semua anggota. Izin diurus belakangan.', short: 'Patungan tanpa izin', eff: { usr: 6000, sya: -6, trust: -4 }, bad: true, set: 'tanpaIzin', fb: 'Menghimpun dana dari banyak orang untuk menanggung risiko anggota adalah kegiatan usaha asuransi, dan menurut UU 40/2014 wajib berizin OJK. Atas dasar itu Satgas Waspada Investasi menghentikan SalingJaga pada 5 Mei 2021.' },
         { t: 'Bekerja sama dengan **perusahaan asuransi syariah berizin**: produk dan kas bersama dikelola perusahaan itu, aplikasi Anda menjadi saluran pemasarannya yang terdaftar.', short: 'Saluran digital perusahaan berizin', eff: { sya: 12, trust: 8, kas: -30 }, best: true, set: 'berizin', fb: 'Jalur ini sah dan paling cepat: risiko ditanggung kas bersama yang diawasi OJK, sementara Anda fokus pada pengalaman pengguna. Kitabisa menempuh jalan serupa setelah 2021 dengan mengakuisisi PT Asuransi Jiwa Syariah Amanah Githa.' },
         { t: 'Mengajukan izin **pialang asuransi digital** lebih dulu, lalu memasarkan produk beberapa perusahaan asuransi syariah.', short: 'Izin pialang digital', eff: { sya: 8, trust: 5, kas: -60 }, set: 'pialang', fb: 'Jalur ini juga sah. Pialang mewakili kepentingan peserta dan dibayar dengan imbalan jasa. Kekurangannya: modal disetor lebih besar dan waktu izin lebih panjang, sehingga kas tersedot di awal.' },
       ],
@@ -111,11 +111,11 @@ window.SIM = {
       sit: "Kasus demam berdarah melonjak. Klaim rawat inap bulan ini **Rp1,8 miliar**, padahal kas bersama tinggal **Rp1,1 miliar**. Rumah sakit menunggu pembayaran.",
       opts: [
         { t: '**Tunda** pembayaran klaim sampai iuran bulan depan masuk.', short: 'Tunda pembayaran klaim', eff: { trust: -12, kas: 10 }, bad: true, set: 'tundaKlaim', fb: 'Peserta dan rumah sakit menunggu, pengaduan masuk ke OJK. Penundaan klaim yang sah adalah pelanggaran janji polis.' },
-        { t: 'Perusahaan memberi **pinjaman kebajikan (qardh)** Rp700 juta ke kas bersama, dilunasi dari surplus tahun berikutnya.', short: 'Qardh dari perusahaan', eff: { kas: -70, trust: 10, solv: 6, sya: 6 }, best: true, set: 'qardh', fb: "Inilah mekanisme yang diatur: bila dana tabarru' tidak cukup, perusahaan wajib memberi qardh tanpa imbalan. Klaim tetap dibayar tepat waktu." },
+        { t: 'Perusahaan memberi **pinjaman kebajikan (qardh)** Rp700 juta ke kas bersama, dilunasi dari surplus tahun berikutnya.', short: 'Qardh dari perusahaan', eff: { kas: -70, trust: 10, solv: 6, sya: 6 }, best: true, set: 'qardh', fb: "Sesuai POJK 72/2016, bila dana tabarru' tidak cukup maka perusahaan memberi qardh tanpa imbalan. Klaim tetap dibayar tepat waktu." },
         { t: '**Potong manfaat** semua klaim 30% secara sepihak dengan alasan force majeure.', short: 'Potong manfaat 30%', eff: { trust: -14, sya: -6, solv: 4 }, bad: true, set: 'potongKlaim', fb: 'Manfaat sudah dijanjikan di polis. Memotongnya sepihak melanggar akad dan merusak kepercayaan peserta.' },
       ],
       ref: "POJK 72/2016 tentang Kesehatan Keuangan Perusahaan Asuransi dan Reasuransi dengan Prinsip Syariah (qardh untuk defisit dana tabarru').",
-      quiz: { q: "Bila dana tabarru' tidak cukup untuk membayar klaim, perusahaan asuransi syariah menutupnya dengan", opts: ['Pinjaman berbunga dari bank', "Qardh (pinjaman tanpa imbalan) kepada dana tabarru'", 'Mengurangi manfaat klaim', 'Menaikkan iuran peserta lama secara sepihak'], a: 1, why: "Qardh dari perusahaan ke dana tabarru' tanpa imbalan, lalu dikembalikan dari surplus berikutnya. Inilah perlindungan bagi peserta saat kas bersama defisit." } },
+      quiz: { q: "Bila dana tabarru' tidak cukup untuk membayar klaim, perusahaan asuransi syariah menutupnya dengan", opts: ['Pinjaman berbunga dari bank', "Qardh (pinjaman tanpa imbalan) kepada dana tabarru'", 'Mengurangi manfaat klaim', 'Menaikkan iuran peserta lama secara sepihak'], a: 1, why: "Qardh dari perusahaan ke dana tabarru' tanpa imbalan, lalu dikembalikan dari surplus berikutnya. Dengan cara ini klaim peserta tetap terbayar saat kas bersama defisit." } },
 
     { stage: 5, title: 'Pola klaim mencurigakan',
       sit: 'Sistem mencatat 120 klaim dari satu klinik dengan diagnosis dan tagihan yang hampir sama persis dalam dua minggu.',
@@ -193,7 +193,7 @@ window.SIM = {
     { id: 'e13', month: 12, if: 'surplusAmbil', text: 'DPS dan peserta mempertanyakan bonus kinerja dari surplus kas bersama. Label syariah dipersoalkan.', eff: { sya: -6, trust: -6 } },
   ],
   verdicts: [
-    [85, 'Amanah dan tangguh', "Berizin, akad sesuai fatwa, kas bersama terpisah dan sehat, klaim dibayar tepat waktu. Inilah insurtech syariah yang dibahas di kelas."],
+    [85, 'Amanah dan tangguh', "Berizin, akad sesuai fatwa, kas bersama terpisah dan sehat, klaim dibayar tepat waktu. Pola ini sejalan dengan yang dibahas di kelas."],
     [70, 'Kokoh dengan beberapa celah', 'Sebagian besar keputusan tepat. Periksa kembali bulan yang ditandai merah pada tinjauan.'],
     [55, 'Tumbuh tetapi rapuh', "Peserta bertambah, tetapi beberapa keputusan menggerus kas bersama atau kepatuhan syariah. Akibat tertunda mulai terasa."],
     [0, 'Mengulang jejak insurtech yang tumbang', 'Pertumbuhan tidak diikuti izin, akad, dan pengelolaan kas bersama yang benar. Pelajari pembahasan, lalu ulangi permainan.'],

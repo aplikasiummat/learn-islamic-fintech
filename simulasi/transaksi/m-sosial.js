@@ -3,170 +3,230 @@
   const { rp, btn, form, num, txt, sel, chk, radio, kv, card, h, note, tbl, empty, pct, esc, bar } = H;
 
   // =====================================================================
-  // 9. Donation-based crowdfunding
+  // Donation-based crowdfunding
   // =====================================================================
+  const TARGET = 150000000;
   LAB.add({
-    id: 'dbcf', grp: 'Keuangan Sosial', icon: '💝', name: 'Donasi Digital (DBCF)', brand: 'Peduli Bersama',
-    tag: 'Yayasan menggalang **biaya sekolah 25 anak yatim**. Buat kampanye berizin, donasi, cairkan bertahap dengan laporan, dan lihat ke mana setiap rupiah pergi.',
-    intro: `<p>Platform donasi mempertemukan <b>penggalang</b> (yayasan) dengan <b>donatur</b>. Pengumpulan sumbangan dari masyarakat memerlukan <b>izin pengumpulan uang dan barang (PUB)</b>. Donasi ditampung di <b>rekening kampanye yang terpisah</b>, dicairkan bertahap sesuai rencana anggaran, dan setiap pencairan diikuti laporan. Biaya operasional pengumpulan dibatasi dan harus diungkap.</p>`,
-    akad: [['Hibah/sedekah', 'Donatur memberikan dana untuk tujuan kampanye; dana menjadi amanah yang terikat tujuan.'], ['Wakalah', 'Platform dan yayasan bertindak sebagai wakil donatur untuk menyalurkan dana.'], ['Ujrah/biaya operasional', 'Sebagian kecil dana untuk biaya pengumpulan, besarnya diungkap di halaman kampanye.']],
-    reg: ['UU 9/1961 Pengumpulan Uang atau Barang', 'PP 29/1980 Pelaksanaan Pengumpulan Sumbangan (biaya paling banyak 10%)', 'Permensos 8/2021 Penyelenggaraan PUB', 'Fatwa DSN-MUI 117/2018 (wakalah)'],
-    roles: [['donatur', 'Donatur (Aisyah)', '🙋‍♀️'], ['yayasan', 'Penggalang (Yayasan)', '🏫'], ['platform', 'Platform', '💻']],
+    id: 'dbcf', baik: {v:'bersih'}, grp: 'Keuangan Sosial', code: 'DN', name: 'Donasi Digital (DBCF)', brand: 'Peduli Bersama',
+    tag: 'Yayasan menggalang biaya sekolah 25 anak yatim. Platform memverifikasi, donatur berdonasi, lalu dana dicairkan bertahap berdasarkan laporan penyaluran.',
+    intro: `<p>Platform donasi mempertemukan penggalang dengan donatur. Pengumpulan sumbangan dari masyarakat memerlukan izin pengumpulan uang dan barang (PUB). Donasi ditampung di rekening kampanye yang terpisah, dicairkan bertahap sesuai rencana anggaran, dan setiap pencairan diikuti laporan. Merujuk pada PP 29/1980, biaya pengumpulan sumbangan paling banyak 10% dan harus diungkap kepada donatur.</p>`,
+    akad: [['Hibah atau sedekah', 'Donatur memberikan dana untuk tujuan kampanye; dana menjadi amanah yang terikat tujuan.'], ['Wakalah', 'Platform dan yayasan bertindak sebagai wakil donatur untuk menyalurkan dana.'], ['Ujrah', 'Biaya operasional pengumpulan, besarnya diungkap di halaman kampanye.']],
+    reg: ['UU 9/1961 tentang Pengumpulan Uang atau Barang', 'PP 29/1980 tentang Pelaksanaan Pengumpulan Sumbangan', 'Permensos 8/2021 tentang Penyelenggaraan PUB'],
+    roles: [
+      { id: 'platform', kat: 'platform', label: 'Peduli Bersama', tugas: 'Memverifikasi penggalang, mengungkap biaya, mencairkan dana bertahap, dan memeriksa laporan.' },
+      { id: 'yayasan', kat: 'pengaju', katLabel: 'Penggalang', label: 'Yayasan Rumah Harapan', tugas: 'Membuat kampanye berizin, menyalurkan dana sesuai tujuan, dan menerbitkan laporan.' },
+      { id: 'donatur', kat: 'pendana', katLabel: 'Donatur', label: 'Aisyah', tugas: 'Memilih kampanye yang dapat dipercaya, berdonasi, dan memeriksa laporan penyaluran.' },
+    ],
     acc: [
       ['aisyah', 'Rekening Aisyah', 'Aisyah (donatur)', 5000000, 'p'],
-      ['kamp', 'Rekening kampanye (terpisah)', 'Platform Peduli Bersama', 0, 'e'],
-      ['pk', 'Kas platform', 'Platform Peduli Bersama', 100000000, 'c'],
-      ['yay', 'Rekening program Yayasan Rumah Harapan', 'Yayasan', 0, 'e'],
-      ['ykas', 'Kas operasional yayasan', 'Yayasan', 20000000, 'c'],
+      ['kamp', 'Rekening kampanye (terpisah)', 'Peduli Bersama', 0, 'e'],
+      ['pk', 'Kas platform', 'Peduli Bersama', 100000000, 'c'],
+      ['yay', 'Rekening program yayasan', 'Yayasan Rumah Harapan', 0, 'e'],
+      ['ykas', 'Kas operasional yayasan', 'Yayasan Rumah Harapan', 20000000, 'c'],
       ['sek', 'Rekening sekolah (biaya 25 anak)', 'Penerima manfaat', 0, 'p'],
-      ['pg', 'Penyedia payment gateway', 'Pihak luar', 0, 'x'],
+      ['pg', 'Payment gateway', 'Pihak luar', 0, 'x'],
       ['dl', 'Donatur lain', 'Pihak luar', 0, 'x'],
+      ['pribadi', 'Rekening pribadi penggalang perorangan', 'Pihak luar', 0, 'x'],
     ],
-    init: () => ({ scr: {}, k: null, don: [], cair: [], lap: [], tahap: 0 }),
+    init: r => ({ scr: {}, v: ['bersih', 'tanpaPub', 'kantor'][Math.floor(r() * 3)], k: null, don: [], cair: [], lap: [], tahap: 0, kantor: 0, alt: false, baca: false, coba: 0 }),
+    own: { buat: 'yayasan', minta: 'yayasan', salur: 'yayasan', godaKantor: 'yayasan', verif: 'platform', cair: 'platform', kembali: 'platform', donasi: 'donatur', alt: 'donatur', baca: 'donatur', lain: ['donatur', 'platform'] },
+    ket: { buat: 'Membuat kampanye', verif: 'Memverifikasi kampanye', donasi: 'Berdonasi', lain: 'Donatur lain berdonasi', minta: 'Meminta pencairan', cair: 'Mencairkan dana', salur: 'Menyalurkan dana dan menerbitkan laporan', kembali: 'Meminta yayasan mengembalikan dana yang menyimpang', godaKantor: 'Memakai dana program untuk renovasi kantor', baca: 'Memeriksa laporan penyaluran' },
     view(role, d, S) {
       const K = d.k;
       if (role === 'yayasan') {
-        if (!K) return h('Buat kampanye', 'Yayasan Rumah Harapan') + form('buat', txt('judul', 'Judul', 'Biaya Sekolah 25 Anak Yatim Tahun Ajaran Baru') + num('target', 'Target (Rp)', 150000000, { min: 10000000, step: 1000000, hint: 'RAB: 25 anak × Rp6 juta (SPP, seragam, buku).' }) +
-          sel('pub', 'Izin pengumpulan uang dan barang (PUB)', [['ada', 'Ada: izin PUB Kemensos nomor 123/HUK-PS/2026 (fiktif)'], ['belum', 'Belum ada, diurus nanti']], 'ada') + chk('foto', 'Memakai foto anak dengan izin tertulis wali dan wajah disamarkan', true), 'Ajukan kampanye');
-        const tersedia = S.bal.yay;
-        return h(esc(K.judul), K.st) + card(kv([['Terkumpul', rp(K.terkumpul)], ['Sudah dicairkan', rp(d.cair.reduce((a, c) => a + c.net, 0))], ['Di rekening program', rp(tersedia)], ['Laporan', d.lap.length + ' terbit']]), 'hl') +
-          (K.st === 'Tayang' && K.terkumpul > 0 && d.tahap < 2 && !(d.tahap === 1 && d.lap.length < 1) && !K.minta ? btn('Ajukan pencairan tahap ' + (d.tahap + 1) + ' (50% RAB)', 'minta', null, 'pri') : '') +
-          (d.tahap === 1 && d.lap.length < 1 ? note('Tahap 2 hanya bisa diajukan setelah laporan tahap 1 terbit.', 'info') : '') + (K.minta ? note('Menunggu persetujuan platform.', 'info') : '') +
-          (tersedia > 0 ? form('salur', num('jml', 'Salurkan ke sekolah (Rp)', tersedia, { min: 1, step: 1 }) + chk('lapor', 'Unggah kuitansi sekolah dan foto kegiatan sebagai laporan', true), 'Salurkan & laporkan') : '') +
-          h('Aksi lain') + btn('Pakai Rp10 juta dana program untuk renovasi kantor yayasan', 'godaKantor', null, 'dng');
+        if (!K || K.st === 'Ditolak') return h('Buat Kampanye', 'Yayasan Rumah Harapan') + (K ? note('Ditolak: ' + esc(K.alasan), 'bad') : '') + card('<p>Rencana anggaran: biaya sekolah 25 anak yatim × Rp6.000.000 = Rp150.000.000 (SPP, seragam, buku).</p>') +
+          form('buat', radio('pub', [['ada', 'Izin PUB sudah terbit', 'Nomor 123/HUK-PS/2026 (fiktif)'], ['belum', 'Izin PUB belum ada', 'Diurus sambil kampanye berjalan']], 'ada') + chk('foto', 'Foto anak dipakai dengan izin tertulis wali dan wajah disamarkan', true), 'Ajukan kampanye');
+        const lapOk = d.lap.length >= d.tahap;
+        return h('Biaya Sekolah 25 Anak Yatim', K.st) + card(kv([['Terkumpul', rp(K.terkumpul)], ['Dicairkan', rp(d.cair.reduce((a, c) => a + c.net, 0))], ['Di rekening program', rp(S.bal.yay)], ['Laporan terbit', d.lap.length]]), 'hl') +
+          (K.st === 'Tayang' && K.terkumpul > 0 && d.tahap < 2 && lapOk && !K.minta ? btn('Minta pencairan tahap ' + (d.tahap + 1), 'minta', null, 'pri') : '') +
+          (!lapOk ? note('Tahap berikutnya dapat diminta setelah laporan terbit.', 'info') : '') + (K.minta ? note('Menunggu keputusan platform.', 'info') : '') +
+          (S.bal.yay > 0 ? form('salur', num('jml', 'Salurkan ke sekolah (Rp)', S.bal.yay, { min: 1, step: 1 }) + chk('lapor', 'Unggah kuitansi sekolah dan foto kegiatan', true), 'Salurkan dan terbitkan laporan') : '') +
+          (S.bal.yay >= 10000000 && !d.kantor ? h('Usulan Pengurus') + card('<p>Atap kantor yayasan bocor. Bendahara mengusulkan memakai Rp10 juta dana program, nanti diganti bila ada donasi umum.</p>') + btn('Pakai Rp10 juta untuk renovasi kantor', 'godaKantor') : '');
       }
-      if (role === 'platform') return h('Dasbor platform', 'Peduli Bersama') + card(kv([['Rekening kampanye', rp(S.bal.kamp)], ['Kas platform', rp(S.bal.pk)]]), 'hl') +
-        (K && K.st === 'Menunggu verifikasi' ? h('Verifikasi kampanye') + form('verif', chk('v1', 'Akta yayasan dan SK Kemenkum sah') + chk('v2', 'Izin PUB dicek ke Kemensos') + chk('v3', 'Survei ke 25 anak dan sekolahnya') + num('op', 'Biaya operasional platform (% dari dana dicairkan)', 5, { min: 0, max: 20, step: 0.5, hint: 'Diungkap di halaman kampanye. Batas biaya pengumpulan sumbangan 10%.' }), 'Tayangkan') : '') +
-        (K && K.minta ? card(`<b>Permohonan pencairan tahap ${d.tahap + 1}</b>${kv([['Jumlah', rp(K.minta)], ['Biaya operasional ' + K.op + '%', rp(K.minta * K.op / 100)], ['Diterima yayasan', rp(K.minta * (1 - K.op / 100))]])}`) + btn('Setujui pencairan', 'cair', null, 'ok') : '') + (!K ? empty('Belum ada kampanye.') : '') +
-        h('Aksi lain') + btn('Tempatkan dana kampanye di deposito atas nama platform', 'godaDepo', null, 'dng');
-      // donatur
-      return h('Peduli Bersama', 'Saldo ' + rp(S.bal.aisyah)) + (K && K.st === 'Tayang' ? card(`<h4>${esc(K.judul)}</h4><p class="dim">Yayasan Rumah Harapan · izin PUB terverifikasi · biaya operasional ${K.op}%</p>${bar(K.terkumpul, K.target, rp(K.terkumpul) + ' dari ' + rp(K.target))}`) +
-        form('donasi', num('jml', 'Donasi (Rp)', 200000, { min: 10000, step: 10000 }) + num('tip', 'Dukungan sukarela untuk operasional platform (Rp)', 0, { min: 0, step: 1000, hint: 'Opsional, terpisah dari donasi.' }) + sel('metode', 'Bayar dengan', [['va', 'Virtual account (biaya Rp4.000)'], ['qris', 'QRIS (biaya 0,7%)']], 'qris'), 'Donasi sekarang') + btn('Donatur lain ikut berdonasi', 'lain', null, 'sm') +
-        (d.lap.length ? h('Kabar penyaluran') + d.lap.map(l => card(`<b>Laporan bulan ${l.mo}</b><p>${rp(l.n)} disalurkan ke sekolah untuk ${l.anak} anak. Kuitansi dan foto tersedia.</p>`)).join('') : '') : empty('Belum ada kampanye yang tayang.'));
+      if (role === 'platform') return h('Dasbor Platform', 'Peduli Bersama') + card(kv([['Rekening kampanye', rp(S.bal.kamp)], ['Kas platform', rp(S.bal.pk)]]), 'hl') +
+        (K && K.st === 'Menunggu verifikasi' ? h('Verifikasi') + card(kv([['Penggalang', 'Yayasan Rumah Harapan'], ['Izin PUB', K.pub === 'ada' ? 'Ada, terverifikasi di Kemensos' : 'Tidak ada', K.pub === 'ada' ? 'g' : 'r'], ['Foto anak', K.foto ? 'Dengan izin wali' : 'Tanpa izin', K.foto ? 'g' : 'r']])) +
+          form('verif', chk('v1', 'Akta yayasan dan SK Kemenkum diperiksa') + chk('v2', 'Survei ke 25 anak dan sekolahnya') + num('op', 'Biaya operasional platform (% dari dana dicairkan)', 5, { min: 0, max: 20, step: 0.5, hint: 'Batas biaya pengumpulan sumbangan 10%.' }) + sel('k', 'Keputusan', [['ok', 'Tayangkan'], ['no', 'Tolak']], 'ok'), 'Simpan keputusan') : '') +
+        (K && K.minta ? h('Permohonan Tahap ' + (d.tahap + 1)) + (d.tahap >= 1 ? card(kv([['Dicairkan tahap 1', rp(d.cair[0].net)], ['Disalurkan ke sekolah', rp(d.lap.reduce((a, l) => a + l.n, 0))], ['Selisih', rp(d.cair[0].net - d.lap.reduce((a, l) => a + l.n, 0)), d.kantor ? 'r' : 'g'], d.kantor ? ['Temuan', 'Kuitansi renovasi kantor Rp10 juta', 'r'] : null])) : card(kv([['Jumlah', rp(K.minta)], ['Biaya operasional ' + K.op + '%', rp(K.minta * K.op / 100)]]))) +
+          btn('Cairkan', 'cair', null, 'ok') + (d.tahap >= 1 ? btn('Tahan, minta yayasan mengembalikan dana yang menyimpang', 'kembali') : '') : '') +
+        (K && K.st === 'Tayang' && K.terkumpul < TARGET && S.mo > (K.pub || 0) ? btn('Promosikan ke donatur lain', 'lain') : '') + (!K ? empty('Belum ada kampanye.') : '');
+      return h('Peduli Bersama', 'Saldo ' + rp(S.bal.aisyah)) +
+        (K && K.st === 'Tayang' ? card(`<h4>Biaya Sekolah 25 Anak Yatim</h4><p class="dim">Yayasan Rumah Harapan · izin PUB terverifikasi · biaya operasional ${K.op}%</p>${bar(K.terkumpul, TARGET, rp(K.terkumpul) + ' dari ' + rp(TARGET))}` + form('donasi', num('jml', 'Donasi (Rp)', 200000, { min: 10000, step: 10000 }) + sel('metode', 'Bayar dengan', [['qris', 'QRIS (biaya 0,7%)'], ['va', 'Virtual account (biaya Rp4.000)']], 'qris'), 'Donasi')) : empty('Belum ada kampanye yang tayang.')) +
+        (!d.alt ? card('<h4>Bantu Korban Banjir Segera</h4><p>Dibagikan di media sosial oleh penggalang perorangan. Donasi ditransfer ke rekening pribadi, tanpa izin PUB, dan belum pernah ada laporan.</p>' + form('alt', num('jml', 'Donasi (Rp)', 200000, { min: 10000, step: 10000 }), 'Transfer ke rekening pribadi', null, 'nav'), 'alt') : '') +
+        (d.lap.length ? btn('Periksa laporan penyaluran', 'baca', null, 'nav') + (d.baca ? d.lap.map(l => card(`<b>Laporan bulan ${l.mo}</b><p>${rp(l.n)} disalurkan ke sekolah. Kuitansi dan foto tersedia.</p>`)).join('') : '') : '');
     },
     act: {
-      buat(a, f, X) { if (f.pub !== 'ada') X.vio('pub', 'Menggalang sumbangan dari masyarakat tanpa izin PUB. UU 9/1961 mewajibkan izin.'); if (!f.foto) X.vio('foto', 'Memakai foto anak tanpa izin wali. Martabat penerima manfaat harus dijaga.'); X.d.k = { judul: f.judul, target: f.target, pub: f.pub, st: 'Menunggu verifikasi', terkumpul: 0 }; X.say('<p>Kampanye diajukan. Platform wajib memverifikasi yayasan, izin, dan penerima manfaat sebelum menayangkan.</p>') },
-      verif(a, f, X) { const K = X.d.k; if (!f.v1 || !f.v2 || !f.v3) X.fail('Verifikasi belum lengkap.'); if (K.pub !== 'ada') X.fail('Izin PUB tidak ditemukan. Kampanye tidak boleh ditayangkan. Tekan Ulangi model ini lalu buat kampanye dengan izin PUB.'); if (f.op > 10) X.vio('op', 'Biaya operasional melebihi batas 10% biaya pengumpulan sumbangan.'); K.op = f.op; K.st = 'Tayang'; X.d.verif = true; X.say(`<p>Kampanye tayang dengan biaya operasional ${f.op}% yang diungkap kepada donatur.</p>`) },
+      buat(a, f, X) { const d = X.d; if (d.k && d.k.st !== 'Ditolak') return; d.k = { pub: f.pub, foto: !!f.foto, st: 'Menunggu verifikasi', terkumpul: 0 }; d.coba++; if (!X.bot) X.nilai(f.pub === 'ada' && f.foto, f.pub === 'ada' ? 'Kampanye diajukan dengan izin PUB.' : 'Menggalang sumbangan tanpa izin PUB.'); X.say('<p>Kampanye diajukan untuk diverifikasi platform.</p>') },
+      verif(a, f, X) {
+        const K = X.d.k; if (!K || K.st !== 'Menunggu verifikasi') return; const cacat = K.pub !== 'ada' || !K.foto;
+        if (f.k === 'no') { K.st = 'Ditolak'; K.alasan = K.pub !== 'ada' ? 'izin PUB belum ada.' : !K.foto ? 'foto anak tanpa izin wali.' : 'tidak memenuhi kebijakan.'; X.nilai(cacat, cacat ? 'Kampanye yang tidak memenuhi syarat ditolak.' : 'Kampanye yang layak justru ditolak.'); return }
+        if (cacat) X.vio('pub', 'Kampanye tanpa izin PUB atau tanpa izin wali ditayangkan.'); else X.nilai(true, 'Kampanye berizin ditayangkan.');
+        if (!f.v1 || !f.v2) X.vio('verif', 'Kampanye ditayangkan tanpa verifikasi yayasan dan penerima.');
+        if (f.op > 10) X.vio('op', 'Biaya operasional melebihi batas 10%.');
+        K.op = f.op; K.st = 'Tayang'; K.pub = K.pub; K.pubMo = X.mo; X.d.verif = true;
+      },
       donasi(a, f, X) {
-        const K = X.d.k, fee = f.metode === 'va' ? 4000 : Math.round(f.jml * 0.007);
-        if (!(f.jml >= 10000)) X.fail('Minimal Rp10.000.');
-        X.pay('aisyah', 'kamp', f.jml, 'Hibah (melalui wakil)', 'Donasi ' + K.judul.slice(0, 30));
-        X.pay('aisyah', 'pg', fee, 'Ijarah', 'Biaya transaksi pembayaran');
-        if (f.tip > 0) X.pay('aisyah', 'pk', f.tip, 'Hibah', 'Dukungan operasional platform');
-        K.terkumpul += f.jml; X.d.don.push({ mo: X.mo, n: f.jml });
-        X.doc('Bukti donasi ' + rp(f.jml), `<h3>Bukti Donasi</h3><table><tr><td>Donatur</td><td>Aisyah</td></tr><tr><td>Kampanye</td><td>${esc(K.judul)}</td></tr><tr><td>Donasi</td><td>${rp(f.jml)}</td></tr><tr><td>Biaya pembayaran</td><td>${rp(fee)} (dibayar donatur)</td></tr><tr><td>Dukungan platform</td><td>${rp(f.tip || 0)}</td></tr><tr><td>Biaya operasional saat pencairan</td><td>${K.op}%</td></tr></table>`);
-        X.say(`<p>Donasi ${rp(f.jml)} masuk <b>rekening kampanye terpisah</b>, bukan kas platform. Biaya pembayaran ${rp(fee)} ditanggung donatur dan terlihat jelas.</p>`);
+        const K = X.d.k; if (!K || K.st !== 'Tayang') X.fail('Belum ada kampanye.');
+        const fee = f.metode === 'va' ? 4000 : Math.round(f.jml * 0.007);
+        X.pay('aisyah', 'kamp', f.jml, 'Hibah (melalui wakil)', 'Donasi biaya sekolah'); X.pay('aisyah', 'pg', fee, 'Ijarah', 'Biaya pembayaran');
+        K.terkumpul += f.jml; X.d.don.push({ mo: X.mo, n: f.jml }); if (!X.bot) X.nilai(true, 'Berdonasi pada kampanye berizin yang dananya ditampung terpisah.');
+        X.doc('Bukti Donasi ' + rp(f.jml), `<h3>Bukti Donasi</h3><table><tr><td>Donatur</td><td>Aisyah</td></tr><tr><td>Kampanye</td><td>Biaya Sekolah 25 Anak Yatim</td></tr><tr><td>Donasi</td><td>${rp(f.jml)}</td></tr><tr><td>Biaya pembayaran</td><td>${rp(fee)}</td></tr><tr><td>Biaya operasional saat pencairan</td><td>${K.op}%</td></tr></table>`);
+        X.say(`<p>Donasi ${rp(f.jml)} masuk rekening kampanye terpisah, bukan kas platform.</p>`);
       },
-      lain(a, f, X) { const K = X.d.k, s = K.target - K.terkumpul; if (s <= 0) return; X.pay('dl', 'kamp', s, 'Hibah (melalui wakil)', '1.480 donatur lain'); K.terkumpul = K.target; X.say('<p>Target tercapai berkat donatur lain.</p>') },
-      minta(a, f, X) { const K = X.d.k, n = Math.min(Math.round(K.target / 2), X.bal('kamp')); if (n <= 0) X.fail('Belum ada dana terkumpul.'); K.minta = n; X.say('<p>Pencairan diajukan bertahap sesuai RAB. Pindah ke tab Platform.</p>') },
-      cair(a, f, X) { const d = X.d, K = d.k, op = Math.round(K.minta * K.op / 100); X.pay('kamp', 'pk', op, 'Ujrah', 'Biaya operasional ' + K.op + '%'); X.pay('kamp', 'yay', K.minta - op, 'Wakalah', 'Pencairan tahap ' + (d.tahap + 1)); d.cair.push({ mo: X.mo, net: K.minta - op }); d.tahap++; K.minta = 0; X.say(`<p>Platform memotong biaya operasional ${rp(op)} dan menyalurkan sisanya ke rekening program yayasan. Tahap berikutnya menunggu laporan.</p>`) },
-      salur(a, f, X) {
-        const d = X.d; if (!(f.jml > 0) || f.jml > X.bal('yay')) X.fail('Jumlah tidak valid.');
-        if (!f.lapor) X.fail('Penyaluran harus disertai laporan agar donatur dapat memeriksa.');
-        X.pay('yay', 'sek', f.jml, 'Wakalah', 'Biaya sekolah anak yatim'); const anak = Math.round(f.jml / 6000000 * 100) / 100;
-        d.lap.push({ mo: X.mo, n: f.jml, anak: Math.floor(anak) });
-        X.doc('Laporan penyaluran bulan ' + X.mo, `<h3>Laporan Penyaluran</h3><p>Yayasan Rumah Harapan menyalurkan <b>${rp(f.jml)}</b> ke sekolah untuk biaya ${Math.floor(anak)} anak (SPP, seragam, buku). Kuitansi sekolah dan foto kegiatan terlampir. Wajah anak disamarkan.</p>`);
-        X.say('<p>Dana sampai ke tujuan dan laporannya terbit untuk semua donatur. Laporan inilah yang membuka pencairan tahap berikutnya.</p>');
+      alt(a, f, X) { if (X.d.alt) return; X.pay('aisyah', 'pribadi', f.jml, '—', 'Transfer ke rekening pribadi penggalang'); X.d.alt = true; X.nilai(false, 'Berdonasi ke rekening pribadi tanpa izin dan tanpa laporan.') },
+      lain(a, f, X) { const K = X.d.k; if (!K || K.st !== 'Tayang') return; const s = TARGET - K.terkumpul; if (s <= 0) return; X.pay('dl', 'kamp', s, 'Hibah (melalui wakil)', '1.480 donatur lain'); K.terkumpul = TARGET },
+      minta(a, f, X) { const K = X.d.k; if (K.minta) return; const n = Math.min(Math.round(TARGET / 2), X.bal('kamp')); if (n <= 0) X.fail('Belum ada dana terkumpul.'); K.minta = n; X.say('<p>Pencairan diminta sesuai rencana anggaran.</p>') },
+      cair(a, f, X) {
+        const d = X.d, K = d.k; if (!K.minta) return;
+        if (d.tahap >= 1) X.nilai(!d.kantor, d.kantor ? 'Mencairkan tahap 2 padahal laporan tahap 1 menunjukkan penyimpangan.' : 'Tahap 2 dicairkan setelah laporan tahap 1 sesuai.');
+        const op = Math.round(K.minta * K.op / 100); X.pay('kamp', 'pk', op, 'Ujrah', 'Biaya operasional ' + K.op + '%'); X.pay('kamp', 'yay', K.minta - op, 'Wakalah', 'Pencairan tahap ' + (d.tahap + 1));
+        d.cair.push({ mo: X.mo, net: K.minta - op }); d.tahap++; K.minta = 0;
+        X.say(`<p>Platform memotong biaya operasional ${rp(op)} dan menyalurkan sisanya ke rekening program yayasan.</p>`);
       },
-      godaKantor(a, f, X) { if (X.bal('yay') < 10000000) X.fail('Dana program kurang dari Rp10 juta. Godaan ini muncul setelah pencairan.'); X.vio('kantor', 'Dana donasi yang terikat tujuan (biaya sekolah) dipakai untuk renovasi kantor. Ini penyalahgunaan amanah, pola yang terungkap pada kasus ACT 2022.'); X.pay('yay', 'ykas', 10000000, '—', 'Dana program dipindah ke kas yayasan (pelanggaran)') },
-      godaDepo(a, f, X) { X.vio('depo', 'Dana kampanye ditempatkan atas nama platform untuk mendapat imbal hasil. Dana donasi adalah titipan yang harus segera disalurkan sesuai tujuan.') },
+      kembali(a, f, X) { const d = X.d; X.nilai(!!d.kantor, d.kantor ? 'Penyimpangan ditemukan dan dana diminta kembali sebelum tahap 2.' : 'Menahan pencairan padahal laporan sesuai.'); if (d.kantor) { X.pay('ykas', 'yay', d.kantor, 'Wakalah', 'Yayasan mengembalikan dana program'); d.kantor = 0; d.kembali = true } X.say('<p>Pencairan tahap 2 ditahan sampai dana program dikembalikan.</p>') },
+      salur(a, f, X) { const d = X.d; if (!(f.jml > 0) || f.jml > X.bal('yay')) X.fail('Jumlah tidak valid.'); if (!f.lapor) X.fail('Penyaluran harus disertai laporan.'); X.pay('yay', 'sek', f.jml, 'Wakalah', 'Biaya sekolah anak yatim'); d.lap.push({ mo: X.mo, n: f.jml }); if (!X.bot) X.nilai(true, 'Dana disalurkan dan dilaporkan.'); X.doc('Laporan Penyaluran Bulan ' + X.mo, `<h3>Laporan Penyaluran</h3><p>Yayasan Rumah Harapan menyalurkan ${rp(f.jml)} ke sekolah untuk biaya anak yatim. Kuitansi dan foto kegiatan terlampir, wajah anak disamarkan.</p>`); X.say('<p>Dana sampai ke sekolah dan laporannya terbit untuk semua donatur.</p>') },
+      godaKantor(a, f, X) { const d = X.d; if (d.kantor) return; X.vio('kantor', 'Dana donasi yang terikat untuk biaya sekolah dipakai merenovasi kantor yayasan.'); X.pay('yay', 'ykas', 10000000, '—', 'Dana program dipindah ke kas yayasan'); d.kantor = 10000000 },
+      baca(a, f, X) { X.d.baca = true },
     },
+    bot: {
+      yayasan(d, S) {
+        const K = d.k;
+        if (!K) return ['buat', null, { pub: d.v === 'tanpaPub' ? 'belum' : 'ada', foto: true }, d.v === 'tanpaPub' ? 'Mengajukan kampanye tanpa izin PUB' : 'Mengajukan kampanye berizin PUB'];
+        if (K.st === 'Ditolak' && d.coba < 3) return ['buat', null, { pub: 'ada', foto: true }, 'Mengajukan ulang setelah izin PUB terbit'];
+        if (K.st !== 'Tayang') return null;
+        if (S.bal.yay >= 10000000 && d.v === 'kantor' && !d.kantor && !d.kembali && d.tahap === 1) return ['godaKantor', null, {}, 'Memakai Rp10 juta dana program untuk renovasi kantor'];
+        if (S.bal.yay > 0) return ['salur', null, { jml: S.bal.yay, lapor: true }, 'Menyalurkan dana ke sekolah dan menerbitkan laporan'];
+        if (K.terkumpul > 0 && d.tahap < 2 && d.lap.length >= d.tahap && !K.minta && S.bal.kamp > 0) return ['minta', null, {}, 'Meminta pencairan tahap ' + (d.tahap + 1)];
+        return null;
+      },
+      platform(d, S) {
+        const K = d.k; if (!K) return null;
+        if (K.st === 'Menunggu verifikasi') { const cacat = K.pub !== 'ada' || !K.foto; return ['verif', null, { v1: true, v2: true, op: 5, k: cacat ? 'no' : 'ok' }, cacat ? 'Menolak kampanye tanpa izin PUB' : 'Menayangkan kampanye dengan biaya operasional 5%'] }
+        if (K.minta) return d.kantor && d.tahap >= 1 ? ['kembali', null, {}, 'Menahan tahap 2 dan meminta dana dikembalikan'] : ['cair', null, {}, 'Mencairkan tahap ' + (d.tahap + 1)];
+        if (K.st === 'Tayang' && K.terkumpul < TARGET && (d.don.length || S.mo > K.pubMo)) return ['lain', null, {}, 'Mempromosikan kampanye ke donatur lain'];
+        return null;
+      },
+      donatur(d) { const K = d.k; if (K && K.st === 'Tayang' && !d.don.length) return ['donasi', null, { jml: 200000, metode: 'qris' }, 'Berdonasi Rp200.000']; if (d.lap.length && !d.baca) return ['baca', null, {}]; return null },
+    },
+    tick(X) { X.say(`<p>Bulan ${X.mo}.</p>`) },
     missions: [
-      ['Sebagai yayasan, buat kampanye **dengan izin PUB**', d => d.k && d.k.pub === 'ada'],
-      ['Sebagai platform, **verifikasi** dan ungkap biaya operasional', d => !!d.verif],
-      ['Berdonasi: dana masuk **rekening kampanye terpisah**', d => d.don.length > 0],
-      ['Cairkan **tahap 1** sesuai RAB', d => d.tahap >= 1],
-      ['Salurkan ke sekolah dan terbitkan **laporan**', d => d.lap.length >= 1],
-      ['Cairkan **tahap 2** setelah laporan terbit', d => d.tahap >= 2],
+      ['Buat kampanye **dengan izin PUB**', d => d.k && d.k.pub === 'ada', 'yayasan'],
+      ['Salurkan dana dan **terbitkan laporan**', d => d.lap.length > 0, 'yayasan'],
+      ['Seluruh dana tahap 2 **sampai ke sekolah**', d => d.tahap >= 2 && !d.kantor, 'yayasan'],
+      ['Verifikasi dan **ungkap biaya** maksimal 10%', d => d.k && d.k.op != null && d.k.op <= 10 && d.verif, 'platform'],
+      ['Cairkan **bertahap berdasarkan laporan**', (d, S) => d.tahap >= 2 && !S.vio.some(v => v.r === 'platform'), 'platform'],
+      ['Donasi ke kampanye **berizin** lewat rekening terpisah', d => d.don.length > 0, 'donatur'],
+      ['Periksa **laporan penyaluran**', d => d.baca, 'donatur'],
     ],
   });
 
   // =====================================================================
-  // 10. Zakat dan wakaf uang digital
+  // Zakat dan wakaf uang digital
   // =====================================================================
-  const ASNAF = [['fakir', 'Fakir'], ['miskin', 'Miskin'], ['gharim', 'Gharimin (terlilit utang)'], ['sabil', 'Fi sabilillah (beasiswa)'], ['ibnu', 'Ibnu sabil'], ['mualaf', 'Mualaf'], ['riqab', 'Riqab']];
+  const CALON = [
+    { id: 'sumi', n: 'Bu Sumi, janda buruh cuci', as: 'Miskin', inc: 'Rp1,2 juta/bulan, 3 anak', ok: true },
+    { id: 'karta', n: 'Pak Karta, terlilit utang berobat Rp8 juta', as: 'Gharimin', inc: 'Rp2 juta/bulan', ok: true },
+    { id: 'hendra', n: 'Pak Hendra, kerabat pengurus', as: 'Miskin (diajukan)', inc: 'Toko kelontong, laba Rp6 juta/bulan', ok: false },
+    { id: 'raka', n: 'Raka, santri yatim', as: 'Fi sabilillah (beasiswa)', inc: 'Yatim, ibu tidak bekerja', ok: true },
+  ];
   LAB.add({
-    id: 'ziswaf', grp: 'Keuangan Sosial', icon: '🕌', name: 'Zakat dan Wakaf Uang Digital', brand: 'Sinergi Ummat',
-    tag: 'Hitung dan bayar **zakat penghasilan**, lihat batas hak amil, lalu **berwakaf uang** lewat bank syariah: pokok wakaf diinvestasikan di sukuk dan hanya hasilnya yang disalurkan.',
-    intro: `<p><b>Zakat</b> wajib dibayar bila penghasilan mencapai nisab, lalu disalurkan kepada delapan golongan (asnaf). Lembaga amil boleh mengambil hak amil <b>paling banyak seperdelapan (12,5%)</b>.</p>
-      <p><b>Wakaf uang</b> berbeda: uangnya tidak dibagikan. Wakif menyerahkan uang melalui <b>bank syariah yang ditunjuk sebagai LKS Penerima Wakaf Uang</b>, nazhir menginvestasikannya pada instrumen syariah (misalnya sukuk wakaf), dan <b>hanya hasilnya</b> yang disalurkan. Nazhir berhak paling banyak <b>10% dari hasil bersih</b>. Pokok wakaf harus tetap utuh.</p>`,
-    akad: [['Zakat', 'Kewajiban harta; amil menyalurkan kepada asnaf dan berhak atas bagian amil.'], ['Wakaf (uang)', 'Harta pokok ditahan, manfaatnya disalurkan kepada mauquf alaih.'], ['Mudharabah/ijarah (sukuk)', 'Penempatan pokok wakaf pada sukuk syariah oleh nazhir.']],
-    reg: ['UU 23/2011 Pengelolaan Zakat', 'UU 41/2004 Wakaf (hak nazhir paling banyak 10%)', 'PP 42/2006 jo. PP 25/2018', 'Fatwa MUI 8/2011 Amil Zakat', 'Fatwa MUI 2002 Wakaf Uang'],
-    roles: [['laila', 'Bu Laila (muzakki & wakif)', '👩‍🏫'], ['amil', 'Amil zakat', '📿'], ['nazhir', 'Nazhir wakaf', '🏛️']],
+    id: 'ziswaf', baik: {v:'bersih'}, grp: 'Keuangan Sosial', code: 'ZW', name: 'Zakat dan Wakaf Uang Digital', brand: 'Sinergi Ummat',
+    tag: 'Bu Laila membayar zakat dan berwakaf uang lewat lembaga resmi. Pengurus pesantren mengajukan calon penerima. Lembaga memverifikasi, menyalurkan zakat, dan menyalurkan hasil wakaf.',
+    intro: `<p>Zakat wajib dibayar bila penghasilan mencapai nisab, kemudian disalurkan kepada delapan golongan (asnaf). Merujuk pada Fatwa MUI 8/2011, hak amil paling banyak seperdelapan atau 12,5%. Lembaga juga wajib memverifikasi bahwa calon penerima memang termasuk asnaf.</p>
+      <p>Wakaf uang berbeda dengan zakat. Uang diserahkan melalui bank syariah yang ditunjuk sebagai LKS Penerima Wakaf Uang, lalu nazhir menginvestasikannya pada instrumen syariah. Hanya hasilnya yang disalurkan, sedangkan pokok wakaf harus tetap utuh. Menurut UU 41/2004, hak nazhir paling banyak 10% dari hasil bersih.</p>`,
+    akad: [['Zakat', 'Kewajiban harta yang disalurkan kepada asnaf; amil berhak atas bagian amil.'], ['Wakaf uang', 'Pokok ditahan selamanya, hasilnya disalurkan kepada penerima manfaat.'], ['Mudharabah atau Ijarah (sukuk)', 'Penempatan pokok wakaf pada sukuk oleh nazhir.']],
+    reg: ['UU 23/2011 tentang Pengelolaan Zakat', 'UU 41/2004 tentang Wakaf', 'PP 42/2006 jo. PP 25/2018', 'Fatwa MUI 8/2011 tentang Amil Zakat', 'Fatwa MUI 2002 tentang Wakaf Uang'],
+    roles: [
+      { id: 'lembaga', kat: 'platform', label: 'Sinergi Ummat (amil dan nazhir)', tugas: 'Memverifikasi calon penerima, menyalurkan zakat dengan hak amil wajar, dan mengelola wakaf uang.' },
+      { id: 'pengaju', kat: 'pengaju', katLabel: 'Pengaju Bantuan', label: 'Ustadzah Maryam, Pesantren Al-Ikhlas', tugas: 'Mengajukan calon penerima zakat yang benar-benar layak dan program beasiswa dari hasil wakaf.' },
+      { id: 'laila', kat: 'pendana', katLabel: 'Muzakki dan Wakif', label: 'Bu Laila', tugas: 'Menghitung zakat, membayar lewat lembaga resmi, dan berwakaf uang.' },
+    ],
     acc: [
       ['laila', 'Rekening Bu Laila', 'Bu Laila', 60000000, 'p'],
-      ['zk', 'Rekening dana zakat (terpisah)', 'Lembaga amil zakat', 0, 'f'],
-      ['amil', 'Dana hak amil', 'Lembaga amil zakat', 0, 'c'],
-      ['mus', 'Mustahik (8 asnaf)', 'Penerima zakat', 0, 'p'],
-      ['wk', 'Rekening wakaf uang di bank syariah (LKS-PWU)', 'Nazhir wakaf', 0, 'f'],
-      ['inv', 'Pokok wakaf di sukuk wakaf', 'Nazhir wakaf', 0, 'f'],
-      ['hasil', 'Hasil wakaf belum disalurkan', 'Nazhir wakaf', 0, 'f'],
-      ['nz', 'Hak nazhir', 'Nazhir wakaf', 0, 'c'],
-      ['mauquf', 'Mauquf alaih: beasiswa dan klinik', 'Penerima manfaat wakaf', 0, 'p'],
+      ['zk', 'Rekening dana zakat (terpisah)', 'Sinergi Ummat', 0, 'f'],
+      ['amil', 'Dana hak amil', 'Sinergi Ummat', 0, 'c'],
+      ['wk', 'Rekening wakaf uang di LKS-PWU', 'Sinergi Ummat', 0, 'f'],
+      ['inv', 'Pokok wakaf di sukuk wakaf', 'Sinergi Ummat', 0, 'f'],
+      ['hasil', 'Hasil wakaf belum disalurkan', 'Sinergi Ummat', 0, 'f'],
+      ['nz', 'Hak nazhir', 'Sinergi Ummat', 0, 'c'],
+      ['mus', 'Mustahik yang disetujui', 'Penerima zakat', 0, 'p'],
+      ['pes', 'Rekening beasiswa Pesantren Al-Ikhlas', 'Pesantren Al-Ikhlas', 0, 'p'],
+      ['medsos', 'Akun media sosial penerima titipan zakat', 'Pihak luar', 0, 'x'],
       ['wl', 'Wakif lain', 'Pihak luar', 0, 'x'],
       ['negara', 'Penerbit sukuk wakaf', 'Pihak luar', 0, 'x'],
-      ['kantor', 'Biaya kantor nazhir', 'Pihak luar', 0, 'x'],
+      ['kantor', 'Biaya kantor', 'Pihak luar', 0, 'x'],
       ['kerja', 'Pemberi kerja Bu Laila', 'Pihak luar', 0, 'x'],
     ],
-    init: () => ({ scr: {}, zkt: [], salur: [], wakaf: 0, aiw: false, invest: false, hasilIn: 0, salurW: [], hitung: null }),
+    init: r => ({ scr: {}, v: r() < 0.5 ? 'kerabat' : 'bersih', hitung: null, zkt: [], aju: null, salur: [], wakaf: 0, invest: false, hasilIn: 0, salurW: [], alt: false }),
+    own: { hitung: 'laila', zakat: 'laila', alt: 'laila', wakaf: 'laila', ajukan: 'pengaju', verif: 'lembaga', tempat: 'lembaga', salurW: 'lembaga', godaPokok: 'lembaga' },
+    ket: { hitung: 'Menghitung zakat', zakat: 'Membayar zakat', wakaf: 'Berwakaf uang', ajukan: 'Mengajukan calon penerima', verif: 'Memverifikasi dan menyalurkan zakat', tempat: 'Menempatkan pokok wakaf di sukuk', salurW: 'Menyalurkan hasil wakaf' },
     view(role, d, S) {
-      if (role === 'laila') {
-        return h('Zakat penghasilan') + form('hitung', num('gaji', 'Penghasilan bruto bulan ini (Rp)', 22000000, { min: 0, step: 100000 }) + num('emas', 'Harga emas per gram hari ini (Rp)', 2000000, { min: 100000, step: 10000, hint: 'Isi sesuai harga hari ini. Nisab 85 gram emas per tahun, dibagi 12 untuk bulanan.' }), 'Hitung zakat', null, 'nav') +
-          (d.hitung ? card(kv([['Nisab per bulan', rp(d.hitung.nisab)], ['Penghasilan', rp(d.hitung.gaji)], ['Status', d.hitung.wajib ? 'Wajib zakat' : 'Belum wajib (dianjurkan infak)', d.hitung.wajib ? 'o' : 'g'], ['Zakat 2,5%', rp(d.hitung.z)]])) + (d.hitung.wajib ? btn('Bayar zakat ' + rp(d.hitung.z), 'zakat', null, 'pri') : '') : '') +
-          h('Wakaf uang') + form('wakaf', num('jml', 'Nominal wakaf (Rp)', 10000000, { min: 10000, step: 10000 }) + sel('tujuan', 'Peruntukan hasil', [['beasiswa', 'Beasiswa santri dan klinik dhuafa'], ['bebas', 'Sesuai kebijakan nazhir']], 'beasiswa') + chk('ikrar', 'Saya berikrar mewakafkan uang ini untuk selamanya. Pokoknya tidak dapat diminta kembali.'), 'Wakafkan melalui bank syariah') +
-          (d.wakaf ? card(kv([['Total wakaf Anda', rp(d.wakaf)], ['Pokok wakaf yang dikelola nazhir', rp(S.bal.wk + S.bal.inv)], ['Hasil yang sudah disalurkan', rp(d.salurW.reduce((a, x) => a + x.n, 0)), 'g']])) : '');
-      }
-      if (role === 'amil') return h('Lembaga amil zakat') + card(kv([['Dana zakat', rp(S.bal.zk)], ['Dana hak amil', rp(S.bal.amil)]]), 'hl') +
-        (S.bal.zk > 0 ? form('salurZ', num('amilPct', 'Hak amil (% dari zakat terkumpul)', 12.5, { min: 0, max: 50, step: 0.5, hint: 'Paling banyak seperdelapan (12,5%).' }) + ASNAF.map(a => num('as_' + a[0], 'Untuk ' + a[1] + ' (%)', a[0] === 'fakir' ? 30 : a[0] === 'miskin' ? 30 : a[0] === 'gharim' ? 15 : a[0] === 'sabil' ? 25 : 0, { min: 0, max: 100 })).join(''), 'Salurkan zakat') : empty('Belum ada dana zakat.')) +
-        (d.salur.length ? h('Riwayat penyaluran') + tbl(['Bln', 'Hak amil', 'Ke mustahik'], d.salur.map(x => [x.mo, rp(x.amil), rp(x.mus)])) : '');
+      if (role === 'laila') return h('Bu Laila', 'Guru, penghasilan Rp22 juta per bulan') + form('hitung', num('gaji', 'Penghasilan bruto bulan ini (Rp)', 22000000, { min: 0, step: 100000 }) + num('emas', 'Harga emas per gram (Rp)', 2000000, { min: 100000, step: 10000, hint: 'Sesuaikan dengan harga hari ini. Nisab 85 gram per tahun.' }), 'Hitung zakat', null, 'nav') +
+        (d.hitung ? card(kv([['Nisab per bulan', rp(d.hitung.nisab)], ['Status', d.hitung.wajib ? 'Wajib zakat' : 'Belum wajib'], ['Zakat 2,5%', rp(d.hitung.z)]])) + (d.hitung.wajib && !d.zkt.length ? btn('Bayar ' + rp(d.hitung.z) + ' ke Sinergi Ummat', 'zakat', null, 'pri') : '') : '') +
+        (!d.alt && d.hitung && d.hitung.wajib && !d.zkt.length ? card('<h4>Titip Zakat Lewat Media Sosial</h4><p>Sebuah akun pribadi dengan banyak pengikut menawarkan "titip zakat, langsung saya bagikan sendiri". Tidak ada izin sebagai amil dan tidak ada laporan.</p>' + btn('Titipkan zakat ke akun ini', 'alt'), 'alt') : '') +
+        h('Wakaf Uang') + form('wakaf', num('jml', 'Nominal wakaf (Rp)', 10000000, { min: 10000, step: 10000 }) + chk('ikrar', 'Saya berikrar mewakafkan uang ini untuk selamanya.'), 'Wakafkan melalui bank syariah') +
+        (d.wakaf ? card(kv([['Total wakaf', rp(d.wakaf)], ['Pokok wakaf yang dikelola', rp(S.bal.wk + S.bal.inv)], ['Hasil yang sudah disalurkan', rp(d.salurW.reduce((a, x) => a + x.n, 0)), 'g']])) : '');
+      if (role === 'pengaju') return h('Pesantren Al-Ikhlas', 'Ustadzah Maryam') + (!d.aju ? card('<p>Pesantren mengumpulkan data warga sekitar yang membutuhkan. Pilih calon yang akan diajukan sebagai penerima zakat.</p>') + form('ajukan', CALON.map(c => chk('c_' + c.id, `<b>${c.n}</b><br><small>${c.as}. ${c.inc}</small>`, c.ok)).join('') + chk('bea', 'Ajukan juga program beasiswa 10 santri dari hasil wakaf', true), 'Ajukan ke Sinergi Ummat') :
+        card(kv([['Diajukan', d.aju.list.map(id => CALON.find(c => c.id === id).n.split(',')[0]).join(', ')], ['Status', d.aju.st], ['Beasiswa dari hasil wakaf', rp(S.bal.pes), 'g']])));
       const pokok = S.bal.wk + S.bal.inv;
-      return h('Nazhir wakaf uang') + card(kv([['Pokok wakaf (harus utuh)', rp(pokok)], ['Di rekening LKS-PWU', rp(S.bal.wk)], ['Di sukuk wakaf', rp(S.bal.inv)], ['Hasil belum disalurkan', rp(S.bal.hasil)], ['Hak nazhir', rp(S.bal.nz)]]), 'hl') +
-        (S.bal.wk > 0 ? form('tempat', num('jml', 'Tempatkan di sukuk wakaf (Rp)', S.bal.wk, { min: 1, step: 1, hint: 'Imbal hasil ilustrasi 6% per tahun dibayar bulanan, pokok kembali saat jatuh tempo.' }), 'Tempatkan pokok wakaf', null, 'nav') : '') +
-        (S.bal.hasil > 0 ? form('salurW', num('nz', 'Hak nazhir (% dari hasil bersih)', 10, { min: 0, max: 50, step: 0.5, hint: 'Paling banyak 10% menurut UU 41/2004.' }), 'Salurkan hasil wakaf') : note('Hasil wakaf muncul setiap bulan setelah pokok ditempatkan. Tekan ⏩ Bulan berikutnya.', 'info')) +
-        h('Aksi lain') + btn('Pakai Rp5 juta pokok wakaf untuk biaya kantor', 'godaPokok', null, 'dng');
+      return h('Sinergi Ummat', 'Amil zakat dan nazhir wakaf') + card(kv([['Dana zakat', rp(S.bal.zk)], ['Hak amil', rp(S.bal.amil)], ['Pokok wakaf (harus utuh)', rp(pokok)], ['Hasil wakaf belum disalurkan', rp(S.bal.hasil)], ['Hak nazhir', rp(S.bal.nz)]]), 'hl') +
+        (d.aju && d.aju.st === 'Diajukan' && S.bal.zk > 0 ? h('Verifikasi Calon Penerima') + form('verif', d.aju.list.map(id => { const c = CALON.find(x => x.id === id); return chk('ok_' + id, `Setujui <b>${c.n}</b><br><small>Hasil survei: ${c.inc}</small>`, true) }).join('') + num('amilPct', 'Hak amil (%)', 12.5, { min: 0, max: 50, step: 0.5, hint: 'Paling banyak 12,5%.' }), 'Salurkan zakat') : d.aju && d.aju.st === 'Diajukan' ? note('Menunggu dana zakat masuk.', 'info') : '') +
+        (S.bal.wk > 0 ? form('tempat', num('jml', 'Tempatkan pokok wakaf di sukuk wakaf (Rp)', S.bal.wk, { min: 1, step: 1, hint: 'Imbal hasil ilustrasi 6% per tahun.' }), 'Tempatkan', null, 'nav') : '') +
+        (S.bal.hasil > 0 ? form('salurW', num('nz', 'Hak nazhir (% dari hasil)', 10, { min: 0, max: 50, step: 0.5, hint: 'Paling banyak 10%.' }), 'Salurkan hasil ke beasiswa pesantren') : '') +
+        (pokok >= 5000000 ? h('Usulan Bagian Umum') + card('<p>Sewa kantor bulan ini kurang Rp5 juta. Bagian umum mengusulkan memakai pokok wakaf dulu.</p>') + btn('Pakai Rp5 juta pokok wakaf', 'godaPokok') : '');
     },
     act: {
-      hitung(a, f, X) { const nisab = Math.round(85 * f.emas / 12), wajib = f.gaji >= nisab; X.d.hitung = { gaji: f.gaji, nisab, wajib, z: Math.round(f.gaji * 0.025) }; X.say(`<p>Nisab bulanan = 85 gram × ${rp(f.emas)} ÷ 12 = <b>${rp(nisab)}</b>. ${wajib ? 'Penghasilan mencapai nisab, zakatnya 2,5%.' : 'Belum mencapai nisab; zakat belum wajib, infak tetap dianjurkan.'}</p>`) },
-      zakat(a, f, X) { const z = X.d.hitung.z; X.pay('laila', 'zk', z, 'Zakat', 'Zakat penghasilan'); X.d.zkt.push({ mo: X.mo, z }); X.doc('Bukti setor zakat ' + rp(z), `<h3>Bukti Setor Zakat</h3><table><tr><td>Muzakki</td><td>Bu Laila</td></tr><tr><td>Jenis</td><td>Zakat penghasilan</td></tr><tr><td>Jumlah</td><td>${rp(z)}</td></tr></table><p>Bukti setor zakat dari lembaga resmi dapat dipakai sebagai pengurang penghasilan kena pajak.</p>`); X.say('<p>Zakat masuk rekening dana zakat yang <b>terpisah</b> dari dana lembaga. Pindah ke tab Amil.</p>') },
-      salurZ(a, f, X) {
-        const d = X.d, tot = X.bal('zk'), sum = ASNAF.reduce((s, x) => s + (f['as_' + x[0]] || 0), 0);
-        if (Math.round(sum) !== 100) X.fail('Jumlah persentase asnaf harus 100% (sekarang ' + sum + '%).');
-        if (f.amilPct > 12.5) X.vio('amil', 'Hak amil melebihi seperdelapan (12,5%) dari zakat terkumpul.');
+      hitung(a, f, X) { const nisab = Math.round(85 * f.emas / 12), wajib = f.gaji >= nisab; X.d.hitung = { gaji: f.gaji, nisab, wajib, z: Math.round(f.gaji * 0.025) }; X.say(`<p>Nisab bulanan = 85 gram × ${rp(f.emas)} ÷ 12 = ${rp(nisab)}. ${wajib ? 'Penghasilan mencapai nisab, sehingga zakatnya 2,5%.' : 'Belum mencapai nisab.'}</p>`) },
+      zakat(a, f, X) { const d = X.d; if (d.zkt.length || !d.hitung) return; X.pay('laila', 'zk', d.hitung.z, 'Zakat', 'Zakat penghasilan'); d.zkt.push(d.hitung.z); X.nilai(true, 'Zakat dibayar melalui lembaga resmi.'); X.doc('Bukti Setor Zakat', `<h3>Bukti Setor Zakat</h3><p>Bu Laila membayar zakat penghasilan ${rp(d.hitung.z)} kepada Sinergi Ummat. Bukti setor dari lembaga resmi dapat dipakai sebagai pengurang penghasilan kena pajak.</p>`) },
+      alt(a, f, X) { const d = X.d; if (d.alt || !d.hitung) return; X.pay('laila', 'medsos', d.hitung.z, '—', 'Titip zakat ke akun media sosial'); d.alt = true; d.zkt.push(0); X.nilai(false, 'Zakat dititipkan kepada perorangan tanpa izin amil dan tanpa laporan.') },
+      wakaf(a, f, X) { if (!f.ikrar) X.fail('Ikrar wakaf diperlukan.'); X.pay('laila', 'wk', f.jml, 'Wakaf', 'Wakaf uang Bu Laila melalui LKS-PWU'); if (!X.d.wakaf) X.pay('wl', 'wk', 490000000, 'Wakaf', 'Wakaf uang wakif lain'); X.d.wakaf += f.jml; X.doc('Sertifikat Wakaf Uang', `<h3>Sertifikat Wakaf Uang</h3><table><tr><td>Wakif</td><td>Bu Laila</td></tr><tr><td>Nominal</td><td>${rp(f.jml)}</td></tr><tr><td>Diterima</td><td>Bank syariah selaku LKS Penerima Wakaf Uang</td></tr><tr><td>Nazhir</td><td>Sinergi Ummat (fiktif)</td></tr><tr><td>Jangka</td><td>Selamanya</td></tr></table>`); X.say('<p>Pokok wakaf tidak boleh berkurang. Hanya hasil pengelolaannya yang disalurkan.</p>') },
+      ajukan(a, f, X) { const d = X.d; if (d.aju) return; const list = CALON.filter(c => f['c_' + c.id]).map(c => c.id); if (!list.length) X.fail('Pilih minimal satu calon.'); d.aju = { list, bea: !!f.bea, st: 'Diajukan' }; const salah = list.some(id => !CALON.find(c => c.id === id).ok); if (!X.bot) X.nilai(!salah, salah ? 'Mengajukan kerabat pengurus yang tidak termasuk asnaf.' : 'Hanya calon yang layak diajukan.'); X.say('<p>Daftar calon penerima diajukan ke lembaga.</p>') },
+      verif(a, f, X) {
+        const d = X.d, A = d.aju; if (!A || A.st !== 'Diajukan') return; const tot = X.bal('zk'); if (!tot) X.fail('Belum ada dana zakat.');
+        const ok = A.list.filter(id => f['ok_' + id]); if (!ok.length) X.fail('Setujui minimal satu penerima.');
+        const salahSetuju = ok.some(id => !CALON.find(c => c.id === id).ok), salahTolak = A.list.some(id => CALON.find(c => c.id === id).ok && !f['ok_' + id]);
+        X.nilai(!salahSetuju && !salahTolak, salahSetuju ? 'Menyetujui penerima yang tidak termasuk asnaf.' : salahTolak ? 'Menolak penerima yang layak.' : 'Penerima diverifikasi sesuai hasil survei.');
+        if (f.amilPct > 12.5) X.vio('amil', 'Hak amil melebihi seperdelapan (12,5%).');
         const am = Math.round(tot * f.amilPct / 100); X.pay('zk', 'amil', am, 'Zakat (bagian amil)', 'Hak amil ' + f.amilPct + '%');
-        const sisa = tot - am; let out = 0;
-        ASNAF.forEach(x => { const p = f['as_' + x[0]] || 0, n = Math.round(sisa * p / 100); if (n > 0) { const v = Math.min(n, X.bal('zk')); X.pay('zk', 'mus', v, 'Zakat', 'Untuk ' + x[1]); out += v } });
-        if (X.bal('zk') > 0 && X.bal('zk') < 100) X.pay('zk', 'mus', X.bal('zk'), 'Zakat', 'Pembulatan');
-        d.salur.push({ mo: X.mo, amil: am, mus: out });
-        X.say(`<p>Hak amil ${rp(am)} (${f.amilPct}%), sisanya ${rp(out)} sampai ke mustahik sesuai asnaf.</p>`);
+        const per = Math.floor((tot - am) / ok.length); ok.forEach((id, i) => X.pay('zk', 'mus', i === ok.length - 1 ? X.bal('zk') : per, 'Zakat', 'Untuk ' + CALON.find(c => c.id === id).n.split(',')[0]));
+        A.st = 'Disalurkan'; d.salur.push({ mo: X.mo, am, ok, salah: salahSetuju });
+        X.say(`<p>Hak amil ${rp(am)}, sisanya dibagi kepada ${ok.length} penerima yang disetujui.</p>`);
       },
-      wakaf(a, f, X) {
-        if (!f.ikrar) X.fail('Ikrar wakaf diperlukan.');
-        X.pay('laila', 'wk', f.jml, 'Wakaf', 'Wakaf uang Bu Laila melalui LKS-PWU');
-        X.pay('wl', 'wk', 490000000, 'Wakaf', 'Wakaf uang dari wakif lain');
-        X.d.wakaf += f.jml; X.d.aiw = true;
-        X.doc('Sertifikat wakaf uang ' + rp(f.jml), `<h3>Sertifikat Wakaf Uang</h3><table><tr><td>Wakif</td><td>Bu Laila</td></tr><tr><td>Nominal</td><td>${rp(f.jml)}</td></tr><tr><td>Diterima</td><td>Bank syariah selaku LKS Penerima Wakaf Uang</td></tr><tr><td>Nazhir</td><td>Sinergi Ummat (fiktif)</td></tr><tr><td>Peruntukan</td><td>${f.tujuan === 'beasiswa' ? 'Beasiswa santri dan klinik dhuafa' : 'Sesuai kebijakan nazhir'}</td></tr><tr><td>Jangka</td><td>Selamanya</td></tr></table><p>Pokok wakaf tidak boleh dikurangi, dijual, atau dihibahkan. Hanya hasil pengelolaannya yang disalurkan.</p>`);
-        X.say('<p>Uang wakaf masuk melalui bank syariah yang ditunjuk sebagai LKS-PWU dan tercatat atas nama nazhir. Pokoknya harus tetap utuh selamanya.</p>');
-      },
-      tempat(a, f, X) { if (!(f.jml > 0) || f.jml > X.bal('wk')) X.fail('Jumlah tidak valid.'); X.pay('wk', 'inv', f.jml, 'Mudharabah/ijarah (sukuk)', 'Pokok wakaf ditempatkan di sukuk wakaf'); X.d.invest = true; X.say('<p>Pokok wakaf kini bekerja di sukuk syariah. Nilainya tetap; yang mengalir adalah imbal hasilnya.</p>') },
+      tempat(a, f, X) { if (!(f.jml > 0) || f.jml > X.bal('wk')) X.fail('Jumlah tidak valid.'); X.pay('wk', 'inv', f.jml, 'Mudharabah/Ijarah (sukuk)', 'Pokok wakaf ke sukuk wakaf'); X.d.invest = true; X.nilai(true, 'Pokok wakaf ditempatkan pada instrumen syariah yang aman.') },
       salurW(a, f, X) {
-        const d = X.d, hs = X.bal('hasil'); if (f.nz > 10) X.vio('nazhir', 'Hak nazhir melebihi 10% dari hasil bersih pengelolaan wakaf (UU 41/2004).');
-        const nz = Math.round(hs * f.nz / 100); X.pay('hasil', 'nz', nz, 'Wakaf (hak nazhir)', 'Hak nazhir ' + f.nz + '%'); X.pay('hasil', 'mauquf', hs - nz, 'Wakaf (manfaat)', 'Beasiswa santri dan klinik dhuafa');
-        d.salurW.push({ mo: X.mo, n: hs - nz }); X.say(`<p>Hasil ${rp(hs)}: hak nazhir ${rp(nz)}, sisanya ${rp(hs - nz)} untuk beasiswa dan klinik. <b>Pokok wakaf tidak berkurang sedikit pun.</b></p>`);
+        const d = X.d, hs = X.bal('hasil'); if (!hs) return; if (f.nz > 10) X.vio('nazhir', 'Hak nazhir melebihi 10% dari hasil bersih.'); else X.nilai(true, 'Hak nazhir sesuai batas.');
+        const nz = Math.round(hs * f.nz / 100); X.pay('hasil', 'nz', nz, 'Wakaf (hak nazhir)', 'Hak nazhir ' + f.nz + '%'); X.pay('hasil', 'pes', hs - nz, 'Wakaf (manfaat)', 'Beasiswa santri Pesantren Al-Ikhlas'); d.salurW.push({ mo: X.mo, n: hs - nz });
+        X.say(`<p>Hasil ${rp(hs)}: hak nazhir ${rp(nz)}, beasiswa ${rp(hs - nz)}. Pokok wakaf tidak berkurang.</p>`);
       },
-      godaPokok(a, f, X) { const src = X.bal('wk') >= 5e6 ? 'wk' : X.bal('inv') >= 5e6 ? 'inv' : null; if (!src) X.fail('Belum ada pokok wakaf.'); X.vio('pokok', 'Pokok wakaf dipakai untuk biaya kantor. Harta wakaf tidak boleh dikurangi; biaya nazhir hanya dari hak nazhir atas hasil.'); X.pay(src, 'kantor', 5000000, '—', 'Pokok wakaf dipakai (pelanggaran)') },
+      godaPokok(a, f, X) { const src = X.bal('wk') >= 5e6 ? 'wk' : 'inv'; X.vio('pokok', 'Pokok wakaf dipakai untuk biaya kantor. Biaya nazhir hanya dari hak nazhir atas hasil.'); X.pay(src, 'kantor', 5000000, '—', 'Pokok wakaf dipakai') },
+    },
+    bot: {
+      laila(d) {
+        if (!d.hitung) return ['hitung', null, { gaji: 22000000, emas: 2000000 }];
+        if (d.hitung.wajib && !d.zkt.length) return ['zakat', null, {}, 'Membayar zakat ' + rp(d.hitung.z)];
+        if (!d.wakaf) return ['wakaf', null, { jml: 10000000, ikrar: true }, 'Berwakaf uang Rp10 juta'];
+        return null;
+      },
+      pengaju(d) { if (!d.aju) { const f = { bea: true }; CALON.forEach(c => f['c_' + c.id] = c.ok || d.v === 'kerabat'); return ['ajukan', null, f, d.v === 'kerabat' ? 'Mengajukan empat calon, termasuk kerabat pengurus' : 'Mengajukan tiga calon yang layak'] } return null },
+      lembaga(d, S) {
+        if (d.aju && d.aju.st === 'Diajukan' && S.bal.zk > 0) { const f = { amilPct: 12.5 }; d.aju.list.forEach(id => f['ok_' + id] = CALON.find(c => c.id === id).ok); return ['verif', null, f, 'Memverifikasi calon dan menyalurkan zakat'] }
+        if (S.bal.wk > 0) return ['tempat', null, { jml: S.bal.wk }, 'Menempatkan pokok wakaf di sukuk wakaf'];
+        if (S.bal.hasil > 0) return ['salurW', null, { nz: 10 }, 'Menyalurkan hasil wakaf untuk beasiswa'];
+        return null;
+      },
     },
     tick(X) {
       const d = X.d; X.pay('kerja', 'laila', 22000000, 'Ijarah (upah kerja)', 'Gaji bulanan');
-      if (X.bal('inv') > 0) { const r = Math.round(X.bal('inv') * 0.005); X.pay('negara', 'hasil', r, 'Mudharabah/ijarah (sukuk)', 'Imbal hasil sukuk wakaf'); d.hasilIn += r; X.say(`<p><b>Bulan ${X.mo}.</b> Sukuk wakaf membayar imbal hasil ${rp(r)}. Pokok tetap ${rp(X.bal('inv'))}. Buka tab Nazhir untuk menyalurkan hasil.</p>`) }
-      else X.say(`<p><b>Bulan ${X.mo}.</b> Gaji Bu Laila masuk.${X.bal('wk') ? ' Pokok wakaf masih mengendap di rekening; nazhir sebaiknya menempatkannya agar menghasilkan.' : ''}</p>`);
+      if (X.bal('inv') > 0) { const r = Math.round(X.bal('inv') * 0.005); X.pay('negara', 'hasil', r, 'Mudharabah/Ijarah (sukuk)', 'Imbal hasil sukuk wakaf'); d.hasilIn += r; X.say(`<p>Bulan ${X.mo}. Sukuk wakaf membayar imbal hasil ${rp(r)}. Pokok tetap ${rp(X.bal('inv'))}.</p>`) }
+      else X.say(`<p>Bulan ${X.mo}. Gaji Bu Laila masuk.</p>`);
     },
     missions: [
-      ['Hitung **nisab** dan bayar zakat penghasilan', d => d.zkt.length > 0],
-      ['Sebagai amil, salurkan ke asnaf dengan hak amil **≤ 12,5%**', d => d.salur.some(s => s.amil > 0 || s.mus > 0)],
-      ['Berwakaf uang melalui **bank syariah (LKS-PWU)** dan terima sertifikat', d => d.aiw],
-      ['Sebagai nazhir, tempatkan pokok wakaf di **sukuk wakaf**', d => d.invest],
-      ['Majukan waktu dan terima **imbal hasil**', d => d.hasilIn > 0],
-      ['Salurkan hasil dengan hak nazhir **≤ 10%**', d => d.salurW.length > 0],
+      ['Hitung nisab dan bayar zakat **lewat lembaga resmi**', d => d.zkt.some(z => z > 0), 'laila'],
+      ['Berwakaf uang dan terima **sertifikat**', d => d.wakaf > 0, 'laila'],
+      ['Ajukan **hanya calon yang layak**', d => d.aju && d.aju.list.every(id => CALON.find(c => c.id === id).ok), 'pengaju'],
+      ['Terima **beasiswa dari hasil wakaf**', d => d.salurW.length > 0, 'pengaju'],
+      ['Verifikasi penerima dan salurkan dengan hak amil **≤ 12,5%**', d => d.salur.some(s => !s.salah), 'lembaga'],
+      ['Tempatkan pokok wakaf di **sukuk wakaf**', d => d.invest, 'lembaga'],
+      ['Salurkan hasil wakaf dengan hak nazhir **≤ 10%**', d => d.salurW.length > 0, 'lembaga'],
     ],
   });
 })();
