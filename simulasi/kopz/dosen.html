@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Dosen UAS KopZ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo-tazkia.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=2">
+<style>
+body{-webkit-user-select:text;user-select:text}
+table.t{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+table.t th{background:var(--navy2);color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;position:sticky;top:0}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:hover td{background:#f7f9fd}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.st{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.b{background:var(--soft);color:var(--muted)} .st.j{background:var(--kuning-bg);color:#8a6200} .st.s{background:var(--hijau-bg);color:var(--hijau)}
+.kel{color:var(--merah);font-weight:800}
+.big{font-size:26px;font-weight:800;color:var(--navy2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tiles div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tiles small{display:block;color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<header class="bar"><div class="brand"><img src="../../assets/logo-tazkia.png" alt=""><div><b>Dashboard Dosen UAS KopZ</b><span>Teknologi Keuangan Islam S1 · 2026</span></div></div><div class="who" id="jam"></div></header>
+<main class="wrap" id="app"></main>
+<script src="skenario.js?v=1"></script>
+<script src="soal.js?v=1"></script>
+<script src="engine.js?v=1"></script>
+<script>
+(function(){
+var API=new URLSearchParams(location.search).get('api')||'';
+var app=document.getElementById('app'),kunci=sessionStorage.getItem('kopz-dosen')||'',data=null,timer=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function jam(d){return d?new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}):''}
+function masuk(pesan){
+  app.innerHTML='<div class="card" style="max-width:460px;margin:40px auto"><h2>Masuk dashboard</h2><p class="muted">Gunakan kata sandi dosen yang ditetapkan di Code.gs.</p><input class="inp" id="k" type="password" placeholder="Kata sandi dosen">'+(pesan?'<div class="err">'+esc(pesan)+'</div>':'')+'<div class="aksi"><button class="btn navy" id="ok">Masuk</button></div></div>';
+  var go=function(){kunci=document.getElementById('k').value;muat()};document.getElementById('ok').onclick=go;document.getElementById('k').onkeydown=function(e){if(e.key==='Enter')go()};
+}
+function muat(){
+  if(!API){app.innerHTML='<div class="err">URL server belum dipasang.</div>';return}
+  fetch(API,{method:'POST',body:JSON.stringify({act:'dash',kunci:kunci})}).then(function(r){return r.json()}).then(function(r){
+    if(!r.ok){sessionStorage.removeItem('kopz-dosen');return masuk(r.err)}
+    sessionStorage.setItem('kopz-dosen',kunci);data=r;tampil();
+    clearTimeout(timer);timer=setTimeout(muat,60000);
+  }).catch(function(){app.innerHTML='<div class="err">Server tidak terjangkau. Mencoba lagi dalam 30 detik.</div>';clearTimeout(timer);timer=setTimeout(muat,30000)});
+}
+function rekap(){
+  var per={};Object.keys(data.daftar).forEach(function(n){per[n]={nim:n,nama:data.daftar[n],p:{},best:null}});
+  data.rows.forEach(function(r){if(!per[r.nim])return;per[r.nim].p[r.no]=r;if(r.status==='selesai'&&(!per[r.nim].best||+r.total>+per[r.nim].best.total))per[r.nim].best=r});
+  var list=Object.keys(per).map(function(k){return per[k]});
+  var maks=list.reduce(function(m,x){return Math.max(m,x.best?+x.best.total:0)},0);
+  list.forEach(function(x){x.nilai=x.best&&maks?Math.round(100*x.best.total/maks*10)/10:null});
+  return {list:list,maks:maks};
+}
+function status(r){if(!r)return'<span class="st b">Belum</span>';if(r.status==='selesai')return'<span class="st s">Selesai '+r.total+'</span>';var step=r.state&&r.state.step||0;return'<span class="st j">Berjalan '+Math.round(100*step/96)+'%</span>'}
+function tampil(){
+  var R=rekap(),L=R.list;
+  document.getElementById('jam').innerHTML='Diperbarui '+jam(data.now)+' WIB<br><a href="#" id="refresh" style="color:#FFD08A">Muat ulang</a>';
+  document.getElementById('refresh').onclick=function(e){e.preventDefault();muat()};
+  var selesai=L.filter(function(x){return x.best}).length,jalan=L.filter(function(x){return Object.keys(x.p).some(function(k){return x.p[k].status==='berjalan'})}).length;
+  var rata=selesai?Math.round(10*L.reduce(function(s,x){return s+(x.best?+x.best.total:0)},0)/selesai)/10:0;
+  var h='<div class="tiles"><div><small>Mahasiswa</small><span class="big">'+L.length+'</span></div><div><small>Sudah selesai minimal 1 percobaan</small><span class="big">'+selesai+'</span></div><div><small>Sedang bermain</small><span class="big">'+jalan+'</span></div><div><small>Skor tertinggi</small><span class="big">'+R.maks+'</span></div><div><small>Rata-rata skor terbaik</small><span class="big">'+rata+'</span></div></div>';
+  h+='<div class="row" style="justify-content:space-between;margin:10px 0"><h2 style="margin:0">Rekap nilai</h2><button class="btn" id="csv">Unduh Excel (CSV)</button></div>';
+  h+='<div class="card" style="padding:0;overflow:auto;max-height:75vh"><table class="t"><tr><th>#</th><th>NIM</th><th>Nama</th><th>Ikrar & SOP</th><th>Percobaan 1</th><th>Percobaan 2</th><th class="num">Skor terbaik</th><th class="num">Keu /30</th><th class="num">Kep /25</th><th class="num">Dam /15</th><th class="num">Soal /30</th><th class="num">Aktif</th><th class="num">Keluar layar</th><th class="num">Nilai UAS</th></tr>';
+  L.sort(function(a,b){return (b.best?+b.best.total:-1)-(a.best?+a.best.total:-1)}).forEach(function(x,i){
+    var b=x.best||{},kel=[1,2].map(function(n){var p=x.p[n];if(!p)return null;return p.status==='selesai'?p.keluar:(p.state&&p.state.keluar)||0}).filter(function(v){return v!=null});
+    h+='<tr><td>'+(i+1)+'</td><td>'+esc(x.nim)+'</td><td><b>'+esc(x.nama)+'</b></td><td>'+(data.sop[x.nim]?'✓ '+jam(data.sop[x.nim]):'<span class="muted">-</span>')+'</td><td>'+status(x.p[1])+'</td><td>'+status(x.p[2])+'</td>'+
+      '<td class="num"><b>'+(x.best?b.total:'-')+'</b></td><td class="num">'+(b.keu||'-')+'</td><td class="num">'+(b.kep||'-')+'</td><td class="num">'+(b.dam||'-')+'</td><td class="num">'+(b.soal||'-')+'</td><td class="num">'+(b.aktif!=null&&b.aktif!==''?b.aktif+' m':'-')+'</td>'+
+      '<td class="num '+(kel.some(function(v){return v>=5})?'kel':'')+'">'+(kel.length?kel.join(' / '):'-')+'</td><td class="num"><b>'+(x.nilai!=null?x.nilai:'-')+'</b></td></tr>';
+  });
+  h+='</table></div><p class="small muted">Nilai UAS = skor terbaik ÷ skor tertinggi kelas × 100. Keluar layar ditampilkan per percobaan; angka 5 ke atas ditandai merah untuk diperiksa.</p>';
+  // analisis soal
+  var cnt={},tot={};data.rows.forEach(function(r){if(r.status!=='selesai'||!r.hasil||!r.hasil.salahId)return;(r.hasil.salahId||[]).forEach(function(id){cnt[id]=(cnt[id]||0)+1})});
+  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,12);
+  h+='<div class="card" style="margin-top:16px"><h2>Soal yang paling banyak salah</h2>'+(top.length?top.map(function(id){var s=KOPZ.SOAL_BY_ID[id];return s?'<div class="rev s"><span class="pill m'+s.lvl+'">'+KOPZ.LVL[s.lvl]+'</span> <span class="pill">'+esc(s.topik)+'</span> <b>'+cnt[id]+' kali salah</b><p style="margin:6px 0 0">'+esc(s.q)+'</p><p class="small muted" style="margin:4px 0 0">Jawaban benar: '+esc(s.o[0])+'</p></div>':''}).join(''):'<p class="muted">Belum ada data.</p>')+'</div>';
+  app.innerHTML=h;
+  document.getElementById('csv').onclick=function(){
+    var rows=[['No','NIM','Nama','Ikrar','Status P1','Skor P1','Status P2','Skor P2','Skor terbaik','Keuangan','Kepatuhan','Dampak','Soal','Aktif (menit)','Keluar layar P1','Keluar layar P2','Nilai UAS']];
+    L.forEach(function(x,i){var b=x.best||{},p1=x.p[1]||{},p2=x.p[2]||{};rows.push([i+1,"'"+x.nim,x.nama,data.sop[x.nim]?'ya':'tidak',p1.status||'-',p1.total||'',p2.status||'-',p2.total||'',b.total||'',b.keu||'',b.kep||'',b.dam||'',b.soal||'',b.aktif||'',p1.status?(p1.keluar!==''?p1.keluar:(p1.state&&p1.state.keluar)||0):'',p2.status?(p2.keluar!==''?p2.keluar:(p2.state&&p2.state.keluar)||0):'',x.nilai!=null?x.nilai:''])});
+    var csv='﻿'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Rekap UAS KopZ TKI S1 2026.csv';a.click();
+  };
+}
+kunci?muat():masuk();
+})();
+</script>
+</body>
+</html>
