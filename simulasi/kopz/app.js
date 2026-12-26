@@ -117,7 +117,7 @@
       watermark(); renderBeranda();
     }).catch(function () {
       if (NIM_HASH.indexOf(K.hash(nim)) > -1 || /^UJI/.test(nim)) {
-        modal('<h2>Server tidak terjangkau</h2><p>Aplikasi tidak dapat terhubung ke server nilai. Kamu tetap bisa bermain dalam <b>mode darurat</b>: progres tersimpan di perangkat ini dan laporan PDF memuat kode verifikasi untuk diunggah ke LMS.</p><input class="inp" id="nmDarurat" placeholder="Tulis nama lengkap"><div class="aksi"><button class="btn" onclick="kopzTutup()">Batal</button><button class="btn navy" id="okDarurat">Masuk mode darurat</button></div>');
+        modal((!API ? '<h2>Tulis nama lengkap</h2><p>Tulis nama lengkap persis seperti di daftar kelas. Nama ini dicetak di SOP dan laporan PDF yang nanti kamu unggah ke LMS.</p><p class="small muted">Progres tersimpan di HP atau laptop ini. Selesaikan kedua percobaan di perangkat dan browser yang sama, dan jangan hapus riwayat browser sebelum laporan terunduh.</p>' : '<h2>Server tidak terjangkau</h2><p>Aplikasi tidak dapat terhubung ke server nilai. Kamu tetap bisa bermain dalam <b>mode darurat</b>: progres tersimpan di perangkat ini dan laporan PDF memuat kode verifikasi untuk diunggah ke LMS.</p>') + '<input class="inp" id="nmDarurat" placeholder="Tulis nama lengkap"><div class="aksi"><button class="btn" onclick="kopzTutup()">Batal</button><button class="btn navy" id="okDarurat">' + (API ? 'Masuk mode darurat' : 'Masuk') + '</button></div>');
         document.getElementById('okDarurat').onclick = function () {
           var nm = document.getElementById('nmDarurat').value.trim(); if (nm.length < 3) return;
           tutupModal(); S.server = false; S.user = { nim: nim, nama: nm, uji: /^UJI/.test(nim) };
@@ -144,12 +144,12 @@
     else tombol = '<div class="ok">Dua kesempatan sudah dipakai. Nilai UAS memakai skor tertinggi.</div>';
     var best = selesai.reduce(function (m, p) { return Math.max(m, +p.total || 0); }, 0);
     app.innerHTML = '<div class="grid2"><div class="card"><div class="eyebrow">Assalamu\'alaikum</div><h2>' + esc(S.user.nama) + '</h2>' +
-      '<p class="muted">NIM ' + esc(S.user.nim) + (S.user.uji ? ' · mode uji coba dosen' : '') + (S.server ? '' : ' · <b style="color:#C8372D">mode darurat tanpa server</b>') + '</p>' +
+      '<p class="muted">NIM ' + esc(S.user.nim) + (S.user.uji ? ' · mode uji coba dosen' : '') + (S.server ? '' : API ? ' · <b style="color:#C8372D">mode darurat tanpa server</b>' : '') + '</p>' +
       '<h3 style="margin-top:14px">Riwayat percobaan</h3>' + list + (selesai.length ? '<p class="small">Skor tertinggi sementara: <b>' + best + '</b></p>' : '') +
       '<div class="aksi" style="justify-content:flex-start">' + tombol + '</div></div>' +
       '<div class="card"><h3>Sebelum mulai</h3><p>Sebelum percobaan dimulai, kamu wajib membaca ikrar dan mengunduh <b>SOP dan Panduan Bermain</b>. Panduan ini memuat aturan, alur empat babak, dan cara penilaian.</p>' +
-      '<p>Selama bermain, teks tidak dapat disalin. Bila kamu berpindah tab, membuka aplikasi lain, atau menangkap layar, layar akan disembunyikan dan kejadiannya tercatat di dashboard dosen.</p>' +
-      '<p class="small muted">Gunakan tombol <b>Jeda</b> bila ingin istirahat atau salat. Progres tersimpan otomatis dan bisa dilanjutkan dari perangkat lain sebelum pukul 23.59 WIB.</p>' +
+      '<p>Selama bermain, teks tidak dapat disalin. Bila kamu berpindah tab, membuka aplikasi lain, atau menangkap layar, layar akan disembunyikan dan kejadiannya tercatat ' + (S.server ? 'di dashboard dosen' : 'di laporan PDF kamu') + '.</p>' +
+      '<p class="small muted">Gunakan tombol <b>Jeda</b> bila ingin istirahat atau salat. Progres tersimpan otomatis dan bisa dilanjutkan ' + (S.server ? 'dari perangkat lain' : 'di perangkat dan browser yang sama') + ' sebelum pukul 23.59 WIB.</p>' + (S.server ? '' : '<div class="ikrar" style="margin-top:10px"><b>Cara mengumpulkan:</b> setelah selesai, tekan <b>Kumpulkan dan unduh laporan PDF</b>, lalu unggah PDF tersebut ke LMS sebelum pukul 23.59 WIB. Bila main dua kali, unggah kedua laporan. Nilai memakai skor tertinggi.</div>') +
       '<div class="aksi" style="justify-content:flex-start"><button class="btn" id="keluarAkun">Keluar</button></div></div></div>';
     var m = document.getElementById('mulai'); if (m) m.onclick = function () { aktif ? mulai(true) : renderIkrar(); };
     document.getElementById('keluarAkun').onclick = function () { S.user = null; renderLogin(); };
@@ -160,7 +160,7 @@
   function renderIkrar() {
     app.innerHTML = '<div class="card" style="max-width:820px;margin:0 auto"><div class="eyebrow">Wajib sebelum bermain</div><h2>Ikrar dan SOP Panduan Bermain</h2>' +
       '<p>UAS ini menguji kemampuan kamu sendiri dalam mengambil keputusan sebagai pengelola koperasi syariah. Oleh karena itu, sebelum mengunduh SOP, bacalah ikrar berikut dengan sungguh-sungguh.</p>' +
-      '<div class="ikrar"><div class="sumpah">"' + SUMPAH + '"</div><p class="small muted" style="margin:8px 0 0">Ikrar ini dicetak di SOP atas nama kamu dan tercatat di server beserta waktunya.</p></div>' +
+      '<div class="ikrar"><div class="sumpah">"' + SUMPAH + '"</div><p class="small muted" style="margin:8px 0 0">Ikrar ini dicetak di SOP ' + (S.server ? 'atas nama kamu dan tercatat di server beserta waktunya.' : 'dan laporan PDF atas nama kamu beserta waktunya.') + '</p></div>' +
       '<label class="cek"><input type="checkbox" id="cek1"> Saya telah membaca ikrar di atas dan bersedia menanggung konsekuensinya bila melanggar.</label>' +
       '<p class="small" style="margin:6px 0">Ketik nama lengkap kamu persis seperti di daftar kelas sebagai tanda persetujuan:</p>' +
       '<input class="inp" id="ttd" autocomplete="off" placeholder="' + esc(S.user.nama) + '">' +
@@ -399,6 +399,7 @@
       '<div class="skor"><div class="tot"><small>Skor total</small><b>' + sk.total + '</b></div><div><small>Kesehatan keuangan /30</small><b>' + sk.keu + '</b></div><div><small>Kepatuhan syariah dan hukum /25</small><b>' + sk.kep + '</b></div><div><small>Dampak anggota dan graduasi /15</small><b>' + sk.dam + '</b></div><div><small>Soal kasus dan ujian /30</small><b>' + sk.soal + '</b></div></div>' +
       '<div class="grid2"><div class="bahas b"><h3>Plus</h3>' + plus.map(function (x) { return '• ' + esc(x); }).join('<br>') + '</div><div class="bahas s"><h3>Minus</h3>' + (minus.map(function (x) { return '• ' + esc(x); }).join('<br>') || '-') + '</div></div>' +
       '<p class="small muted" style="margin-top:12px">Keputusan tepat ' + sk.benarK + ' dari ' + sk.nK + ' · waktu aktif ' + menit(S.st.aktifMs) + ' · keluar layar ' + (S.st.keluar || 0) + ' kali</p>' +
+      (!S.server ? '<div class="ikrar" style="margin-top:12px"><b>' + (sudah ? 'Laporan sudah terunduh. Unggah file PDF-nya ke LMS sekarang' : 'Setelah menekan Kumpulkan, laporan PDF terunduh otomatis. Unggah file itu ke LMS') + ' sebelum pukul 23.59 WIB.</b> Nama file: Laporan UAS KopZ - ' + esc(S.user.nim) + ' - P' + S.st.no + '.pdf</div>' : '') +
       '<div class="aksi">' + (sudah ? '<button class="btn" id="pdf">Unduh ulang laporan PDF</button><button class="btn gold" id="beranda">Kembali ke beranda</button>' : '<button class="btn gold" id="kumpul">Kumpulkan dan unduh laporan PDF</button>') + '</div><div id="kmsg"></div></div>';
     h += '<div class="card"><h2>Pembahasan keputusan yang belum tepat (' + salahK.length + ')</h2>' + (salahK.map(function (x) {
       return '<div class="rev s"><b>' + esc(x.label) + '</b><br><span class="small"><b>Pilihan kamu:</b> ' + esc(x.kamu) + '</span><br><span class="small"><b>Yang terbaik:</b> ' + esc(x.benar) + '</span><p class="small" style="margin:6px 0 0">' + esc(x.why) + '</p><div class="ref">' + esc(x.ref) + '</div></div>';
@@ -417,6 +418,7 @@
         var att = S.percobaan.map(function (p) { if (p.no === S.st.no) { p.status = 'selesai'; p.total = sk.total; } return p; });
         if (!S.server) LS.set('kopz-att-' + S.user.nim, att);
         try { pdfLaporan(sk, rv, plus, minus); } catch (e) { }
+        if (S.server) try { api({ act: 'lapor', nim: S.user.nim, no: S.st.no, pdf: pdfLaporan(sk, rv, plus, minus, true) }).catch(function () { }); } catch (e) { }
         S.inGame = false; renderRAT();
       };
       if (!S.server) return selesaiLokal();
@@ -474,10 +476,10 @@
     D.h('1. Ketentuan Umum');
     D.p('Yang pertama, UAS dibuka pada hari Minggu, 27 Desember 2026, mulai pukul 05.00 sampai 23.59 WIB. Kamu dapat memulai kapan saja di dalam rentang waktu tersebut, sehingga atur waktu dengan baik dan jangan menunggu malam.');
     D.p('Selanjutnya, setiap NIM mendapat dua kali kesempatan bermain. Nilai yang dipakai adalah skor tertinggi dari kedua percobaan. Soal kuis setiap mahasiswa berbeda dan soal pada percobaan kedua tidak sama dengan percobaan pertama, sedangkan kasus keputusan dan kejutan sama untuk semua agar adil.');
-    D.p('Satu percobaan dirancang selesai dalam waktu aktif sekitar 2,5 jam. Permainan boleh dijeda kapan saja untuk istirahat atau salat. Progres tersimpan otomatis dan dapat dilanjutkan dari perangkat lain dengan NIM yang sama.');
+    D.p('Satu percobaan dirancang selesai dalam waktu aktif sekitar 2,5 jam. Permainan boleh dijeda kapan saja untuk istirahat atau salat. Progres tersimpan otomatis dan dapat dilanjutkan ' + (S.server ? 'dari perangkat lain dengan NIM yang sama.' : 'di perangkat dan browser yang sama.') + '');
     D.h('2. Larangan dan Pengawasan');
     D.p('Dalam hal ini, kamu dilarang menggunakan AI dalam bentuk apa pun, misalnya ChatGPT, Gemini, Copilot, Claude, atau Meta AI, dilarang bekerja sama dengan teman, serta dilarang menyalin atau memotret soal.');
-    D.p('Teks di aplikasi tidak dapat disalin. Bila kamu berpindah tab, membuka aplikasi lain, atau menekan tombol tangkap layar, layar akan disembunyikan dan kejadiannya tercatat sebagai keluar layar. Jumlah keluar layar beserta waktunya terlihat di dashboard dosen dan menjadi bahan pertimbangan nilai. Bila ingin berhenti sejenak, gunakan tombol Jeda.');
+    D.p('Teks di aplikasi tidak dapat disalin. Bila kamu berpindah tab, membuka aplikasi lain, atau menekan tombol tangkap layar, layar akan disembunyikan dan kejadiannya tercatat sebagai keluar layar. Jumlah keluar layar ' + (S.server ? 'beserta waktunya terlihat di dashboard dosen' : 'dicetak di laporan PDF') + ' dan menjadi bahan pertimbangan nilai. Bila ingin berhenti sejenak, gunakan tombol Jeda.');
     D.h('3. Alur Permainan');
     D.p('Babak 1, Pendirian Koperasi Multi Pihak (±15 menit): delapan keputusan pendirian, masing-masing dilengkapi teori singkat, perbedaan antarpilihan, dan implikasinya.');
     D.p('Babak 2, Operasi Dua Belas Bulan (±90 menit): setiap bulan berisi satu keputusan utama sesuai model bisnis bulan itu, satu kartu kejutan, dua soal kasus, dan ringkasan indikator. Urutan model mengikuti materi: Funding, Financing, Payment, Patungan Proyek, Likuiditas, SCF, Tokenisasi RWA, DBCF, RBCF, Dana Ta\'awun, Tata Kelola, serta Tutup Buku dan RAT.');
@@ -488,13 +490,13 @@
     D.h('5. Penilaian');
     D.p('Skor total 100 terdiri dari kesehatan keuangan koperasi 30 poin (SHU, likuiditas, pembiayaan bermasalah), kepatuhan syariah dan hukum 25 poin, dampak anggota dan graduasi 15 poin, serta soal kasus dan ujian akhir 30 poin. Nilai UAS diskalakan: skor tertinggi di kelas menjadi 100 dan skor lainnya proporsional terhadap skor tertinggi tersebut.');
     D.h('6. Bila Terjadi Kendala');
-    D.p('Bila koneksi terputus, jangan panik. Jawaban tersimpan di perangkat dan akan terkirim ke server saat koneksi pulih. Masuk kembali dengan NIM yang sama untuk melanjutkan. Bila server tidak dapat dihubungi sama sekali, aplikasi menyediakan mode darurat, dan laporan PDF yang dihasilkan diunggah ke LMS. Setelah selesai, tekan Kumpulkan dan unduh laporan PDF sebelum pukul 23.59 WIB.');
+    D.p(S.server ? 'Bila koneksi terputus, jangan panik. Jawaban tersimpan di perangkat dan akan terkirim ke server saat koneksi pulih. Masuk kembali dengan NIM yang sama untuk melanjutkan. Bila server tidak dapat dihubungi sama sekali, aplikasi menyediakan mode darurat, dan laporan PDF yang dihasilkan diunggah ke LMS. Setelah selesai, tekan Kumpulkan dan unduh laporan PDF sebelum pukul 23.59 WIB.' : 'Progres tersimpan di perangkat ini, jadi selesaikan permainan di HP atau laptop dan browser yang sama, dan jangan menghapus riwayat browser sebelum laporan terunduh. Bila halaman tertutup, buka lagi dan masuk dengan NIM yang sama untuk melanjutkan. Setelah selesai, tekan Kumpulkan dan unduh laporan PDF, lalu unggah file PDF tersebut ke LMS sebelum pukul 23.59 WIB. Bila bermain dua kali, unggah kedua laporan.');
     D.p('Pada akhirnya, UAS ini menguji kemampuan mengelola: yang paling sehat keuangannya, paling patuh syariah, dan paling berdampak bagi anggota, dialah juaranya. Selamat mengerjakan, semoga Allah memudahkan.. Wallahu a\'lam bishawab.', { gap: 4 });
     D.p('Dosen pengampu: Assoc. Prof. Dr. Yaser Taufik Syamlan, M.E., CIFP', { c: [93, 107, 133], sz: 9.5 });
     D.foot(); d.save('SOP UAS KopZ - ' + S.user.nim + '.pdf');
   }
 
-  function pdfLaporan(sk, rv, plus, minus) {
+  function pdfLaporan(sk, rv, plus, minus, kirim) {
     var D = new Doc(), d = D.d, I = sk.I; D.judul = 'Laporan Percobaan ' + S.st.no; D.kop(D.judul);
     D.h('Laporan Hasil UAS KopZ Tazkia', 17);
     D.p(S.user.nama + ' · NIM ' + S.user.nim + ' · Percobaan ' + S.st.no + ' · dikumpulkan ' + tgl(new Date(S.st.selesai || Date.now())), { c: [93, 107, 133] });
@@ -529,7 +531,8 @@
     D.h('Riwayat percobaan');
     S.percobaan.forEach(function (p) { D.p('Percobaan ' + p.no + ': ' + (p.status === 'selesai' ? 'skor ' + p.total : 'belum dikumpulkan'), { gap: 1 }); });
     D.y += 3; D.p('Nilai UAS memakai skor tertinggi dari dua percobaan dan diskalakan terhadap skor tertinggi kelas. Wallahu a\'lam bishawab.', { sz: 9.5, c: [93, 107, 133] });
-    D.foot(); d.save('Laporan UAS KopZ - ' + S.user.nim + ' - P' + S.st.no + '.pdf');
+    D.foot(); if (kirim) return d.output('datauristring').split(',')[1];
+    d.save('Laporan UAS KopZ - ' + S.user.nim + ' - P' + S.st.no + '.pdf');
   }
 
   renderLogin();
