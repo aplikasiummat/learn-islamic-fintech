@@ -25,10 +25,10 @@ table.t tr:hover td{background:#f7f9fd}
 </style>
 </head>
 <body>
-<header class="bar"><div class="brand"><img src="../../assets/logo-tazkia.png" alt=""><div><b>Dashboard Dosen UAS KopZ</b><span>Teknologi Keuangan Islam S1 · 2026</span></div></div><div class="who" id="jam"></div></header>
+<header class="bar"><div class="brand"><img src="../../assets/logo-tazkia.png" alt=""><div><b>Dashboard Dosen UAS KopZ</b><span>Islamic Fintech S1 · 2026</span></div></div><div class="who" id="jam"></div></header>
 <main class="wrap" id="app"></main>
-<script src="skenario.js?v=1"></script>
-<script src="soal.js?v=1"></script>
+<script src="skenario.js?v=1263"></script>
+<script src="soal.js?v=1263"></script>
 <script src="engine.js?v=1"></script>
 <script>
 (function(){
@@ -82,7 +82,7 @@ function tampil(){
     var rows=[['No','NIM','Nama','Ikrar','Status P1','Skor P1','Status P2','Skor P2','Skor terbaik','Keuangan','Kepatuhan','Dampak','Soal','Aktif (menit)','Keluar layar P1','Keluar layar P2','Nilai UAS']];
     L.forEach(function(x,i){var b=x.best||{},p1=x.p[1]||{},p2=x.p[2]||{};rows.push([i+1,"'"+x.nim,x.nama,data.sop[x.nim]?'ya':'tidak',p1.status||'-',p1.total||'',p2.status||'-',p2.total||'',b.total||'',b.keu||'',b.kep||'',b.dam||'',b.soal||'',b.aktif||'',p1.status?(p1.keluar!==''?p1.keluar:(p1.state&&p1.state.keluar)||0):'',p2.status?(p2.keluar!==''?p2.keluar:(p2.state&&p2.state.keluar)||0):'',x.nilai!=null?x.nilai:''])});
     var csv='﻿'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Rekap UAS KopZ TKI S1 2026.csv';a.click();
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Rekap UAS KopZ Islamic Fintech S1 2026.csv';a.click();
   };
 }
 kunci?muat():masuk();

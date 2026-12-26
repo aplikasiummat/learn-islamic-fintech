@@ -96,7 +96,7 @@
       '<div class="eyebrow">Ujian Akhir Semester</div><h1>Game Simulasi KopZ Tazkia</h1>' +
       '<p>Kamu berperan sebagai Manajer KopZ Tazkia, Koperasi Syariah Multi Pihak Gen Z yang didirikan Inkubator Tazkia. Mulai dari pendirian, dua belas bulan operasi, sampai graduasi bisnis binaan. Setiap keputusan berdampak pada kesehatan keuangan, kepatuhan syariah, dan kesejahteraan anggota.</p>' +
       '<div class="jad"><div><small>Hari</small><b>Minggu, 27 Desember 2026</b></div><div><small>Waktu</small><b>05.00 – 23.59 WIB</b></div><div><small>Durasi</small><b>±2,5 jam, boleh dijeda</b></div></div>' +
-      '</div><div class="card"><h2>Masuk</h2><p class="muted">Masukkan NIM sesuai daftar kelas Teknologi Keuangan Islam S1.</p>' +
+      '</div><div class="card"><h2>Masuk</h2><p class="muted">Masukkan NIM sesuai daftar kelas Islamic Fintech S1.</p>' +
       '<input class="inp" id="nim" inputmode="numeric" autocomplete="off" placeholder="Contoh: 2410101034">' +
       (pesan ? '<div class="err">' + esc(pesan) + '</div>' : '') +
       '<div class="aksi" style="justify-content:flex-start"><button class="btn navy" id="masuk">Masuk</button></div>' +
@@ -140,7 +140,7 @@
     var tombol = '';
     if (!S.boleh) tombol = '<div class="err">' + (S.belum ? 'UAS belum dibuka. Dibuka Minggu, 27 Desember 2026 pukul 05.00 WIB.' : 'UAS sudah ditutup pukul 23.59 WIB.') + '</div>';
     else if (aktif) tombol = '<button class="btn gold" id="mulai">Lanjutkan percobaan ' + aktif.no + '</button>';
-    else if (sisa > 0) tombol = '<button class="btn gold" id="mulai">Mulai percobaan ' + (S.percobaan.length + 1) + '</button>';
+    else if (sisa > 0) tombol = '<button class="btn gold" id="mulai">Mulai percobaan ' + (S.percobaan.length + 1) + '</button>' + (selesai.length ? '<button class="btn" id="cukup">Saya sudah selesai</button><p class="small muted" style="flex-basis:100%;margin:8px 0 0">Percobaan kedua tidak wajib. Selesai lebih cepat juga tidak apa-apa.</p>' : '');
     else tombol = '<div class="ok">Dua kesempatan sudah dipakai. Nilai UAS memakai skor tertinggi.</div>';
     var best = selesai.reduce(function (m, p) { return Math.max(m, +p.total || 0); }, 0);
     app.innerHTML = '<div class="grid2"><div class="card"><div class="eyebrow">Assalamu\'alaikum</div><h2>' + esc(S.user.nama) + '</h2>' +
@@ -152,6 +152,12 @@
       '<p class="small muted">Gunakan tombol <b>Jeda</b> bila ingin istirahat atau salat. Progres tersimpan otomatis dan bisa dilanjutkan ' + (S.server ? 'dari perangkat lain' : 'di perangkat dan browser yang sama') + ' sebelum pukul 23.59 WIB.</p>' + (S.server ? '' : '<div class="ikrar" style="margin-top:10px"><b>Cara mengumpulkan:</b> setelah selesai, tekan <b>Kumpulkan dan unduh laporan PDF</b>, lalu unggah PDF tersebut ke LMS sebelum pukul 23.59 WIB. Bila main dua kali, unggah kedua laporan. Nilai memakai skor tertinggi.</div>') +
       '<div class="aksi" style="justify-content:flex-start"><button class="btn" id="keluarAkun">Keluar</button></div></div></div>';
     var m = document.getElementById('mulai'); if (m) m.onclick = function () { aktif ? mulai(true) : renderIkrar(); };
+    var ck = document.getElementById('cukup'); if (ck) ck.onclick = function () {
+      app.innerHTML = '<div class="card" style="max-width:640px;margin:20px auto;text-align:center"><div class="eyebrow">UAS selesai</div><h2>Terima kasih, ' + esc(S.user.nama.split(' ')[0]) + '</h2>' +
+        '<p>' + (S.server ? 'Nilai kamu sudah tersimpan.' : 'Pastikan laporan PDF yang sudah terunduh diunggah ke LMS sebelum pukul 23.59 WIB.') + ' Setelah itu kamu boleh menutup halaman ini.</p>' +
+        '<p class="small muted">Kalau berubah pikiran, percobaan kedua masih bisa dimulai sampai pukul 23.59 WIB.</p><div class="aksi" style="justify-content:center"><button class="btn" id="balik">Kembali ke beranda</button></div></div>';
+      document.getElementById('balik').onclick = renderBeranda; window.scrollTo({ top: 0 });
+    };
     document.getElementById('keluarAkun').onclick = function () { S.user = null; renderLogin(); };
   }
 
@@ -446,7 +452,7 @@
     };
     this.kop = function (judul) {
       d.setFillColor(14, 37, 87); d.rect(0, 0, 210, 14, 'F'); d.setTextColor(255, 255, 255); d.setFont('helvetica', 'bold'); d.setFontSize(10);
-      d.text('UAS KopZ Tazkia · Teknologi Keuangan Islam S1 · Universitas Tazkia 2026', 18, 9); d.setFont('helvetica', 'normal'); d.text(judul, 192, 9, { align: 'right' });
+      d.text('UAS KopZ Tazkia · Islamic Fintech S1 · Universitas Tazkia 2026', 18, 9); d.setFont('helvetica', 'normal'); d.text(judul, 192, 9, { align: 'right' });
       self.y = 24; self.wm();
     };
     this.cek = function (h) { if (self.y + h > 282) { d.addPage(); self.kop(self.judul); } };
@@ -471,7 +477,7 @@
   function pdfSOP(waktu) {
     var D = new Doc(), d = D.d; D.judul = 'SOP dan Panduan Bermain'; D.kop(D.judul);
     D.h('SOP dan Panduan Bermain UAS KopZ Tazkia', 17);
-    D.p('Mata kuliah Teknologi Keuangan Islam S1, Universitas Tazkia, Semester Ganjil 2026', { c: [93, 107, 133] });
+    D.p('Mata kuliah Islamic Fintech S1, Universitas Tazkia, Semester Ganjil 2026', { c: [93, 107, 133] });
     D.box('"' + SUMPAH + '"\n\nNama: ' + S.user.nama + '   NIM: ' + S.user.nim + '\nDiikrarkan pada ' + tgl(waktu));
     D.h('1. Ketentuan Umum');
     D.p('Yang pertama, UAS dibuka pada hari Minggu, 27 Desember 2026, mulai pukul 05.00 sampai 23.59 WIB. Kamu dapat memulai kapan saja di dalam rentang waktu tersebut, sehingga atur waktu dengan baik dan jangan menunggu malam.');

@@ -375,7 +375,7 @@ KOPZ.BULAN = [
     ],
     b: 0, b2: 1,
     bahas: 'Janji hasil pasti tanpa aset dasar adalah tanda investasi ilegal. Pemeriksaan ke OJK dan Satgas PASTI (Satuan Tugas Pemberantasan Aktivitas Keuangan Ilegal) menjadi kebiasaan yang benar. Menolak tanpa memeriksa aman tetapi kurang cermat. Uji coba kecil dan penempatan atas nama pribadi sama-sama membahayakan dana anggota.',
-    ref: 'Deck KopZ slide 19 dan 23; materi Tokenisasi RWA TKI.'
+    ref: 'Deck KopZ slide 19 dan 23; materi Tokenisasi RWA Islamic Fintech.'
   }
 },
 { no: 8, nama: 'Agustus', model: 'DBCF / Dana Kebajikan', topik: 'dbcf',
@@ -405,7 +405,7 @@ KOPZ.BULAN = [
     ],
     b: 0, b2: 1,
     bahas: 'Dana sosial harus dipakai sesuai peruntukan. Biaya pengelolaan hanya boleh diambil bila disepakati dan diungkap. Mengembalikan sisa juga sah tetapi kurang bermanfaat. Memakai dana diam-diam adalah pelanggaran amanah dan Mission Drift.',
-    ref: 'Deck KopZ slide 20 dan 23 (Mission Drift); materi DBCF TKI.'
+    ref: 'Deck KopZ slide 20 dan 23 (Mission Drift); materi DBCF Islamic Fintech.'
   }
 },
 { no: 9, nama: 'September', model: 'RBCF / Pre-order', topik: 'rbcf',
